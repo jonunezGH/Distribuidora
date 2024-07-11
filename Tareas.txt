@@ -1,0 +1,56 @@
+ Tareas Front-end:
+1. Construir el header
+   - Diseñar y codificar la cabecera del sitio web con el logo, menú de navegación y opciones de usuario.
+   
+2. Construir el footer
+   - Crear y estilizar el pie de página con enlaces a redes sociales.
+   
+3. Banner principal con la barra de búsqueda
+   - Implementar un banner atractivo con una barra de búsqueda funcional para que los usuarios puedan encontrar productos fácilmente.
+   
+4. Hacer la lista de filtros
+   - Diseñar y programar un sistema de filtros que permita a los usuarios refinar su búsqueda por categoría, precio, marca, etc.
+   
+5. Pop-up de Login (JavaScript)
+   - Crear una ventana emergente para el inicio de sesión utilizando JavaScript, asegurando una experiencia de usuario fluida.
+   
+6. Maquetar lista de productos
+   - Diseñar la página de listado de productos con tarjetas de producto que incluyan imagen, nombre, precio y botón de compra.
+   
+7. Maquetar carrito
+   - Implementar la vista del carrito de compras, mostrando los productos seleccionados, cantidades, precios y opciones para modificar el pedido.
+   
+8. Maquetar usuario Gestor de Pedidos
+   - Crear la interfaz para el gestor de pedidos, incluyendo opciones para visualizar y gestionar los pedidos entrantes.
+   
+9. Maquetar menú de Usuario Gestor de Pedidos
+   - Diseñar un menú intuitivo para el gestor de pedidos con opciones para gestionar pedidos, stock, historial y preferencias.
+   
+10. Maquetar stock
+    - Desarrollar la interfaz de gestión de stock, permitiendo al gestor actualizar niveles de inventario y ver disponibilidad de productos.
+    
+11. Maquetar pedidos
+    - Crear la vista de pedidos, donde el gestor puede ver detalles, actualizar estados y priorizar pedidos urgentes.
+    
+12. Maquetar historial
+    - Implementar una sección de historial de pedidos para que tanto compradores como vendedores puedan ver sus transacciones pasadas.
+    
+13. Maquetar preferencias
+    - Diseñar una interfaz de preferencias donde los usuarios puedan personalizar su experiencia y ajustar configuraciones personales.
+
+ Tareas Back-end:
+1. Crear la base de datos
+   - Diseñar y configurar la base de datos para almacenar información de usuarios, productos, pedidos, stock y transacciones.
+   
+2. Crear las tablas
+   - Definir y crear las tablas necesarias en la base de datos, como usuarios, productos, pedidos, stock, historial y preferencias.
+   
+3. Crear la API
+   - Desarrollar una API que permita la comunicación entre el front-end y la base de datos, facilitando operaciones CRUD (Crear, Leer, Actualizar, Eliminar).
+   
+4. Validar Login
+   - Implementar la lógica de validación de inicio de sesión, asegurando que solo usuarios autenticados puedan acceder a sus respectivas funcionalidades.
+   
+5. Enviar las peticiones al front-end
+   - Configurar los endpoints de la API para enviar y recibir datos del front-end, asegurando una interacción fluida y eficiente entre ambos lados de la aplicación.
+
