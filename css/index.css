@@ -99,3 +99,16 @@ h1{
     font-size: 60px;
     color: #B802BF;
 }
+
+.circulo-blanco{
+ display: flex;
+ justify-content: center;
+ 
+}
+
+.circulo-blanco img {
+    width: 50px;
+    height: auto;
+    background-color: var(--blanco);
+    border-radius: 50%;
+}
