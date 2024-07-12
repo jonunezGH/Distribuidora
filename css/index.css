@@ -69,6 +69,8 @@ header {
     background-color: var(--violeta-claro);
     flex-shrink: 0;
     border-bottom: solid 2px var(--blanco);
+    display: flex;
+    justify-content: space-between;
 }
 
 main {
@@ -104,15 +106,33 @@ h1{
     color: #B802BF;
 }
 
-.circulo-blanco{
- display: flex;
- justify-content: center;
- 
+.circulo-blanco {
+    display: flex;
+    justify-content: center;
 }
 
-.circulo-blanco img {
+header .circulo-blanco img {
     width: 47px;
     height: auto;
     background-color: var(--blanco);
     border-radius: 50%;
+    margin-left: 25px;
+}
+
+header .circulo-blanco button img {
+    width: 40px;
+    height: auto;
+   
+}
+
+.custom-button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 2px 5px 2px 5px;
+}
+
+
+.custom-button img {
+    display: block;
 }
