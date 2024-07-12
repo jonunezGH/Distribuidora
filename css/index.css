@@ -55,7 +55,7 @@ body {
 @media (min-width: 768px) {
     body {
         max-width: 430px !important;
-        background-image: url(/static/img/banner.png);
+        background-image: url(/static/img/fondo2.jpg);
         background-size: cover;
         background-repeat: no-repeat;
     }
