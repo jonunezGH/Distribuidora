@@ -52,7 +52,7 @@ body {
     background-repeat: no-repeat;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
     body {
         max-width: 430px !important;
         background-image: url(/static/img/fondo2.jpg);
