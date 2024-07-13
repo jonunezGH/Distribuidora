@@ -60,7 +60,7 @@ body {
         background-repeat: no-repeat;
     }
 
-    
+
 }
 
 header {
@@ -99,7 +99,7 @@ footer {
     z-index: 10;
     display: flex;
     justify-content: space-between;
-    
+
 }
 
 .footer-logo {
@@ -121,11 +121,11 @@ footer {
     cursor: pointer;
 }
 
-.contenedor-redes{
+.contenedor-redes {
     margin-right: 5px;
 }
 
-h1{
+h1 {
     text-align: center;
     font-size: 60px;
     color: #B802BF;
@@ -147,7 +147,7 @@ header .circulo-blanco img {
 header .circulo-blanco button img {
     width: 40px;
     height: auto;
-   
+
 }
 
 .custom-button {
@@ -161,4 +161,57 @@ header .circulo-blanco button img {
 
 .custom-button img {
     display: block;
+}
+
+/* Estilos para el pop-up */
+.popup {
+    display: none;
+    /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: var(--violeta-oscuro);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--blanco);
+}
+
+/* Desenfocar fondo cuando el pop-up está activo */
+.blur {
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.login {
+    display: grid;
+    gap: 12px;
+    color: var(--blanco);
+}
+
+.login input,
+.login button {
+    border-radius: 24px;
+    padding: 10px;
+    color: var(--blanco);
+    background-color: var(--negro);
 }
