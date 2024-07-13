@@ -91,13 +91,39 @@ footer {
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 30px;
+    padding: 10px;
     margin-top: 5px;
     margin-bottom: 5px;
     background-color: var(--negro);
-    border-radius: 45px;
+    border-radius: 15px;
     z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    
+}
 
+.footer-logo {
+    cursor: pointer;
+}
+
+.button-ig {
+    width: 0px;
+    height: 0px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    margin-left: 55%;
+    cursor: pointer;
+}
+
+.button-wsp {
+    width: 0px;
+    height: 0px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    margin-right: 9%;
+    cursor: pointer;
 }
 
 h1{
