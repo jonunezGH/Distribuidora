@@ -53,11 +53,13 @@
   <!-- Pop-up login estructura -->
   <div id="popup" class="popup">
     <div class="popup-content">
-      <span class="close-btn" id="closePopup">&times;</span>
+      <span class="close-btn" id="closePopup"><img src="/static/img/cerrar.png" width="25" alt=""></span>
       <div class="login">
         <h2>Ingresar</h2>
         <input type="email" name="email" id="email" placeholder="Email">
         <input type="password" name="password" id="password" placeholder="Contraseña">
+        <p id="error-message" class="error-message"></p>
+        <p id="pass-message" class="verde-mensaje"></p>
         <button type="submit" id="loginBtn">Login</button>
       </div>
 

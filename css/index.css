@@ -5,6 +5,8 @@
     --negro: #000;
     --blanco: #fff;
     --verde: #0E7763;
+    --exito: #26ff00;
+    --error: #ff0000;
     --fuente: 'Inter', sans-serif;
 }
 
@@ -192,8 +194,7 @@ header .circulo-blanco button img {
     top: 10px;
     right: 10px;
     cursor: pointer;
-    font-size: 20px;
-    color: var(--blanco);
+    filter:invert();
 }
 
 /* Desenfocar fondo cuando el pop-up está activo */
@@ -214,4 +215,17 @@ header .circulo-blanco button img {
     padding: 10px;
     color: var(--blanco);
     background-color: var(--negro);
+}
+
+.error-message {
+    color: var(--error);
+    margin-top: 10px;
+    text-align: center;
+    margin: auto;
+    max-width: 200px;
+}
+
+.verde-mensaje{
+    color: var(--exito);
+    
 }
