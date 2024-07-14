@@ -244,3 +244,71 @@ header .circulo-blanco button img {
 .register {
     margin-top: 10px;
 }
+
+/* Menú hamburguesa */
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--violeta-oscuro);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    z-index: 100;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 8px 8px 8px 32px;
+    text-align: left;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: var(--blanco);
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    color: var(--blanco);
+}
+
+/* Estilos para el botón de cierre del menú */
+.closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    color: var(--blanco);
+    cursor: pointer;
+}
+
+/* Mostrar menú */
+.open-menu {
+    width: 250px;
+}
+
+/* Menú en el móvil */
+@media (max-width: 600px) {
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 10px;
+    }
+    
+    header .circulo-blanco img {
+        width: 35px;
+    }
+    
+    header .custom-button img {
+        width: 30px;
+    }
+}

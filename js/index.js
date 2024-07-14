@@ -1,5 +1,7 @@
 const usuario = document.getElementById('usuario');
-const menu = document.getElementById('menu');
+const menuButton = document.getElementById('menu');
+const sidebarMenu = document.getElementById('sidebarMenu');
+const closeMenu = document.getElementById('closeMenu');
 const carrito = document.getElementById('carrito');
 const popup = document.getElementById('popup');
 const closePopup = document.getElementById('closePopup');
@@ -166,6 +168,12 @@ function validateEmail(email) {
     return re.test(email);
 }
 
-menu.addEventListener('click', () => alert("Tocaste boton menu"));
+menuButton.addEventListener('click', () => {
+    sidebarMenu.classList.add('open-menu');
+});
+
+closeMenu.addEventListener('click', () => {
+    sidebarMenu.classList.remove('open-menu');
+});
 
 carrito.addEventListener('click', () => alert("Tocaste boton carrito"));
