@@ -104,9 +104,6 @@ footer {
 
 }
 
-.footer-logo {
-    cursor: pointer;
-}
 
 .button-ig {
     width: 0px;
@@ -232,12 +229,18 @@ header .circulo-blanco button img {
 
 #forgotPassword,
 #signin,
-#backToLogin {
+#backToLogin,
+.footer-logo {
     cursor: pointer;
 }
 
-.forgot-password, .register {
+.forgot-password,
+.register {
     display: grid;
     gap: 12px;
     color: var(--blanco);
+}
+
+.register {
+    margin-top: 10px;
 }
