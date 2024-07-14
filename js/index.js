@@ -9,6 +9,17 @@ const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 const errorMessage = document.getElementById('error-message');
 const passMessage = document.getElementById('pass-message');
+const forgotPassword = document.getElementById('forgotPassword');
+const resetBtn = document.getElementById('resetBtn');
+const newPasswordInput = document.getElementById('newPassword');
+const confirmPasswordInput = document.getElementById('confirmPassword');
+const resetErrorMessage = document.getElementById('reset-error-message');
+const resetPassMessage = document.getElementById('reset-pass-message');
+const loginSection = document.getElementById('loginSection');
+const forgotPasswordSection = document.getElementById('forgotPasswordSection');
+
+
+forgotPasswordSection.style.display = 'none';
 
 usuario.addEventListener('click', () => {
     popup.style.display = 'flex';
@@ -38,30 +49,60 @@ loginBtn.addEventListener('click', (e) => {
     }
     
      // Si ambos campos son válidos
-     console.log('Email:', email);
-     console.log('Password:', password);
-     
-     // Aquí puedes añadir la lógica para enviar los datos al servidor
-     errorMessage.textContent = '';
-     passMessage.textContent = 'Inicio de sesión exitoso';
-     
+    console.log('Email:', email);
+    console.log('Password:', password);
+    
+    // Aquí puedes añadir la lógica para enviar los datos al servidor
+    errorMessage.textContent = '';
+    passMessage.textContent = 'Inicio de sesión exitoso';
+    
+    // Ocultar el pop-up después de un inicio de sesión exitoso
+    setTimeout(() => {
+        popup.style.display = 'none';
+        document.body.classList.remove('blur');
+    }, 1000);
+});
 
-     
-     // Ocultar el pop-up después de un inicio de sesión exitoso
-     setTimeout(() => {
-         popup.style.display = 'none';
-         main.classList.remove('blur');
-     }, 1000); 
- });
+forgotPassword.addEventListener('click', (e) => {
+    e.preventDefault();
+    emailInput.value = '';
+    passwordInput.value = '';
+    errorMessage.textContent = '';
+    loginSection.style.display = 'none';
+    forgotPasswordSection.style.display = 'grid';
+    forgotPasswordSection.style.marginTop = '17px';
+});
+
+resetBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    const newPassword = newPasswordInput.value.trim();
+    const confirmPassword = confirmPasswordInput.value.trim();
+    
+    if (newPassword.length < 6) {
+        resetErrorMessage.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
+        return;
+    }
+    
+    if (newPassword !== confirmPassword) {
+        resetErrorMessage.textContent = 'Las contraseñas no coinciden.';
+        return;
+    }
+    resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
+    
+    // Volver a la pantalla de login después de enviar el email de recuperación
+    setTimeout(() => {
+        forgotPasswordSection.style.display = 'none';
+        loginSection.style.display = 'grid';
+        passMessage.textContent = '';
+    }, 2000);
+});
 
 function validateEmail(email) {
     const re = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
     return re.test(email);
 }
 
+menu.addEventListener('click', () => alert("Tocaste boton menu"));
 
-
-menu.addEventListener('click', ()=> alert("Tocaste boton menu"))
-
-
-carrito.addEventListener('click', ()=> alert("Tocaste boton carrito"))
+carrito.addEventListener('click', () => alert("Tocaste boton carrito"));

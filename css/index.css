@@ -229,3 +229,14 @@ header .circulo-blanco button img {
     color: var(--exito);
     
 }
+
+#forgotPassword{
+    cursor: pointer;
+}
+
+.forgot-password{
+    display: grid;
+    gap: 12px;
+    color: var(--blanco);
+}
+
