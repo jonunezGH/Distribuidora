@@ -236,7 +236,7 @@ header .circulo-blanco button img {
     cursor: pointer;
 }
 
-.forgot-password {
+.forgot-password, .register {
     display: grid;
     gap: 12px;
     color: var(--blanco);
