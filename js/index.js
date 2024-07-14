@@ -17,9 +17,18 @@ const resetErrorMessage = document.getElementById('reset-error-message');
 const resetPassMessage = document.getElementById('reset-pass-message');
 const loginSection = document.getElementById('loginSection');
 const forgotPasswordSection = document.getElementById('forgotPasswordSection');
+const registerSection = document.getElementById('registerSection');
+const registerEmailInput = document.getElementById('registerEmail');
+const registerPasswordInput = document.getElementById('registerPassword');
+const confirmRegisterPasswordInput = document.getElementById('confirmRegisterPassword');
+const registerErrorMessage = document.getElementById('register-error-message');
+const registerBtn = document.getElementById('registerBtn');
+const backToLogin = document.getElementById('backToLogin');
+const signin = document.getElementById('signin');
 
 
 forgotPasswordSection.style.display = 'none';
+registerSection.style.display = 'none';
 
 usuario.addEventListener('click', () => {
     popup.style.display = 'flex';
@@ -48,7 +57,7 @@ loginBtn.addEventListener('click', (e) => {
         return;
     }
     
-     // Si ambos campos son válidos
+    // Si ambos campos son válidos
     console.log('Email:', email);
     console.log('Password:', password);
     
@@ -59,7 +68,7 @@ loginBtn.addEventListener('click', (e) => {
     // Ocultar el pop-up después de un inicio de sesión exitoso
     setTimeout(() => {
         popup.style.display = 'none';
-        document.body.classList.remove('blur');
+        main.classList.remove('blur');
     }, 1000);
 });
 
@@ -88,6 +97,7 @@ resetBtn.addEventListener('click', (e) => {
         resetErrorMessage.textContent = 'Las contraseñas no coinciden.';
         return;
     }
+    
     resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
     
     // Volver a la pantalla de login después de enviar el email de recuperación
@@ -96,6 +106,59 @@ resetBtn.addEventListener('click', (e) => {
         loginSection.style.display = 'grid';
         passMessage.textContent = '';
     }, 2000);
+});
+
+signin.addEventListener('click', (e) => {
+    e.preventDefault();
+    emailInput.value = '';
+    passwordInput.value = '';
+    errorMessage.textContent = '';
+    loginSection.style.display = 'none';
+    registerSection.style.display = 'grid';
+});
+
+registerBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    const registerEmail = registerEmailInput.value.trim();
+    const registerPassword = registerPasswordInput.value.trim();
+    const confirmRegisterPassword = confirmRegisterPasswordInput.value.trim();
+    
+    if (!validateEmail(registerEmail)) {
+        registerErrorMessage.textContent = 'Por favor ingresa un email válido.';
+        return;
+    }
+    
+    if (registerPassword.length < 6) {
+        registerErrorMessage.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        return;
+    }
+    
+    if (registerPassword !== confirmRegisterPassword) {
+        registerErrorMessage.textContent = 'Las contraseñas no coinciden.';
+        return;
+    }
+    
+    // Aquí puedes añadir la lógica para registrar al usuario
+    registerErrorMessage.textContent = '';
+    passMessage.textContent = 'Registro exitoso';
+    
+    // Volver a la pantalla de login después de registrar al usuario
+    setTimeout(() => {
+        registerSection.style.display = 'none';
+        loginSection.style.display = 'grid';
+        passMessage.textContent = '';
+    }, 2000);
+});
+
+backToLogin.addEventListener('click', (e) => {
+    e.preventDefault();
+    registerEmailInput.value = '';
+    registerPasswordInput.value = '';
+    confirmRegisterPasswordInput.value = '';
+    registerErrorMessage.textContent = '';
+    registerSection.style.display = 'none';
+    loginSection.style.display = 'grid';
 });
 
 function validateEmail(email) {

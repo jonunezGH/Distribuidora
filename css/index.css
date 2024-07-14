@@ -194,7 +194,7 @@ header .circulo-blanco button img {
     top: 10px;
     right: 10px;
     cursor: pointer;
-    filter:invert();
+    filter: invert();
 }
 
 /* Desenfocar fondo cuando el pop-up está activo */
@@ -225,18 +225,19 @@ header .circulo-blanco button img {
     max-width: 200px;
 }
 
-.verde-mensaje{
+.verde-mensaje {
     color: var(--exito);
-    
+
 }
 
-#forgotPassword{
+#forgotPassword,
+#signin,
+#backToLogin {
     cursor: pointer;
 }
 
-.forgot-password{
+.forgot-password {
     display: grid;
     gap: 12px;
     color: var(--blanco);
 }
-
