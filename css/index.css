@@ -56,7 +56,10 @@ body {
 
 @media (min-width: 600px) {
     body {
-        
+        display: flex;
+        flex-direction: column;
+        margin: auto;
+        align-items: center;
         background-image: url(/static/img/fondo2.jpg);
         background-size: cover;
         background-repeat: no-repeat;
@@ -83,6 +86,9 @@ main {
     position: relative;
     z-index: 1;
     border: 1px solid var(--blanco);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 footer {
@@ -304,17 +310,17 @@ header .circulo-blanco button img {
         align-items: center;
         padding: 0 10px;
     }
-    
+
     header .circulo-blanco img {
         width: 35px;
     }
-    
+
     header .custom-button img {
         width: 30px;
     }
 }
 
-#main img{
+#main img {
     width: 50rem;
     max-width: 100%;
 }
