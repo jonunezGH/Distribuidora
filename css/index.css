@@ -48,7 +48,7 @@ body {
 }
 
 body {
-    max-width: 430px !important;
+    
     background-image: url(/static/img/fondo.jpg);
     background-size: cover;
     background-repeat: no-repeat;
@@ -56,7 +56,7 @@ body {
 
 @media (min-width: 600px) {
     body {
-        max-width: 430px !important;
+        
         background-image: url(/static/img/fondo2.jpg);
         background-size: cover;
         background-repeat: no-repeat;
@@ -274,6 +274,7 @@ header .circulo-blanco button img {
     color: var(--blanco);
     display: block;
     transition: 0.3s;
+
 }
 
 .sidebar ul li a:hover {
@@ -311,4 +312,9 @@ header .circulo-blanco button img {
     header .custom-button img {
         width: 30px;
     }
+}
+
+#main img{
+    width: 50rem;
+    max-width: 100%;
 }
