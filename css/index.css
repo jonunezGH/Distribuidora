@@ -313,17 +313,40 @@ header .circulo-blanco button img {
 
 }
 
-#main img {
-    width: 50rem;
-    max-width: 100%;
+/* #main img {
+    max-width: 50rem;
+    display: flex;
+    justify-content: space-between;
+    max-height: auto;
+} */
+.banner {
+    background-image: url(/static/img/banner.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh; 
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
-.carrito{
+.banner h1, .banner p {
+    color: var(--blanco);
+    text-align: center;
+    margin: 0;
+    padding: 0;   
+}
+
+
+.carrito {
     display: grid;
     align-items: center;
 }
 
-.carrito-body{
+.carrito-body {
     background-color: var(--violeta-oscuro);
     display: grid;
     align-items: center;
