@@ -130,11 +130,6 @@ footer {
     margin-right: 5px;
 }
 
-h1 {
-    text-align: center;
-    font-size: 60px;
-    color: #B802BF;
-}
 
 .circulo-blanco {
     display: flex;
@@ -325,14 +320,21 @@ header .circulo-blanco button img {
     background-image: url(/static/img/banner.png);
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center;
     width: 100%;
-    min-height: 60vh; /* Altura mínima para que el banner sea visible en pantallas pequeñas */
+    max-height: 90vh;
+    min-height: 70vh; /* Altura mínima para que el banner sea visible en pantallas pequeñas */
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden; /* Para asegurar que el contenido no se salga de los bordes redondeados */
     margin-bottom: 1rem;
+}
+
+@media (min-width: 600px) {
+    .banner {
+        background-position: center;
+
+    }
 }
 
 .banner::before {
@@ -357,6 +359,13 @@ header .circulo-blanco button img {
     color: var(--blanco);
     margin: 0;
     padding: 0;
+}
+
+.text-content h1{
+    font-size: 30px;
+}
+.text-content p{
+    font-size: 18px;
 }
 
 .carrito {
