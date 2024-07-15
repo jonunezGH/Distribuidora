@@ -1,7 +1,8 @@
-const usuario = document.getElementById('usuario');
+// Abrir y cerrar el menú hamburguesa
 const menuButton = document.getElementById('menu');
 const sidebarMenu = document.getElementById('sidebarMenu');
 const closeMenu = document.getElementById('closeMenu');
+const usuario = document.getElementById('usuario');
 const carrito = document.getElementById('carrito');
 const popup = document.getElementById('popup');
 const closePopup = document.getElementById('closePopup');
@@ -28,7 +29,6 @@ const registerBtn = document.getElementById('registerBtn');
 const backToLogin = document.getElementById('backToLogin');
 const signin = document.getElementById('signin');
 
-
 forgotPasswordSection.style.display = 'none';
 registerSection.style.display = 'none';
 
@@ -45,28 +45,28 @@ closePopup.addEventListener('click', () => {
 
 loginBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    
+
     const email = emailInput.value.trim();
     const password = passwordInput.value.trim();
-    
+
     if (!validateEmail(email)) {
         errorMessage.textContent = 'Por favor ingresa un email válido.';
         return;
     }
-    
+
     if (password.length < 6) {
         errorMessage.textContent = 'La contraseña debe tener al menos 6 caracteres.';
         return;
     }
-    
+
     // Si ambos campos son válidos
     console.log('Email:', email);
     console.log('Password:', password);
-    
+
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
     passMessage.textContent = 'Inicio de sesión exitoso';
-    
+
     // Ocultar el pop-up después de un inicio de sesión exitoso
     setTimeout(() => {
         popup.style.display = 'none';
@@ -86,22 +86,22 @@ forgotPassword.addEventListener('click', (e) => {
 
 resetBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    
+
     const newPassword = newPasswordInput.value.trim();
     const confirmPassword = confirmPasswordInput.value.trim();
-    
+
     if (newPassword.length < 6) {
         resetErrorMessage.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
         return;
     }
-    
+
     if (newPassword !== confirmPassword) {
         resetErrorMessage.textContent = 'Las contraseñas no coinciden.';
         return;
     }
-    
+
     resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
-    
+
     // Volver a la pantalla de login después de enviar el email de recuperación
     setTimeout(() => {
         forgotPasswordSection.style.display = 'none';
@@ -121,30 +121,30 @@ signin.addEventListener('click', (e) => {
 
 registerBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    
+
     const registerEmail = registerEmailInput.value.trim();
     const registerPassword = registerPasswordInput.value.trim();
     const confirmRegisterPassword = confirmRegisterPasswordInput.value.trim();
-    
+
     if (!validateEmail(registerEmail)) {
         registerErrorMessage.textContent = 'Por favor ingresa un email válido.';
         return;
     }
-    
+
     if (registerPassword.length < 6) {
         registerErrorMessage.textContent = 'La contraseña debe tener al menos 6 caracteres.';
         return;
     }
-    
+
     if (registerPassword !== confirmRegisterPassword) {
         registerErrorMessage.textContent = 'Las contraseñas no coinciden.';
         return;
     }
-    
+
     // Aquí puedes añadir la lógica para registrar al usuario
     registerErrorMessage.textContent = '';
     passMessage.textContent = 'Registro exitoso';
-    
+
     // Volver a la pantalla de login después de registrar al usuario
     setTimeout(() => {
         registerSection.style.display = 'none';
@@ -174,6 +174,27 @@ menuButton.addEventListener('click', () => {
 
 closeMenu.addEventListener('click', () => {
     sidebarMenu.classList.remove('open-menu');
+});
+
+// Manejar la navegación y limpiar la URL
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+
+            // Actualizar la URL sin recargar la página
+            history.pushState(null, '', `#${targetId}`);
+
+            // Limpiar el fragmento de la URL después de la navegación
+            setTimeout(() => {
+                history.replaceState(null, '', ' ');
+            }, 500); // Ajusta el tiempo según sea necesario
+        }
+    });
 });
 
 carrito.addEventListener('click', () => alert("Tocaste boton carrito"));

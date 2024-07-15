@@ -48,7 +48,7 @@ body {
 }
 
 body {
-    
+
     background-image: url(/static/img/fondo.jpg);
     background-size: cover;
     background-repeat: no-repeat;
@@ -308,16 +308,9 @@ header .circulo-blanco button img {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0 10px;
     }
 
-    header .circulo-blanco img {
-        width: 35px;
-    }
 
-    header .custom-button img {
-        width: 45px;
-    }
 }
 
 #main img {
