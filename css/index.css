@@ -317,3 +317,18 @@ header .circulo-blanco button img {
     width: 50rem;
     max-width: 100%;
 }
+
+.carrito{
+    display: grid;
+    align-items: center;
+}
+
+.carrito-body{
+    background-color: var(--violeta-oscuro);
+    display: grid;
+    align-items: center;
+}
+
+.carrito h2 {
+    color: var(--violeta-oscuro);
+}

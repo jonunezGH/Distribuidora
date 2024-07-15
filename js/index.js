@@ -28,9 +28,11 @@ const registerErrorMessage = document.getElementById('register-error-message');
 const registerBtn = document.getElementById('registerBtn');
 const backToLogin = document.getElementById('backToLogin');
 const signin = document.getElementById('signin');
+const carritoProductos = document.getElementById('carritoProductos');
 
 forgotPasswordSection.style.display = 'none';
 registerSection.style.display = 'none';
+carritoProductos.style.display = 'none';
 
 usuario.addEventListener('click', () => {
     popup.style.display = 'flex';
@@ -197,4 +199,8 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
-carrito.addEventListener('click', () => alert("Tocaste boton carrito"));
+carrito.addEventListener('click', () => {
+    carritoProductos.style.display = 'grid';
+
+}
+);
