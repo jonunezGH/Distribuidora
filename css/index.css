@@ -308,12 +308,12 @@ header .circulo-blanco button img {
 
 }
 
- #main img {
+#main img {
     max-width: 50rem;
     display: flex;
     justify-content: space-between;
     max-height: auto;
-} 
+}
 
 .banner {
     position: relative;
@@ -322,18 +322,17 @@ header .circulo-blanco button img {
     background-size: cover;
     width: 100%;
     max-height: 90vh;
-    min-height: 70vh; /* Altura mínima para que el banner sea visible en pantallas pequeñas */
+    min-height: 70vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden; /* Para asegurar que el contenido no se salga de los bordes redondeados */
+    overflow: hidden;
     margin-bottom: 1rem;
 }
 
 @media (min-width: 600px) {
     .banner {
         background-position: center;
-
     }
 }
 
@@ -344,28 +343,59 @@ header .circulo-blanco button img {
     left: 0;
     right: 0;
     bottom: 0;
-    background: inherit; /* Usar el mismo fondo del banner */
-    filter: blur(5px) brightness(75%); /* Aplicar desenfoque */
-    z-index: 1; /* Asegurar que el desenfoque esté detrás del texto */
+    background: inherit;
+    filter: blur(5px) brightness(75%);
+    z-index: 1;
 }
 
 .text-content {
     position: relative;
-    z-index: 2; /* Asegurar que el texto esté por encima del fondo desenfocado */
+    z-index: 2;
     text-align: center;
 }
 
-.text-content h1, .text-content p {
+.text-content h1,
+.text-content p {
     color: var(--blanco);
     margin: 0;
     padding: 0;
 }
 
-.text-content h1{
+.text-content h1 {
     font-size: 30px;
 }
-.text-content p{
+
+.text-content p {
     font-size: 18px;
+}
+
+.search-bar {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-bar input[type="text"] {
+    width: 300px;
+    padding: 10px;
+    border: 1px solid var(--claro);
+    border-radius: 24px;
+    font-size: 16px;
+}
+
+.search-bar button {
+    padding: 10px 10px;
+    border: none;
+    background-color: var(--blanco);
+    color: var(--violeta-claro);
+    border-radius: 50%;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: var(--claro);
 }
 
 .carrito {
