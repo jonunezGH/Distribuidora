@@ -271,8 +271,14 @@ function actualizarCarrito() {
 }
 
 carritoBtn.addEventListener('click', () => {
-    carritoProductos.style.display = 'grid';
+    if ( carritoProductos.style.display == 'none') {
+        carritoProductos.style.display = 'grid';
+        actualizarCarrito();
+    } else {
+        carritoProductos.style.display = 'none';
     actualizarCarrito();
+    }
+    
 });
 
 actualizarCarrito();
