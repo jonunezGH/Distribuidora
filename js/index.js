@@ -336,7 +336,7 @@ function generarGaleriaProductos() {
         productoElement.classList.add('producto-galeria');
 
         productoElement.innerHTML = `
-            <div class="producto-galeria">
+        <div class="producto-galeria">
             <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
             <div class="producto-info">
                 <h2 class="producto-nombre">${producto.nombre}</h2>
@@ -348,6 +348,7 @@ function generarGaleriaProductos() {
                     <span class="producto-cantidad">${producto.cantidad}</span>
                     <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
                 </div>
+            </div>
         </div>
         `;
 

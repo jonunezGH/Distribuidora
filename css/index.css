@@ -527,7 +527,7 @@ header .circulo-blanco button img {
     background-color: var(--violeta-oscuro);
     border-radius: 24px;
     color: var(--blanco);
-    margin: 20px auto;
+    margin: 10px auto;
     width: 100%;
     max-width: 1200px; /* Ajusta el tamaño máximo según sea necesario */
     display: flex;
