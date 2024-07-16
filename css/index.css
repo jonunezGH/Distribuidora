@@ -467,7 +467,6 @@ header .circulo-blanco button img {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    margin-top: 20px;
     text-align: center;
 }
 
@@ -482,3 +481,42 @@ header .circulo-blanco button img {
     margin: 5px 0;
     color: var(--negro);
 }
+
+.carrito-slide {
+    height: 80%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    background-color: var(--blanco);
+    overflow-x: hidden; 
+    transition: 0.5s;
+    padding-top: 60px;
+    z-index: 200;
+  }
+  
+  .carrito-slide .cerrar-slide {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    transition: 0.5s;
+    cursor: pointer;
+  }
+  
+  .carrito-slide h2 {
+    text-align: center;
+  }
+  
+  .carrito-total {
+    padding: 15px;
+    text-align: center;
+  }
+  
+  .fondo-carrito {
+    background-color: #f2f2f2;
+    padding: 15px;
+    border-radius: 8px;
+  }

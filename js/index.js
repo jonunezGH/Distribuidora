@@ -212,6 +212,34 @@ let productosEnCarrito = [
     },
     {
         nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+        precio: 3000,
+        cantidad: 5,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    },
+    {
+        nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+        precio: 3000,
+        cantidad: 5,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    },
+    {
+        nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+        precio: 3000,
+        cantidad: 5,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    },
+    {
+        nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+        precio: 3000,
+        cantidad: 5,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    },
+    {
+        nombre: 'Cerveza Patagonia',
         descripcion: 'Cerveza Patagonia 710cc IPA Estelar',
         precio: 1500,
         cantidad: 1,
@@ -279,6 +307,22 @@ carritoBtn.addEventListener('click', () => {
     actualizarCarrito();
     }
     
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const carritoButton = document.getElementById('carrito');
+  const carritoSlide = document.getElementById('carritoProductos');
+  const closeButton = document.querySelector('.cerrar-slide');
+
+  carritoButton.addEventListener('click', () => {
+    carritoSlide.style.width = '350px'; // Ancho del panel deslizante
+  });
+
+  closeButton.addEventListener('click', () => {
+    carritoSlide.style.width = '0';
+    carritoSlide.style.transition = '0.5';
+    carritoSlide.style.display = 'none';
+  });
 });
 
 actualizarCarrito();
