@@ -223,7 +223,7 @@ let productos = [{
     cantidad: 0
 },
 {
-    nombre: 'Cerveza Bad',
+    nombre: 'whisky Jack Daniels 750ml',
     descripcion: 'whisky Jack Daniels 750ml',
     precio: 1000,
     categoria: 'whisky',
