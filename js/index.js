@@ -212,7 +212,27 @@ let productos = [{
     stock: 10,
     imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg',
     cantidad: 0
-}];
+},
+{
+    nombre: 'Cerveza Bad',
+    descripcion: 'Cerveza Bud 440cc IPA Estelar',
+    precio: 1000,
+    categoria: 'Cerveza',
+    stock: 10,
+    imagen: '/static/img/productos/bud.jpeg',
+    cantidad: 0
+},
+{
+    nombre: 'Cerveza Bad',
+    descripcion: 'whisky Jack Daniels 750ml',
+    precio: 1000,
+    categoria: 'whisky',
+    stock: 10,
+    imagen: '/static/img/productos/Jack Daniels.jpg',
+    cantidad: 0
+},
+
+];
 
 let productosEnCarrito = [];
 
@@ -300,12 +320,23 @@ function generarGaleriaProductos() {
     const productosSection = document.getElementById('productos');
     productosSection.innerHTML = ''; // Limpiar la galería de productos
 
+    let categoriasAgregadas = new Set();
+
     productos.forEach(producto => {
+        if (!categoriasAgregadas.has(producto.categoria)) {
+            const categoriaElement = document.createElement('h2');
+            categoriaElement.innerText = producto.categoria;
+            categoriaElement.id = producto.categoria.toLowerCase();
+            categoriaElement.style.color = '#571E57';
+            productosSection.appendChild(categoriaElement);
+            categoriasAgregadas.add(producto.categoria);
+        }
+
         const productoElement = document.createElement('div');
         productoElement.classList.add('producto-galeria');
 
         productoElement.innerHTML = `
-        <div class="producto-galeria">
+            <div class="producto-galeria">
             <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
             <div class="producto-info">
                 <h2 class="producto-nombre">${producto.nombre}</h2>
@@ -358,4 +389,22 @@ function actualizarGaleria() {
             cantidadElement.textContent = producto.cantidad;
         }
     });
+}
+
+function agregarAlCarrito(producto) {
+    const productoExistente = productosEnCarrito.find(item => item.nombre === producto.nombre);
+
+    if (productoExistente) {
+        if (productoExistente.cantidad < producto.stock) {
+            productoExistente.cantidad++;
+        }
+    } else {
+        if (producto.cantidad > 0) {
+            productosEnCarrito.push({
+                ...producto
+            });
+        }
+    }
+
+    actualizarCarrito();
 }
