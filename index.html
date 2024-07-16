@@ -56,6 +56,26 @@
     </div>
     <!-- filtros  -->
 
+    <div class="chatbot-trigger" id="chatbotTrigger">
+      <span>¿Necesitas ayuda?</span>
+      <img src="/static/img/chat1.png" alt="Chat Icon" class="chat-icon">
+  </div>
+  
+  <div class="chatbot-container" id="chatbot">
+      <div class="chatbot-header">
+          <img src="/static/img/chat1.png" alt="Chat Icon" class="chat-icon">
+          Chatbot GoGO
+          <span class="close-chatbot" onclick="toggleChatbot()"><img style="filter: invert();" src="/static/img/cerrar.png" width="25" alt=""></span>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages">
+          <!-- Mensajes del chatbot -->
+      </div>
+      <div class="chatbot-input">
+          <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+          <button onclick="sendMessage()">Enviar</button>
+      </div>
+  </div>
+
     <div id="carritoProductos" class="carrito-slide">
       <span class="cerrar-slide"><img style="filter: invert();" src="/static/img/cerrar.png" width="25" alt=""></span>
       <h2>Carrito</h2>
@@ -131,7 +151,12 @@
     </div>
   </div>
 
+  
+   
+
+
   <script src="js/index.js"></script>
+  <script src="js/chatbot.js"></script>
   <!-- <script>
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', () => {
