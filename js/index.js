@@ -318,11 +318,15 @@ document.addEventListener('DOMContentLoaded', () => {
     carritoSlide.style.width = '350px'; // Ancho del panel deslizante
   });
 
-  closeButton.addEventListener('click', () => {
-    carritoSlide.style.width = '0';
-    carritoSlide.style.transition = '0.5';
-    carritoSlide.style.display = 'none';
-  });
+  
+closeButton.addEventListener('click', () => {
+    carritoSlide.classList.remove('mostrar');
+    setTimeout(() => {
+        carritoSlide.style.width = '0';
+        carritoSlide.style.display = 'none';
+    }, 100); // Duración de la transición
+});
 });
 
 actualizarCarrito();
+
