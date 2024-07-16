@@ -521,3 +521,31 @@ header .circulo-blanco button img {
     padding: 15px;
     border-radius: 8px;
   }
+
+  .producto-galeria{
+    padding: 10px;
+    background-color: var(--violeta-oscuro);
+    border-radius: 24px;
+    color: var(--blanco);
+    margin: 20px auto;
+    width: 100%;
+    max-width: 1200px; /* Ajusta el tamaño máximo según sea necesario */
+    display: flex;
+    gap: 1rem;
+  }
+
+  .producto-galeria .producto-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  .producto-precio{
+    margin-top: 30px;
+    font-weight: bold;
+    text-align: center;
+  }
+.producto-descripcion{
+    margin-top: 5px;
+}

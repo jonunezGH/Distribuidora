@@ -32,6 +32,7 @@ const carritoBtn = document.getElementById('carrito');
 const productosLista = document.querySelector('.productos-lista');
 const totalCantidad = document.getElementById('totalCantidad');
 const totalPrecio = document.getElementById('totalPrecio');
+const productoUnidad = document.getElementById('productos');
 
 forgotPasswordSection.style.display = 'none';
 registerSection.style.display = 'none';
@@ -202,57 +203,18 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
-let productosEnCarrito = [
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-        precio: 3000,
-        cantidad: 5,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    },
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-        precio: 3000,
-        cantidad: 5,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    },
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-        precio: 3000,
-        cantidad: 5,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    },
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-        precio: 3000,
-        cantidad: 5,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    },
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-        precio: 3000,
-        cantidad: 5,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    },
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 710cc IPA Estelar',
-        precio: 1500,
-        cantidad: 1,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    },
-    {
-        nombre: 'Cerveza Patagonia',
-        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-        precio: 1000,
-        cantidad: 2,
-        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
-    }
-];
+
+let productos = [{
+    nombre: 'Cerveza Patagonia',
+    descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+    precio: 1000,
+    categoria: 'Cerveza',
+    stock: 10,
+    imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg',
+    cantidad: 0
+}];
+
+let productosEnCarrito = [];
 
 function actualizarCarrito() {
     productosLista.innerHTML = ''; // Resetear el contenido del carrito
@@ -260,7 +222,7 @@ function actualizarCarrito() {
     let totalCantidadCarrito = 0;
     let totalPrecioCarrito = 0;
 
-    productosEnCarrito.forEach((producto, index) => {
+    productosEnCarrito.forEach((producto) => {
         const productoElement = document.createElement('div');
         productoElement.classList.add('producto');
         productoElement.innerHTML = `
@@ -279,13 +241,20 @@ function actualizarCarrito() {
         productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
             if (producto.cantidad > 0) {
                 producto.cantidad--;
+                if (producto.cantidad === 0) {
+                    productosEnCarrito = productosEnCarrito.filter(item => item.nombre !== producto.nombre);
+                }
                 actualizarCarrito();
+                actualizarGaleria();
             }
         });
 
         productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
-            producto.cantidad++;
-            actualizarCarrito();
+            if (producto.cantidad < producto.stock) {
+                producto.cantidad++;
+                actualizarCarrito();
+                actualizarGaleria();
+            }
         });
 
         totalCantidadCarrito += producto.cantidad;
@@ -299,34 +268,94 @@ function actualizarCarrito() {
 }
 
 carritoBtn.addEventListener('click', () => {
-    if ( carritoProductos.style.display == 'none') {
+    if (carritoProductos.style.display == 'none') {
         carritoProductos.style.display = 'grid';
         actualizarCarrito();
     } else {
         carritoProductos.style.display = 'none';
-    actualizarCarrito();
     }
-    
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  const carritoButton = document.getElementById('carrito');
-  const carritoSlide = document.getElementById('carritoProductos');
-  const closeButton = document.querySelector('.cerrar-slide');
+    const carritoButton = document.getElementById('carrito');
+    const carritoSlide = document.getElementById('carritoProductos');
+    const closeButton = document.querySelector('.cerrar-slide');
 
-  carritoButton.addEventListener('click', () => {
-    carritoSlide.style.width = '350px'; // Ancho del panel deslizante
-  });
+    carritoButton.addEventListener('click', () => {
+        carritoSlide.style.width = '350px'; // Ancho del panel deslizante
+    });
 
-  
-closeButton.addEventListener('click', () => {
-    carritoSlide.classList.remove('mostrar');
-    setTimeout(() => {
-        carritoSlide.style.width = '0';
-        carritoSlide.style.display = 'none';
-    }, 100); // Duración de la transición
+    closeButton.addEventListener('click', () => {
+        carritoSlide.classList.remove('mostrar');
+        setTimeout(() => {
+            carritoSlide.style.width = '0';
+            carritoSlide.style.display = 'none';
+        }, 100); // Duración de la transición
+    });
+
+    generarGaleriaProductos(); // Generar la galería de productos al cargar la página
 });
-});
 
-actualizarCarrito();
+function generarGaleriaProductos() {
+    const productosSection = document.getElementById('productos');
+    productosSection.innerHTML = ''; // Limpiar la galería de productos
 
+    productos.forEach(producto => {
+        const productoElement = document.createElement('div');
+        productoElement.classList.add('producto-galeria');
+
+        productoElement.innerHTML = `
+        <div class="producto-galeria">
+            <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+            <div class="producto-info">
+                <h2 class="producto-nombre">${producto.nombre}</h2>
+                <p class="producto-descripcion">${producto.descripcion}</p>
+                <p class="producto-precio">$${producto.precio}</p>
+                </div>
+                <div class="producto-controles">
+                    <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
+                    <span class="producto-cantidad">${producto.cantidad}</span>
+                    <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                </div>
+        </div>
+        `;
+
+        productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
+            if (producto.cantidad > 0) {
+                producto.cantidad--;
+                if (producto.cantidad === 0) {
+                    productosEnCarrito = productosEnCarrito.filter(item => item.nombre !== producto.nombre);
+                }
+                actualizarGaleria();
+                actualizarCarrito();
+            }
+        });
+
+        productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
+            if (producto.cantidad < producto.stock) {
+                producto.cantidad++;
+                if (!productosEnCarrito.includes(producto)) {
+                    productosEnCarrito.push(producto);
+                }
+                actualizarGaleria();
+                actualizarCarrito();
+            }
+        });
+
+        productosSection.appendChild(productoElement);
+    });
+}
+
+function actualizarGaleria() {
+    const productoElements = document.querySelectorAll('.producto-galeria');
+
+    productoElements.forEach(element => {
+        const productoNombre = element.querySelector('.producto-nombre').innerText;
+        const producto = productos.find(p => p.nombre === productoNombre);
+
+        if (producto) {
+            const cantidadElement = element.querySelector('.producto-cantidad');
+            cantidadElement.textContent = producto.cantidad;
+        }
+    });
+}
