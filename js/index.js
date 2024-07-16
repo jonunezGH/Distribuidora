@@ -3,7 +3,6 @@ const menuButton = document.getElementById('menu');
 const sidebarMenu = document.getElementById('sidebarMenu');
 const closeMenu = document.getElementById('closeMenu');
 const usuario = document.getElementById('usuario');
-const carrito = document.getElementById('carrito');
 const popup = document.getElementById('popup');
 const closePopup = document.getElementById('closePopup');
 const main = document.getElementById('main');
@@ -29,6 +28,10 @@ const registerBtn = document.getElementById('registerBtn');
 const backToLogin = document.getElementById('backToLogin');
 const signin = document.getElementById('signin');
 const carritoProductos = document.getElementById('carritoProductos');
+const carritoBtn = document.getElementById('carrito');
+const productosLista = document.querySelector('.productos-lista');
+const totalCantidad = document.getElementById('totalCantidad');
+const totalPrecio = document.getElementById('totalPrecio');
 
 forgotPasswordSection.style.display = 'none';
 registerSection.style.display = 'none';
@@ -199,8 +202,77 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
-carrito.addEventListener('click', () => {
-    carritoProductos.style.display = 'grid';
+let productosEnCarrito = [
+    {
+        nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+        precio: 3000,
+        cantidad: 5,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    },
+    {
+        nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 710cc IPA Estelar',
+        precio: 1500,
+        cantidad: 1,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    },
+    {
+        nombre: 'Cerveza Patagonia',
+        descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
+        precio: 1000,
+        cantidad: 2,
+        imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg'
+    }
+];
 
+function actualizarCarrito() {
+    productosLista.innerHTML = ''; // Resetear el contenido del carrito
+
+    let totalCantidadCarrito = 0;
+    let totalPrecioCarrito = 0;
+
+    productosEnCarrito.forEach((producto, index) => {
+        const productoElement = document.createElement('div');
+        productoElement.classList.add('producto');
+        productoElement.innerHTML = `
+            <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+            <div class="producto-info">
+                <h3 class="producto-nombre">${producto.nombre}</h3>
+                <p class="producto-descripcion">${producto.descripcion}</p>
+            </div>
+            <div class="producto-controles">
+                <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
+                <span class="producto-cantidad">${producto.cantidad}</span>
+                <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+            </div>
+        `;
+
+        productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
+            if (producto.cantidad > 0) {
+                producto.cantidad--;
+                actualizarCarrito();
+            }
+        });
+
+        productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
+            producto.cantidad++;
+            actualizarCarrito();
+        });
+
+        totalCantidadCarrito += producto.cantidad;
+        totalPrecioCarrito += producto.cantidad * producto.precio;
+
+        productosLista.appendChild(productoElement);
+    });
+
+    totalCantidad.innerText = totalCantidadCarrito;
+    totalPrecio.innerText = totalPrecioCarrito.toFixed(2);
 }
-);
+
+carritoBtn.addEventListener('click', () => {
+    carritoProductos.style.display = 'grid';
+    actualizarCarrito();
+});
+
+actualizarCarrito();
