@@ -483,7 +483,7 @@ header .circulo-blanco button img {
 }
 
 .carrito-slide {
-    height: 80%;
+    height: 70%;
     width: 0;
     position: fixed;
     z-index: 1;
