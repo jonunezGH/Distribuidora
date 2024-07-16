@@ -408,7 +408,6 @@ header .circulo-blanco button img {
     max-width: 1200px; /* Ajusta el tamaño máximo según sea necesario */
     display: grid;
     gap: 1rem;
-    margin-top: 20px;
 }
 
 .producto {
@@ -488,7 +487,7 @@ header .circulo-blanco button img {
     width: 0;
     position: fixed;
     z-index: 1;
-    top: 0;
+    top: 0.5;
     right: 0;
     background-color: var(--blanco);
     overflow-x: hidden; 
