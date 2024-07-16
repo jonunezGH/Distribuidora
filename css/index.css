@@ -627,6 +627,7 @@ header .circulo-blanco button img {
     color: #fff;
     padding: 10px;
     border-radius: 10px;
+    text-align: center;
 }
 .chatbot-trigger img {
     width: 100px;
