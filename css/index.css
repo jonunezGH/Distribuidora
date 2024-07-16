@@ -404,7 +404,10 @@ header .circulo-blanco button img {
     border-radius: 24px;
     color: var(--blanco);
     margin: 20px auto;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 1200px; /* Ajusta el tamaño máximo según sea necesario */
+    display: grid;
+    gap: 1rem;
 }
 
 .producto {
