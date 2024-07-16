@@ -1,10 +1,13 @@
 function toggleChatbot() {
     const chatbot = document.getElementById('chatbot');
     const trigger = document.getElementById('chatbotTrigger');
+    const ayuda = document.getElementById('ayuda');
     const isChatbotVisible = chatbot.style.display === 'block';
     
     chatbot.style.display = isChatbotVisible ? 'none' : 'block';
     trigger.style.display = isChatbotVisible ? 'flex' : 'none';
+    ayuda.style.display ='none';
+
 }
 
 function sendMessage() {
