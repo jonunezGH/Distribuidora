@@ -398,6 +398,7 @@ header .circulo-blanco button img {
     /* Ajusta el tamaño máximo según sea necesario */
     display: grid;
     gap: 1rem;
+    border: solid 1px var(--claro);
 }
 
 .producto {
