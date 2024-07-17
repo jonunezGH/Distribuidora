@@ -16,9 +16,11 @@ let inactivityTimeout;
             const chatbot = document.getElementById('chatbot');
             const trigger = document.getElementById('chatbotTrigger');
             const isChatbotVisible = chatbot.style.display === 'block';
+            const ayuda = document.getElementById('ayuda');
             
             chatbot.style.display = isChatbotVisible ? 'none' : 'block';
             trigger.style.display = isChatbotVisible ? 'grid' : 'none';
+            ayuda.style.display = 'none';
 
             if (!isChatbotVisible) {
                 simulateBotMessages();
