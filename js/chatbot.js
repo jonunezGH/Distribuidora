@@ -35,6 +35,7 @@ let inactivityTimeout;
                 appendMessage(message, 'user-message');
                 input.value = '';
                 resetInactivityTimer();
+                simulateBotResponse(message);
             }
         }
 
@@ -48,10 +49,8 @@ let inactivityTimeout;
 
         function simulateBotMessages() {
             const botMessages = [
-                "¡Hola! Soy tu mascota virtual.",
                 "¿En qué puedo ayudarte hoy?",
-                "Estoy aquí para hacer tu día mejor.",
-                "¿Necesitas alguna recomendación?"
+                "Solo entiendo estas palabras: <br>-ayuda <br>-horario <br>-productos <br>-contacto <br>-ubicación <br>-envios",
             ];
 
             botMessages.forEach((msg, index) => {
@@ -72,6 +71,32 @@ let inactivityTimeout;
             resetInactivityTimer();
         }
 
+        function simulateBotResponse(userMessage) {
+            // Diccionario de respuestas predefinidas
+            const responses = {
+                "hola": "¡Hola! ¿Cómo estás?",
+                "ayuda": "Claro, ¿en qué puedo ayudarte?",
+                "horario": "Nuestro horario de atención es de 9 AM a 6 PM de lunes a viernes.",
+                "productos": "Ofrecemos una variedad de bebidas, incluyendo aguas, jugos, refrescos y bebidas alcohólicas.",
+                "contacto": "Puedes contactarnos al 123-456-7890 o por correo a contacto@distribuidorabebidas.com.",
+                "ubicacion": "Nos encontramos en la calle Principal 123, Santa Fe.",
+                "ubicación": "Nos encontramos en la calle Principal 123, Santa Fe.",
+                "envios": "Realizamos envíos a domicilio de lunes a viernes. Los pedidos realizados antes de las 3 PM se entregan el mismo día."
+            };
+
+            let botResponse = "Lo siento, no entiendo tu mensaje.";
+            
+            // Buscar respuesta basada en palabras clave
+            for (const [key, response] of Object.entries(responses)) {
+                if (userMessage.toLowerCase().includes(key)) {
+                    botResponse = response;
+                    break;
+                }
+            }
+
+            appendBotMessage(botResponse);
+        }
+
         setTimeout(() => {
             document.getElementById('chatbotTrigger').style.display = 'grid';
             resetInactivityTimer();
@@ -85,4 +110,4 @@ let inactivityTimeout;
         document.getElementById('chatbot').addEventListener('click', resetInactivityTimer);
         document.getElementById('chatbotMessages').addEventListener('click', resetInactivityTimer);
         document.getElementById('chatInput').addEventListener('keydown', resetInactivityTimer);
-   
+    
