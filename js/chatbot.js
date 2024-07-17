@@ -81,7 +81,17 @@ let inactivityTimeout;
                 "contacto": "Puedes contactarnos al 123-456-7890 o por correo a contacto@distribuidorabebidas.com.",
                 "ubicacion": "Nos encontramos en la calle Principal 123, Santa Fe.",
                 "ubicación": "Nos encontramos en la calle Principal 123, Santa Fe.",
-                "envios": "Realizamos envíos a domicilio de lunes a viernes. Los pedidos realizados antes de las 3 PM se entregan el mismo día."
+                "envios": "Realizamos envíos a domicilio de lunes a viernes. Los pedidos realizados antes de las 3 PM se entregan el mismo día.",
+                //anti bardo
+                "boludo": "¿Y qué? No me importa gato.",
+                "Pelotudo": "Hablás por vos",
+                "Forro": "Eso lo dirás vos",
+                "Sorete": "Eso dice mucho más de vos que de mí",
+                "Hijo de puta": "¿Algo más?",
+                "Mogólico": "Es tu opinión",
+                "Estúpido": "No me interesa",
+                "puto": "Mirá quien habla",
+            
             };
 
             let botResponse = "Lo siento, no entiendo tu mensaje.";
