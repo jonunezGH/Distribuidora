@@ -3,10 +3,10 @@ function toggleChatbot() {
     const trigger = document.getElementById('chatbotTrigger');
     const ayuda = document.getElementById('ayuda');
     const isChatbotVisible = chatbot.style.display === 'block';
-    
+
     chatbot.style.display = isChatbotVisible ? 'none' : 'block';
     trigger.style.display = isChatbotVisible ? 'flex' : 'none';
-    ayuda.style.display ='none';
+    ayuda.style.display = 'none';
 
 }
 
@@ -34,7 +34,7 @@ function simulateBotMessages() {
         "Estoy aquí para hacer tu día mejor.",
         "¿Necesitas alguna recomendación?"
     ];
-    
+
     botMessages.forEach((msg, index) => {
         setTimeout(() => {
             appendBotMessage(msg);
@@ -52,10 +52,9 @@ function appendBotMessage(message) {
     document.getElementById('chatbotMessages').appendChild(messageContainer);
 }
 
-// Mostrar el icono de la mascota después de 1 segundo
 setTimeout(() => {
     document.getElementById('chatbotTrigger').style.display = 'grid';
-}, 1000);
+}, 1500);
 
 // Inicializar el chatbot y simular los mensajes del bot
 document.getElementById('chatbotTrigger').addEventListener('click', () => {

@@ -394,7 +394,8 @@ header .circulo-blanco button img {
     color: var(--blanco);
     margin: 20px auto;
     width: 100%;
-    max-width: 1200px; /* Ajusta el tamaño máximo según sea necesario */
+    max-width: 1200px;
+    /* Ajusta el tamaño máximo según sea necesario */
     display: grid;
     gap: 1rem;
 }
@@ -436,17 +437,19 @@ header .circulo-blanco button img {
     gap: 15px;
 }
 
-.btn-disminuir, .btn-aumentar {
+.btn-disminuir,
+.btn-aumentar {
     color: var(--violeta-oscuro);
     background-color: transparent;
     border: none;
     cursor: pointer;
 }
 
-.producto-cantidad{
+.producto-cantidad {
     background-color: var(--claro);
     color: var(--negro);
-    font-size: 1.2rem;;
+    font-size: 1.2rem;
+    ;
     font-weight: bold;
     padding: 5px;
     border-radius: 5px;
@@ -459,7 +462,7 @@ header .circulo-blanco button img {
     text-align: center;
 }
 
-.fondo-carrito{
+.fondo-carrito {
     background-color: var(--claro);
     padding: 15px;
     border-radius: 12px;
@@ -479,13 +482,13 @@ header .circulo-blanco button img {
     top: 0.5;
     right: 0;
     background-color: var(--blanco);
-    overflow-x: hidden; 
+    overflow-x: hidden;
     transition: 0.5s;
     padding-top: 60px;
     z-index: 200;
-  }
-  
-  .carrito-slide .cerrar-slide {
+}
+
+.carrito-slide .cerrar-slide {
     position: absolute;
     top: 20px;
     right: 25px;
@@ -493,50 +496,53 @@ header .circulo-blanco button img {
     margin-left: 50px;
     transition: 0.5s;
     cursor: pointer;
-  }
-  
-  .carrito-slide h2 {
+}
+
+.carrito-slide h2 {
     text-align: center;
-  }
-  
-  .carrito-total {
+}
+
+.carrito-total {
     padding: 15px;
     text-align: center;
-  }
-  
-  .fondo-carrito {
+}
+
+.fondo-carrito {
     background-color: #f2f2f2;
     padding: 15px;
     border-radius: 8px;
-  }
+}
 
-  .producto-galeria{
+.producto-galeria {
     padding: 10px;
     background-color: var(--violeta-oscuro);
     border-radius: 24px;
     color: var(--blanco);
     margin: 10px auto;
     width: 100%;
-    max-width: 1200px; /* Ajusta el tamaño máximo según sea necesario */
+    max-width: 1200px;
+    /* Ajusta el tamaño máximo según sea necesario */
     display: flex;
     gap: 1rem;
-  }
+}
 
-  .producto-galeria .producto-img {
+.producto-galeria .producto-img {
     width: 100px;
     height: 100px;
     object-fit: cover;
     border-radius: 5px;
-  }
+}
 
-  .producto-precio{
+.producto-precio {
     margin-top: 30px;
     font-weight: bold;
     text-align: center;
-  }
-.producto-descripcion{
+}
+
+.producto-descripcion {
     margin-top: 5px;
 }
+
 .chatbot-container {
     width: 300px;
     border: 1px solid #ccc;
@@ -546,9 +552,12 @@ header .circulo-blanco button img {
     right: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     background-color: #fff;
-    z-index: 1000; /* Asegúrate de que esté encima del footer */
-    display: none; /* Inicialmente oculto */
+    z-index: 1000;
+    /* Asegúrate de que esté encima del footer */
+    display: none;
+    /* Inicialmente oculto */
 }
+
 .chatbot-header {
     background-color: var(--violeta-claro);
     color: #fff;
@@ -558,32 +567,39 @@ header .circulo-blanco button img {
     align-items: center;
     justify-content: space-between;
 }
+
 .chat-icon {
     width: 30px;
     height: 30px;
 }
+
 .close-chatbot {
     cursor: pointer;
 }
+
 .chatbot-messages {
     padding: 10px;
     height: 200px;
     overflow-y: auto;
 }
+
 .chatbot-message {
     margin-bottom: 10px;
 }
+
 .bot-message {
     background-color: #e9e9e9;
     border-radius: 10px;
     padding: 10px;
     width: fit-content;
 }
+
 .chatbot-input {
     display: flex;
     padding: 10px;
     border-top: 1px solid #ccc;
 }
+
 .chatbot-input input {
     flex: 1;
     padding: 10px;
@@ -591,6 +607,7 @@ header .circulo-blanco button img {
     border-radius: 5px;
     margin-right: 5px;
 }
+
 .chatbot-input button {
     padding: 10px 20px;
     background-color: var(--violeta-claro);
@@ -599,9 +616,11 @@ header .circulo-blanco button img {
     border-radius: 5px;
     cursor: pointer;
 }
+
 .chatbot-header img {
     margin-right: 10px;
 }
+
 .chatbot-message img {
     width: 50px;
     height: 50px;
@@ -609,19 +628,21 @@ header .circulo-blanco button img {
     border-radius: 50%;
     vertical-align: middle;
 }
+
 .chatbot-trigger {
     position: fixed;
     bottom: 20px;
     right: 20px;
     cursor: pointer;
     margin-bottom: 4.7rem;
-    display: none; /* Inicialmente oculto */
-    display: grid;
+    display: none;
+    /* Inicialmente oculto */
+    display: none;
     align-items: center;
     background-color: transparent;
 }
 
-.chatbot-trigger span{
+.chatbot-trigger span {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     background-color: #B802BF;
     color: #fff;
@@ -629,8 +650,9 @@ header .circulo-blanco button img {
     border-radius: 10px;
     text-align: center;
 }
+
 .chatbot-trigger img {
     width: 100px;
     height: 100px;
-    margin-left:8rem;
+    margin-left: 8rem;
 }
