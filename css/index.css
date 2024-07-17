@@ -434,7 +434,7 @@ header .circulo-blanco button img {
 .producto-controles {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .btn-disminuir,
@@ -513,19 +513,25 @@ header .circulo-blanco button img {
     border-radius: 8px;
 }
 
+.productos-section{
+    max-width: 100%;
+    margin: auto;
+}
+
 .producto-galeria {
-    width: 100%;
+    
     padding: 10px;
     background-color: var(--violeta-oscuro);
     border-radius: 24px;
     color: var(--blanco);
     margin: 10px auto;
-    width: 100%;
+    width: 600px;
+    max-width: 100%;
     display: flex;
-    gap: 1rem;
+    gap: 12px;
 }
 
-.producto-galeria .producto-img {
+.producto-img {
     width: 100px;
     height: 100px;
     object-fit: cover;
