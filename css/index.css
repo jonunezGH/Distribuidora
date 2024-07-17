@@ -520,8 +520,6 @@ header .circulo-blanco button img {
     color: var(--blanco);
     margin: 10px auto;
     width: 100%;
-    max-width: 1200px;
-    /* Ajusta el tamaño máximo según sea necesario */
     display: flex;
     gap: 1rem;
 }
