@@ -656,3 +656,13 @@ header .circulo-blanco button img {
     height: 100px;
     margin-left: 8rem;
 }
+
+.user-message {
+    background-color: var(--violeta-claro);
+    color: var(--blanco);
+    border-radius: 10px;
+    margin-left: auto;
+    padding: 10px;
+    text-align: end;
+    width: fit-content;
+}

@@ -42,7 +42,7 @@ let inactivityTimeout;
         function appendMessage(message, className) {
             const messageContainer = document.createElement('div');
             messageContainer.className = `chatbot-message ${className}`;
-            messageContainer.innerHTML = `<p>${message}</p>`;
+            messageContainer.innerHTML = `<p class="mensaje-propio">${message}</p>`;
             document.getElementById('chatbotMessages').appendChild(messageContainer);
             resetInactivityTimer();
         }
@@ -75,7 +75,7 @@ let inactivityTimeout;
             // Diccionario de respuestas predefinidas
             const responses = {
                 "hola": "¡Hola! ¿Cómo estás?",
-                "ayuda": "Claro, ¿en qué puedo ayudarte?",
+                "ayuda": "Claro, ¿en qué puedo ayudarte? <br>-horario <br>-productos <br>-contacto <br>-ubicación <br>-envios",
                 "horario": "Nuestro horario de atención es de 9 AM a 6 PM de lunes a viernes.",
                 "productos": "Ofrecemos una variedad de bebidas, incluyendo aguas, jugos, refrescos y bebidas alcohólicas.",
                 "contacto": "Puedes contactarnos al 123-456-7890 o por correo a contacto@distribuidorabebidas.com.",
@@ -111,3 +111,5 @@ let inactivityTimeout;
         document.getElementById('chatbotMessages').addEventListener('click', resetInactivityTimer);
         document.getElementById('chatInput').addEventListener('keydown', resetInactivityTimer);
     
+
+        
