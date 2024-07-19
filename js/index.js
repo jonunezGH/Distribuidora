@@ -74,7 +74,7 @@ loginBtn.addEventListener('click', (e) => {
     passMessage.textContent = 'Inicio de sesión exitoso';
 
  // Verificar credenciales específicas
- if (email === 'franciscosule@gmail.com' && password === 'admin1234') {
+ if (email === 'admin@gmail.com' && password === 'admin1234') {
     // Si las credenciales son correctas
     passMessage.textContent = 'Inicio de sesión exitoso como gestor';
 
