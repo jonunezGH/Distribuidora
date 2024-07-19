@@ -329,6 +329,7 @@ header .circulo-blanco button img {
     justify-content: center;
     overflow: hidden;
     margin-bottom: 1rem;
+    display: flex;
 }
 
 @media (min-width: 600px) {

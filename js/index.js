@@ -73,11 +73,31 @@ loginBtn.addEventListener('click', (e) => {
     errorMessage.textContent = '';
     passMessage.textContent = 'Inicio de sesión exitoso';
 
+ // Verificar credenciales específicas
+ if (email === 'franciscosule@gmail.com' && password === 'admin1234') {
+    // Si las credenciales son correctas
+    passMessage.textContent = 'Inicio de sesión exitoso como gestor';
+
     // Ocultar el pop-up después de un inicio de sesión exitoso
     setTimeout(() => {
         popup.style.display = 'none';
         main.classList.remove('blur');
-    }, 1000);
+        
+        // Manipular las propiedades de estilo directamente
+        const banner = document.getElementById('banner');
+        if (banner) {
+            banner.style.display = 'none';
+        }
+        productoUnidad.style.display = 'none'
+        carritoBtn.style.display = 'none'
+        
+        
+
+    }, 1000); // Ajusta el tiempo según sea necesario
+} else {
+    // Si las credenciales no son correctas
+    errorMessage.textContent = 'Correo o contraseña incorrectos.';
+}
 });
 
 forgotPassword.addEventListener('click', (e) => {
