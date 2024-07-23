@@ -71,7 +71,7 @@ loginBtn.addEventListener('click', (e) => {
 
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
-    passMessage.textContent = 'Inicio de sesión exitoso';
+    
 
  // Verificar credenciales específicas
  if (email === 'admin@gmail.com' && password === 'admin1234') {
