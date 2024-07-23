@@ -37,6 +37,10 @@
     border: 0px none #ffffff;
 }
 
+input, textarea, select {
+    font-size: 16px;
+}
+
 html,
 body {
     height: 100%;
@@ -608,6 +612,7 @@ header .circulo-blanco button img {
 
 .chatbot-input input {
     flex: 1;
+    font-size: 12px;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
