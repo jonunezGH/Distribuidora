@@ -427,3 +427,65 @@ function agregarAlCarrito(producto) {
     actualizarCarrito();
 }
 
+const searchForm = document.querySelector('.search-bar');
+const searchInput = document.getElementById('searchInput');
+const clearFilterBtn = document.createElement('button');
+
+clearFilterBtn.textContent = 'Borrar Filtros'; // Añadir texto al botón
+clearFilterBtn.style.display = 'none'; // Inicialmente oculto
+clearFilterBtn.classList.add('btn-clear-filter'); // Añadir clase para estilos
+
+clearFilterBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    generarGaleriaProductos();
+    clearFilterBtn.style.display = 'none';
+});
+
+searchForm.appendChild(clearFilterBtn);
+
+searchForm.addEventListener('submit', buscarProductos);
+
+function buscarProductos(event) {
+    event.preventDefault();
+    const query = searchInput.value.toLowerCase();
+
+    const resultados = productos.filter(producto =>
+        producto.nombre.toLowerCase().includes(query) ||
+        producto.descripcion.toLowerCase().includes(query)
+    );
+
+    mostrarResultados(resultados);
+    clearFilterBtn.style.display = 'grid'; // Mostrar el botón después de la búsqueda
+}
+
+function mostrarResultados(resultados) {
+    const productosSection = document.getElementById('productos');
+    productosSection.innerHTML = '';
+
+    // Mostrar el botón "Borrar Filtros" encima de los productos
+    clearFilterBtn.style.display = 'flex';
+    productosSection.appendChild(clearFilterBtn);
+
+    resultados.forEach(producto => {
+        const productoDiv = document.createElement('div');
+        productoDiv.className = 'producto';
+
+        productoDiv.innerHTML = `
+            <div class="producto-galeria">
+                <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+                <div class="producto-info">
+                    <h2 class="producto-nombre">${producto.nombre}</h2>
+                    <p class="producto-descripcion">${producto.descripcion}</p>
+                    <p class="producto-precio">$${producto.precio}</p>
+                </div>
+                <div class="producto-controles">
+                    <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
+                    <span class="producto-cantidad">${producto.cantidad}</span>
+                    <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                </div>
+            </div>
+        `;
+
+        productosSection.appendChild(productoDiv);
+    });
+}
