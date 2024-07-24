@@ -325,63 +325,75 @@ function generarGaleriaProductos() {
     const productosSection = document.getElementById('productos');
     productosSection.innerHTML = ''; // Limpiar la galería de productos
 
-    let categoriasAgregadas = new Set();
-
-    productos.forEach(producto => {
-        if (!categoriasAgregadas.has(producto.categoria)) {
-            const categoriaElement = document.createElement('h2');
-            categoriaElement.innerText = producto.categoria;
-            categoriaElement.id = producto.categoria.toLowerCase();
-            categoriaElement.style.color = '#571E57';
-            productosSection.appendChild(categoriaElement);
-            categoriasAgregadas.add(producto.categoria);
+    // Agrupar productos por categoría
+    const productosPorCategoria = productos.reduce((acc, producto) => {
+        if (!acc[producto.categoria]) {
+            acc[producto.categoria] = [];
         }
+        acc[producto.categoria].push(producto);
+        return acc;
+    }, {});
 
-        const productoElement = document.createElement('div');
-        productoElement.classList.add('producto-galeria');
+    // Iterar sobre las categorías y productos
+    Object.keys(productosPorCategoria).forEach(categoria => {
+        const productosDeCategoria = productosPorCategoria[categoria];
 
-        productoElement.innerHTML = `
-        <div class="producto-galeria">
-            <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
-            <div class="producto-info">
-                <h2 class="producto-nombre">${producto.nombre}</h2>
-                <p class="producto-descripcion">${producto.descripcion}</p>
-                <p class="producto-precio">$${producto.precio}</p>
-                </div>
-                <div class="producto-controles">
-                    <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                    <span class="producto-cantidad">${producto.cantidad}</span>
-                    <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+        // Crear y agregar el encabezado de la categoría
+        const categoriaElement = document.createElement('h2');
+        categoriaElement.innerText = categoria;
+        categoriaElement.id = categoria.toLowerCase();
+        categoriaElement.style.color = '#571E57';
+        productosSection.appendChild(categoriaElement);
+
+        // Crear y agregar los productos de la categoría
+        productosDeCategoria.forEach(producto => {
+            const productoElement = document.createElement('div');
+            productoElement.classList.add('producto-galeria');
+
+            productoElement.innerHTML = `
+            <div class="producto-galeria">
+                <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+                <div class="producto-info">
+                    <h2 class="producto-nombre">${producto.nombre}</h2>
+                    <p class="producto-descripcion">${producto.descripcion}</p>
+                    <p class="producto-precio">$${producto.precio}</p>
+                    </div>
+                    <div class="producto-controles">
+                        <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
+                        <span class="producto-cantidad">${producto.cantidad}</span>
+                        <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                    </div>
                 </div>
             </div>
-        </div>
-        `;
+            `;
 
-        productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
-            if (producto.cantidad > 0) {
-                producto.cantidad--;
-                if (producto.cantidad === 0) {
-                    productosEnCarrito = productosEnCarrito.filter(item => item.nombre !== producto.nombre);
+            productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
+                if (producto.cantidad > 0) {
+                    producto.cantidad--;
+                    if (producto.cantidad === 0) {
+                        productosEnCarrito = productosEnCarrito.filter(item => item.nombre !== producto.nombre);
+                    }
+                    actualizarGaleria();
+                    actualizarCarrito();
                 }
-                actualizarGaleria();
-                actualizarCarrito();
-            }
-        });
+            });
 
-        productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
-            if (producto.cantidad < producto.stock) {
-                producto.cantidad++;
-                if (!productosEnCarrito.includes(producto)) {
-                    productosEnCarrito.push(producto);
+            productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
+                if (producto.cantidad < producto.stock) {
+                    producto.cantidad++;
+                    if (!productosEnCarrito.includes(producto)) {
+                        productosEnCarrito.push(producto);
+                    }
+                    actualizarGaleria();
+                    actualizarCarrito();
                 }
-                actualizarGaleria();
-                actualizarCarrito();
-            }
-        });
+            });
 
-        productosSection.appendChild(productoElement);
+            productosSection.appendChild(productoElement);
+        });
     });
 }
+
 
 function actualizarGaleria() {
     const productoElements = document.querySelectorAll('.producto-galeria');

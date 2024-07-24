@@ -2,28 +2,82 @@
     {
         "nombre": "Cerveza Patagonia",
         "descripcion": "Cerveza Patagonia 440cc IPA Estelar",
-        "precio": 1000,
+        "precio": 1200,
         "categoria": "Cerveza",
-        "stock": 10,
+        "stock": 20,
         "imagen": "/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg",
         "cantidad": 0
     },
     {
-        "nombre": "Cerveza Bud",
-        "descripcion": "Cerveza Bud 440cc IPA Estelar",
-        "precio": 1000,
+        "nombre": "Cerveza Budweiser",
+        "descripcion": "Cerveza Budweiser 355cc",
+        "precio": 950,
         "categoria": "Cerveza",
-        "stock": 10,
+        "stock": 15,
         "imagen": "/static/img/productos/bud.jpeg",
         "cantidad": 0
     },
     {
-        "nombre": "whisky Jack Daniels 750ml",
-        "descripcion": "whisky Jack Daniels 750ml",
-        "precio": 1000,
-        "categoria": "whisky",
-        "stock": 10,
+        "nombre": "Whisky Jack Daniel's",
+        "descripcion": "Whisky Jack Daniel's 750ml",
+        "precio": 3000,
+        "categoria": "Whisky",
+        "stock": 12,
         "imagen": "/static/img/productos/Jack Daniels.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Quilmes Cristal",
+        "descripcion": "Cerveza Quilmes Cristal 1L",
+        "precio": 800,
+        "categoria": "Cerveza",
+        "stock": 30,
+        "imagen": "/static/img/productos/Cerveza Quilmes Cristal 1L.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Imperial Golden",
+        "descripcion": "Cerveza Imperial Golden 1L",
+        "precio": 900,
+        "categoria": "Cerveza",
+        "stock": 25,
+        "imagen": "/static/img/productos/Cerveza Imperial Golden 1L.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Whisky Johnnie Walker Red Label",
+        "descripcion": "Whisky Johnnie Walker Red Label 750ml",
+        "precio": 2500,
+        "categoria": "Whisky",
+        "stock": 15,
+        "imagen": "/static/img/productos/Whisky Johnnie Walker Red Label.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Vino Malbec Bodega Catena Zapata",
+        "descripcion": "Vino Malbec Catena Zapata 750ml",
+        "precio": 3500,
+        "categoria": "Vino",
+        "stock": 20,
+        "imagen": "/static/img/productos/Vino Malbec Bodega Catena Zapata.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Tequila José Cuervo Especial",
+        "descripcion": "Tequila José Cuervo Especial 700ml",
+        "precio": 3000,
+        "categoria": "Tequila",
+        "stock": 12,
+        "imagen": "/static/img/productos/Tequila José Cuervo Especial.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Ginebra Beefeater",
+        "descripcion": "Ginebra Beefeater 700ml",
+        "precio": 2800,
+        "categoria": "Ginebra",
+        "stock": 10,
+        "imagen": "/static/img/productos/Ginebra Beefeater.jpeg",
         "cantidad": 0
     }
 ]
