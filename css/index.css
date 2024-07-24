@@ -726,9 +726,9 @@ header .circulo-blanco button img {
     margin-top: 12px;
 }
 
-.ir-arriba{display: none;}
 
-@media (max-width: 1024px) {
+
+
     .ir-arriba {
         display: block;
         position: fixed;
@@ -748,7 +748,7 @@ header .circulo-blanco button img {
     
     .ir-arriba:hover {
         transform: scale(1.1);
-    }
+    
 
     
 }
