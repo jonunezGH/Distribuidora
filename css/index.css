@@ -694,7 +694,7 @@ header .circulo-blanco button img {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .grid-productos {
         padding: 10px;
         border-radius: 24px;
@@ -725,3 +725,31 @@ header .circulo-blanco button img {
 .logoutSection{
     margin-top: 12px;
 }
+
+.ir-arriba{display: none;}
+
+@media (max-width: 1024px) {
+    .ir-arriba {
+        display: block;
+        position: fixed;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        bottom: 17rem ;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 40px;
+        font-size: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+    
+    .ir-arriba:hover {
+        transform: scale(1.1);
+    }
+
+    
+}
+

@@ -9,6 +9,8 @@ let inactivityTimeout;
                 span.textContent = 'chau chau';
                 img.style.display = 'none';
                 span.style.display = 'none';
+                const irArriba = document.querySelector('.ir-arriba');
+                irArriba.style.bottom = '5.1rem';
             }, 10000); // 10 segundos de inactividad
         }
 
