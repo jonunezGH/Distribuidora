@@ -49,7 +49,7 @@ closePopup.addEventListener('click', () => {
     main.classList.remove('blur');
 });
 
-loginBtn.addEventListener('click', (e) => {
+loginBtn.addEventListener('click', async (e) => {
     e.preventDefault();
 
     const email = emailInput.value.trim();
@@ -65,38 +65,48 @@ loginBtn.addEventListener('click', (e) => {
         return;
     }
 
-    // Si ambos campos son válidos
-    console.log('Email:', email);
-    console.log('Password:', password);
 
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
 
 
-    // Verificar credenciales específicas
-    if (email === 'admin@gmail.com' && password === 'admin1234') {
-        // Si las credenciales son correctas
-        passMessage.textContent = 'Inicio de sesión exitoso como gestor';
+    try {
+        const response = await fetch('/data/usuarios.json');
+        if (!response.ok) {
+            throw new Error('Error al cargar los datos de usuarios');
+        }
+        const usuarios = await response.json();
 
-        // Ocultar el pop-up después de un inicio de sesión exitoso
-        setTimeout(() => {
-            popup.style.display = 'none';
-            main.classList.remove('blur');
+        const usuario = usuarios.find(u => u.email === email && u.password === password);
 
-            // Manipular las propiedades de estilo directamente
-            const banner = document.getElementById('banner');
-            if (banner) {
-                banner.style.display = 'none';
-            }
-            productoUnidad.style.display = 'none'
-            carritoBtn.style.display = 'none'
+        if (usuario) {
+            passMessage.textContent = `Inicio de sesión exitoso`;
 
+            setTimeout(() => {
+                popup.style.display = 'none';
+                main.classList.remove('blur');
 
-
-        }, 1000); // Ajusta el tiempo según sea necesario
-    } else {
-        // Si las credenciales no son correctas
-        errorMessage.textContent = 'Correo o contraseña incorrectos.';
+                
+                if (usuario.rol === 'gestor') {
+                    passMessage.textContent = `Inicio de sesión exitoso gestor`;
+                    const banner = document.getElementById('banner');
+                    const videos = document.querySelectorAll('.video');
+                    if (banner) {
+                        banner.style.display = 'none';
+                    }
+                    videos.forEach(video => {
+                        video.style.display = 'none';
+                    });
+                    productoUnidad.style.display = 'none';
+                    carritoBtn.style.display = 'none';
+                }  
+            }, 1000);
+        } else {
+            errorMessage.textContent = 'Correo o contraseña incorrectos.';
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        errorMessage.textContent = 'Error al verificar las credenciales. Intente nuevamente.';
     }
 });
 
