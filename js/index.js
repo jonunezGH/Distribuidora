@@ -38,6 +38,14 @@ forgotPasswordSection.style.display = 'none';
 registerSection.style.display = 'none';
 carritoProductos.style.display = 'none';
 
+// Verificar si hay una sesión guardada
+window.addEventListener('load', () => {
+    const savedSession = JSON.parse(localStorage.getItem('session'));
+    if (savedSession) {
+        handleLoginSuccess(savedSession);
+    }
+});
+
 usuario.addEventListener('click', () => {
     popup.style.display = 'flex';
     main.classList.add('blur');
@@ -74,6 +82,9 @@ loginBtn.addEventListener('click', async (e) => {
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
 
+    // Aquí puedes añadir la lógica para enviar los datos al servidor
+    errorMessage.textContent = '';
+
     try {
         const response = await fetch('/data/usuarios.json');
         if (!response.ok) {
@@ -84,44 +95,9 @@ loginBtn.addEventListener('click', async (e) => {
         const usuario = usuarios.find(u => u.email === email && u.password === password);
 
         if (usuario) {
-            passMessage.textContent = `Inicio de sesión exitoso`;
-            setTimeout(() => {
-                passMessage.textContent = '';
-            }, 2000);
-
-
-            setTimeout(() => {
-                loginSection.style.display = 'none';
-                forgotPasswordSection.style.display = 'none';
-                registerSection.style.display = 'none';
-                logoutSection.style.display = 'grid';
-                popup.style.display = 'none';
-                main.classList.remove('blur');
-
-                const logoutmessage = document.getElementById('logout-message');
-                const h2 = document.createElement('p');
-                h2.textContent = `${usuario.email}`;
-                logoutmessage.appendChild(h2);
-
-                if (usuario.rol === 'gestor') {
-                    passMessage.textContent = `Inicio de sesión exitoso gestor`;
-                    setTimeout(() => {
-                        passMessage.textContent = '';
-                    }, 2000);
-                    h2.textContent = `${usuario.email}`;
-                    logoutmessage.appendChild(h2);
-                    const banner = document.getElementById('banner');
-                    const videos = document.querySelectorAll('.video');
-                    if (banner) {
-                        banner.style.display = 'none';
-                    }
-                    videos.forEach(video => {
-                        video.style.display = 'none';
-                    });
-                    productoUnidad.style.display = 'none';
-                    carritoBtn.style.display = 'none';
-                }
-            }, 1000);
+            // Guardar la sesión en localStorage
+            localStorage.setItem('session', JSON.stringify(usuario));
+            handleLoginSuccess(usuario);
         } else {
             errorMessage.textContent = 'Correo o contraseña incorrectos.';
             setTimeout(() => {
@@ -136,6 +112,46 @@ loginBtn.addEventListener('click', async (e) => {
         }, 2000);
     }
 });
+
+function handleLoginSuccess(usuario) {
+    passMessage.textContent = `Inicio de sesión exitoso`;
+    setTimeout(() => {
+        passMessage.textContent = '';
+    }, 2000);
+
+    setTimeout(() => {
+        loginSection.style.display = 'none';
+        forgotPasswordSection.style.display = 'none';
+        registerSection.style.display = 'none';
+        logoutSection.style.display = 'grid';
+        popup.style.display = 'none';
+        main.classList.remove('blur');
+
+        const logoutmessage = document.getElementById('logout-message');
+        const h2 = document.createElement('p');
+        h2.textContent = `${usuario.email}`;
+        logoutmessage.appendChild(h2);
+
+        if (usuario.rol === 'gestor') {
+            passMessage.textContent = `Inicio de sesión exitoso gestor`;
+            setTimeout(() => {
+                passMessage.textContent = '';
+            }, 2000);
+            h2.textContent = `${usuario.email}`;
+            logoutmessage.appendChild(h2);
+            const banner = document.getElementById('banner');
+            const videos = document.querySelectorAll('.video');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+            videos.forEach(video => {
+                video.style.display = 'none';
+            });
+            productoUnidad.style.display = 'none';
+            carritoBtn.style.display = 'none';
+        }
+    }, 1000);
+}
 
 forgotPassword.addEventListener('click', (e) => {
     e.preventDefault();
@@ -254,9 +270,10 @@ logoutBtn.addEventListener('click', (e) => {
     passMessage.textContent = 'Has cerrado sesión exitosamente';
     setTimeout(() => {
         passMessage.textContent = '';
+        // Borrar la sesión de localStorage y recargar la página
+        localStorage.removeItem('session');
         window.location.reload();
     }, 2000);
-
 });
 
 function validateEmail(email) {
