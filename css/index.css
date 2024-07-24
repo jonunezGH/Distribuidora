@@ -533,7 +533,7 @@ header .circulo-blanco button img {
     width: 600px;
     max-width: 100%;
     display: flex;
-    gap: 12px;
+    
 }
 
 .producto-img {
@@ -676,4 +676,34 @@ header .circulo-blanco button img {
     padding: 10px;
     text-align: end;
     width: fit-content;
+}
+
+@media (min-width: 600px) {
+    .grid-productos {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 33% 33% 33%;
+        gap: 10px;
+    }
+    
+    video{
+        width: 80%;
+        height: auto;
+        margin: 0 auto;
+       
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-productos {
+        padding: 10px;
+        border-radius: 24px;
+        color: var(--blanco);
+        margin: 10px auto;
+        max-width: 100%;
+        display: flex;
+    }
+    video{
+        display: none;
+    }
 }
