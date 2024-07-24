@@ -721,3 +721,7 @@ header .circulo-blanco button img {
     padding: 10px;
     cursor: pointer;
 }
+
+.logoutSection{
+    margin-top: 12px;
+}

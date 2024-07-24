@@ -57,18 +57,22 @@ loginBtn.addEventListener('click', async (e) => {
 
     if (!validateEmail(email)) {
         errorMessage.textContent = 'Por favor ingresa un email válido.';
+        setTimeout(() => {
+            errorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
     if (password.length < 6) {
         errorMessage.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        setTimeout(() => {
+            errorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
-
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
-
 
     try {
         const response = await fetch('/data/usuarios.json');
@@ -81,14 +85,31 @@ loginBtn.addEventListener('click', async (e) => {
 
         if (usuario) {
             passMessage.textContent = `Inicio de sesión exitoso`;
+            setTimeout(() => {
+                passMessage.textContent = '';
+            }, 2000);
+
 
             setTimeout(() => {
+                loginSection.style.display = 'none';
+                forgotPasswordSection.style.display = 'none';
+                registerSection.style.display = 'none';
+                logoutSection.style.display = 'grid';
                 popup.style.display = 'none';
                 main.classList.remove('blur');
 
-                
+                const logoutmessage = document.getElementById('logout-message');
+                const h2 = document.createElement('p');
+                h2.textContent = `${usuario.email}`;
+                logoutmessage.appendChild(h2);
+
                 if (usuario.rol === 'gestor') {
                     passMessage.textContent = `Inicio de sesión exitoso gestor`;
+                    setTimeout(() => {
+                        passMessage.textContent = '';
+                    }, 2000);
+                    h2.textContent = `${usuario.email}`;
+                    logoutmessage.appendChild(h2);
                     const banner = document.getElementById('banner');
                     const videos = document.querySelectorAll('.video');
                     if (banner) {
@@ -99,14 +120,20 @@ loginBtn.addEventListener('click', async (e) => {
                     });
                     productoUnidad.style.display = 'none';
                     carritoBtn.style.display = 'none';
-                }  
+                }
             }, 1000);
         } else {
             errorMessage.textContent = 'Correo o contraseña incorrectos.';
+            setTimeout(() => {
+                errorMessage.textContent = '';
+            }, 2000);
         }
     } catch (error) {
         console.error('Error:', error);
         errorMessage.textContent = 'Error al verificar las credenciales. Intente nuevamente.';
+        setTimeout(() => {
+            errorMessage.textContent = '';
+        }, 2000);
     }
 });
 
@@ -128,15 +155,24 @@ resetBtn.addEventListener('click', (e) => {
 
     if (newPassword.length < 6) {
         resetErrorMessage.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
+        setTimeout(() => {
+            resetErrorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
     if (newPassword !== confirmPassword) {
         resetErrorMessage.textContent = 'Las contraseñas no coinciden.';
+        setTimeout(() => {
+            resetErrorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
     resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
+    setTimeout(() => {
+        resetPassMessage.textContent = '';
+    }, 2000);
 
     // Volver a la pantalla de login después de enviar el email de recuperación
     setTimeout(() => {
@@ -164,22 +200,34 @@ registerBtn.addEventListener('click', (e) => {
 
     if (!validateEmail(registerEmail)) {
         registerErrorMessage.textContent = 'Por favor ingresa un email válido.';
+        setTimeout(() => {
+            registerErrorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
     if (registerPassword.length < 6) {
         registerErrorMessage.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        setTimeout(() => {
+            registerErrorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
     if (registerPassword !== confirmRegisterPassword) {
         registerErrorMessage.textContent = 'Las contraseñas no coinciden.';
+        setTimeout(() => {
+            registerErrorMessage.textContent = '';
+        }, 2000);
         return;
     }
 
     // Aquí puedes añadir la lógica para registrar al usuario
     registerErrorMessage.textContent = '';
     passMessage.textContent = 'Registro exitoso';
+    setTimeout(() => {
+        passMessage.textContent = '';
+    }, 2000);
 
     // Volver a la pantalla de login después de registrar al usuario
     setTimeout(() => {
@@ -197,6 +245,17 @@ backToLogin.addEventListener('click', (e) => {
     registerErrorMessage.textContent = '';
     registerSection.style.display = 'none';
     loginSection.style.display = 'grid';
+});
+
+logoutBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    logoutSection.style.display = 'none';
+    loginSection.style.display = 'grid';
+    passMessage.textContent = 'Has cerrado sesión exitosamente';
+    setTimeout(() => {
+        passMessage.textContent = '';
+    }, 2000);
+
 });
 
 function validateEmail(email) {
