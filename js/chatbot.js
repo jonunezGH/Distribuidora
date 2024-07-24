@@ -1,5 +1,5 @@
 let inactivityTimeout;
-
+const irArriba = document.querySelector('.ir-arriba');
         function resetInactivityTimer() {
             clearTimeout(inactivityTimeout);
             inactivityTimeout = setTimeout(() => {
@@ -9,7 +9,7 @@ let inactivityTimeout;
                 span.textContent = 'chau chau';
                 img.style.display = 'none';
                 span.style.display = 'none';
-                const irArriba = document.querySelector('.ir-arriba');
+                
                 irArriba.style.bottom = '5.1rem';
             }, 10000); // 10 segundos de inactividad
         }
@@ -22,7 +22,9 @@ let inactivityTimeout;
             
             chatbot.style.display = isChatbotVisible ? 'none' : 'block';
             trigger.style.display = isChatbotVisible ? 'grid' : 'none';
+            irArriba.style.display = isChatbotVisible ? 'block' : 'none';
             ayuda.style.display = 'none';
+            
 
             if (!isChatbotVisible) {
                 simulateBotMessages();
@@ -115,6 +117,7 @@ let inactivityTimeout;
         }, 1500);
 
         document.getElementById('chatbotTrigger').addEventListener('click', () => {
+            irArriba.style.display = 'none';
             toggleChatbot();
         });
 
