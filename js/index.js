@@ -254,6 +254,7 @@ logoutBtn.addEventListener('click', (e) => {
     passMessage.textContent = 'Has cerrado sesión exitosamente';
     setTimeout(() => {
         passMessage.textContent = '';
+        window.location.reload();
     }, 2000);
 
 });
