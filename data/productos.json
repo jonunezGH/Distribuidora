@@ -18,15 +18,6 @@
         "cantidad": 0
     },
     {
-        "nombre": "Whisky Jack Daniel's",
-        "descripcion": "Whisky Jack Daniel's 750ml",
-        "precio": 3000,
-        "categoria": "Whisky",
-        "stock": 12,
-        "imagen": "/static/img/productos/Jack Daniels.jpg",
-        "cantidad": 0
-    },
-    {
         "nombre": "Cerveza Quilmes Cristal",
         "descripcion": "Cerveza Quilmes Cristal 1L",
         "precio": 800,
@@ -45,21 +36,133 @@
         "cantidad": 0
     },
     {
+        "nombre": "Cerveza Stella Artois",
+        "descripcion": "Cerveza Stella Artois 330cc",
+        "precio": 850,
+        "categoria": "Cerveza",
+        "stock": 20,
+        "imagen": "https://www.lacoopeencasa.coop/media/lcec/publico/articulos/4/e/9/4e93227c2acf2be02dc204c370d20816",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Schneider",
+        "descripcion": "Cerveza Schneider 500cc",
+        "precio": 1000,
+        "categoria": "Cerveza",
+        "stock": 18,
+        "imagen": "https://dcdn.mitiendanube.com/stores/001/714/239/products/chaban-1-141-0674b1e0206c89b0cb16226673727370-1024-1024.png",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Brahma",
+        "descripcion": "Cerveza Brahma 1L",
+        "precio": 950,
+        "categoria": "Cerveza",
+        "stock": 22,
+        "imagen": "https://masonlineprod.vtexassets.com/arquivos/ids/311666-800-auto?v=638400009689500000&width=800&height=auto&aspect=true",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Corona",
+        "descripcion": "Cerveza Corona 330cc",
+        "precio": 1050,
+        "categoria": "Cerveza",
+        "stock": 15,
+        "imagen": "https://masonlineprod.vtexassets.com/arquivos/ids/184480/Cerveza-Rubia-Corona-330-Cc-1-462778.jpg?v=637841630114030000",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Patagonia Amber",
+        "descripcion": "Cerveza Patagonia Amber 440cc",
+        "precio": 1100,
+        "categoria": "Cerveza",
+        "stock": 10,
+        "imagen": "https://beermarket.com.ar/wp-content/uploads/2023/07/amberx1.png",
+        "cantidad": 0
+    },
+    
+    
+    {
+        "nombre": "Whisky Jack Daniel's",
+        "descripcion": "Whisky Jack Daniel's 750ml",
+        "precio": 3000,
+        "categoria": "Whisky",
+        "stock": 12,
+        "imagen": "https://dcdn.mitiendanube.com/stores/503/976/products/jac-daniels-regular-old-nro7-transparente1-6e5dc12cd05e02046116474489306999-480-0.png",
+        "cantidad": 0
+    },
+    {
         "nombre": "Whisky Johnnie Walker Red Label",
-        "descripcion": "Whisky Johnnie Walker Red Label 750ml",
+        "descripcion": "Whisky Jack Daniel's 750ml",
         "precio": 2500,
         "categoria": "Whisky",
         "stock": 15,
-        "imagen": "/static/img/productos/Whisky Johnnie Walker Red Label.jpg",
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCBxCRbBOzrWTxFHra0_MRCLwQ0mSyzNdYHw&s",
         "cantidad": 0
     },
+    {
+        "nombre": "Whisky Chivas Regal 12",
+        "descripcion": "Whisky Chivas Regal 12 años 750ml",
+        "precio": 3200,
+        "categoria": "Whisky",
+        "stock": 8,
+        "imagen": "https://acdn.mitiendanube.com/stores/968/403/products/chivas-500ml1-017385c908d2bd86ef16218188620624-640-0.png",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Whisky Ballantine's",
+        "descripcion": "Whisky Ballantine's 700ml",
+        "precio": 2700,
+        "categoria": "Whisky",
+        "stock": 14,
+        "imagen": "https://acdn.mitiendanube.com/stores/798/865/products/119497880-20b8dd2f732e8ad9b716974410161700-480-0.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Whisky Glenfiddich 12",
+        "descripcion": "Whisky Glenfiddich 12 años 700ml",
+        "precio": 3500,
+        "categoria": "Whisky",
+        "stock": 10,
+        "imagen": "https://m.media-amazon.com/images/I/81aZPDbUwXL._AC_SL1500_.jpg",
+        "cantidad": 0
+    },
+
+    
     {
         "nombre": "Vino Malbec Bodega Catena Zapata",
         "descripcion": "Vino Malbec Catena Zapata 750ml",
         "precio": 3500,
         "categoria": "Vino",
         "stock": 20,
-        "imagen": "/static/img/productos/Vino Malbec Bodega Catena Zapata.jpeg",
+        "imagen": "https://www.espaciovino.com.ar/media/default/0001/53/thumb_52813_default_big.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Vino Cabernet Sauvignon Bodega Norton",
+        "descripcion": "Vino Cabernet Sauvignon Norton 750ml",
+        "precio": 3300,
+        "categoria": "Vino",
+        "stock": 25,
+        "imagen": "https://shop.norton.com.ar/cdn/shop/files/Select-Cabernet_1000x1000_3c326158-9a01-4c78-a0c1-fbfb7ac0a093_1200x1200.png?v=1692878125",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Vino Torrontés Bodega El Esteco",
+        "descripcion": "Vino Torrontés El Esteco 750ml",
+        "precio": 2900,
+        "categoria": "Vino",
+        "stock": 15,
+        "imagen": "https://www.espaciovino.com.ar/media/default/0001/70/thumb_69029_default_medium.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Vino Merlot Bodega Trapiche",
+        "descripcion": "Vino Merlot Trapiche 750ml",
+        "precio": 3000,
+        "categoria": "Vino",
+        "stock": 18,
+        "imagen": "https://www.espaciovino.com.ar/media/default/0001/55/thumb_54094_default_big.jpeg",
         "cantidad": 0
     },
     {
@@ -68,16 +171,101 @@
         "precio": 3000,
         "categoria": "Tequila",
         "stock": 12,
-        "imagen": "/static/img/productos/Tequila José Cuervo Especial.jpeg",
+        "imagen": "https://http2.mlstatic.com/D_NQ_NP_748148-MLA44792229369_022021-O.webp",
         "cantidad": 0
     },
+    {
+        "nombre": "Tequila Don Julio Blanco",
+        "descripcion": "Tequila Don Julio Blanco 700ml",
+        "precio": 3500,
+        "categoria": "Tequila",
+        "stock": 10,
+        "imagen": "https://latavernaclub.com/wp-content/uploads/2024/04/don-julio-blanco.png",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Tequila Espolón Reposado",
+        "descripcion": "Tequila Espolón Reposado 700ml",
+        "precio": 3200,
+        "categoria": "Tequila",
+        "stock": 8,
+        "imagen": "https://liquornmore.com/cdn/shop/files/100200_6d9a254f-e65d-450c-b451-83d90c93d3b0_1200x.jpg?v=1721153786",
+        "cantidad": 0
+    },
+    
+    
     {
         "nombre": "Ginebra Beefeater",
         "descripcion": "Ginebra Beefeater 700ml",
         "precio": 2800,
         "categoria": "Ginebra",
         "stock": 10,
-        "imagen": "/static/img/productos/Ginebra Beefeater.jpeg",
+        "imagen": "https://www.espaciovino.com.ar/media/default/0001/59/thumb_58420_default_medium.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Ginebra Tanqueray",
+        "descripcion": "Ginebra Tanqueray 700ml",
+        "precio": 2900,
+        "categoria": "Ginebra",
+        "stock": 12,
+        "imagen": "https://jumboargentina.vtexassets.com/arquivos/ids/791071/Gin-Tanqueray-Dry-700-Ml-1-875755.jpg?v=638283369906400000",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Ginebra Bombay Sapphire",
+        "descripcion": "Ginebra Bombay Sapphire 700ml",
+        "precio": 3200,
+        "categoria": "Ginebra",
+        "stock": 8,
+        "imagen": "https://media.revistagq.com/photos/61b21d99d4e84b8285df941c/1:1/w_769,h_769,c_limit/Bombay%20Sapphire.jpg",
+        "cantidad": 0
+    },
+
+   
+    {
+        "nombre": "Aperol",
+        "descripcion": "Aperol 700ml",
+        "precio": 2200,
+        "categoria": "Aperitivos",
+        "stock": 15,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdWhJL9HzBXKgxJ8YMf9jlhvBmdoMTji1uOQ&s",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Campari",
+        "descripcion": "Campari 700ml",
+        "precio": 2300,
+        "categoria": "Aperitivos",
+        "stock": 20,
+        "imagen": "https://beermarket.com.ar/wp-content/uploads/2020/11/750-ml.png",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Amaretto Disaronno",
+        "descripcion": "Amaretto Disaronno 700ml",
+        "precio": 2500,
+        "categoria": "Aperitivos",
+        "stock": 10,
+        "imagen": "https://http2.mlstatic.com/D_NQ_NP_892349-MLA42665817678_072020-O.webp",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Licor Baileys",
+        "descripcion": "Licor Baileys 700ml",
+        "precio": 2700,
+        "categoria": "Licores",
+        "stock": 12,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBPlZBH5QqyRjCqLdb-IoJpUj923W7hjPXNQ&s",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Fernet Branca",
+        "descripcion": "Fernet Branca 750ml",
+        "precio": 2700,
+        "categoria": "Aperitivos",
+        "stock": 12,
+        "imagen": "https://beermarket.com.ar/wp-content/uploads/2020/11/750ml.png",
         "cantidad": 0
     }
 ]
