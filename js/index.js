@@ -272,6 +272,7 @@ logoutBtn.addEventListener('click', (e) => {
         passMessage.textContent = '';
         // Borrar la sesión de localStorage y recargar la página
         localStorage.removeItem('session');
+        window.location.reload();
     }, 2000);
 });
 
