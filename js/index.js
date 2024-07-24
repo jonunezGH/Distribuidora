@@ -71,33 +71,33 @@ loginBtn.addEventListener('click', (e) => {
 
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
-    
 
- // Verificar credenciales específicas
- if (email === 'admin@gmail.com' && password === 'admin1234') {
-    // Si las credenciales son correctas
-    passMessage.textContent = 'Inicio de sesión exitoso como gestor';
 
-    // Ocultar el pop-up después de un inicio de sesión exitoso
-    setTimeout(() => {
-        popup.style.display = 'none';
-        main.classList.remove('blur');
-        
-        // Manipular las propiedades de estilo directamente
-        const banner = document.getElementById('banner');
-        if (banner) {
-            banner.style.display = 'none';
-        }
-        productoUnidad.style.display = 'none'
-        carritoBtn.style.display = 'none'
-        
-        
+    // Verificar credenciales específicas
+    if (email === 'admin@gmail.com' && password === 'admin1234') {
+        // Si las credenciales son correctas
+        passMessage.textContent = 'Inicio de sesión exitoso como gestor';
 
-    }, 1000); // Ajusta el tiempo según sea necesario
-} else {
-    // Si las credenciales no son correctas
-    errorMessage.textContent = 'Correo o contraseña incorrectos.';
-}
+        // Ocultar el pop-up después de un inicio de sesión exitoso
+        setTimeout(() => {
+            popup.style.display = 'none';
+            main.classList.remove('blur');
+
+            // Manipular las propiedades de estilo directamente
+            const banner = document.getElementById('banner');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+            productoUnidad.style.display = 'none'
+            carritoBtn.style.display = 'none'
+
+
+
+        }, 1000); // Ajusta el tiempo según sea necesario
+    } else {
+        // Si las credenciales no son correctas
+        errorMessage.textContent = 'Correo o contraseña incorrectos.';
+    }
 });
 
 forgotPassword.addEventListener('click', (e) => {
@@ -224,37 +224,22 @@ document.querySelectorAll('.nav-link').forEach(link => {
 });
 
 
-let productos = [{
-    nombre: 'Cerveza Patagonia',
-    descripcion: 'Cerveza Patagonia 440cc IPA Estelar',
-    precio: 1000,
-    categoria: 'Cerveza',
-    stock: 10,
-    imagen: '/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg',
-    cantidad: 0
-},
-{
-    nombre: 'Cerveza Bad',
-    descripcion: 'Cerveza Bud 440cc IPA Estelar',
-    precio: 1000,
-    categoria: 'Cerveza',
-    stock: 10,
-    imagen: '/static/img/productos/bud.jpeg',
-    cantidad: 0
-},
-{
-    nombre: 'whisky Jack Daniels 750ml',
-    descripcion: 'whisky Jack Daniels 750ml',
-    precio: 1000,
-    categoria: 'whisky',
-    stock: 10,
-    imagen: '/static/img/productos/Jack Daniels.jpg',
-    cantidad: 0
-},
-
-];
-
+let productos = [];
 let productosEnCarrito = [];
+
+// Función para obtener productos desde el archivo JSON
+async function obtenerProductos() {
+    try {
+        const response = await fetch('/data/productos.json');
+        if (!response.ok) {
+            throw new Error('Error al cargar los productos');
+        }
+        productos = await response.json();
+        generarGaleriaProductos(); // Llamar a la función para generar la galería después de cargar los productos
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
 
 function actualizarCarrito() {
     productosLista.innerHTML = ''; // Resetear el contenido del carrito
@@ -333,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 100); // Duración de la transición
     });
 
-    generarGaleriaProductos(); // Generar la galería de productos al cargar la página
+    obtenerProductos(); // Cargar productos al iniciar
 });
 
 function generarGaleriaProductos() {
@@ -429,3 +414,4 @@ function agregarAlCarrito(producto) {
 
     actualizarCarrito();
 }
+

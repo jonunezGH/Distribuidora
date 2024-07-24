@@ -1,0 +1,29 @@
+[
+    {
+        "nombre": "Cerveza Patagonia",
+        "descripcion": "Cerveza Patagonia 440cc IPA Estelar",
+        "precio": 1000,
+        "categoria": "Cerveza",
+        "stock": 10,
+        "imagen": "/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Bud",
+        "descripcion": "Cerveza Bud 440cc IPA Estelar",
+        "precio": 1000,
+        "categoria": "Cerveza",
+        "stock": 10,
+        "imagen": "/static/img/productos/bud.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "whisky Jack Daniels 750ml",
+        "descripcion": "whisky Jack Daniels 750ml",
+        "precio": 1000,
+        "categoria": "whisky",
+        "stock": 10,
+        "imagen": "/static/img/productos/Jack Daniels.jpg",
+        "cantidad": 0
+    }
+]

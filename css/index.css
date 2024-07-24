@@ -37,7 +37,9 @@
     border: 0px none #ffffff;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
     font-size: 16px;
 }
 
@@ -518,13 +520,13 @@ header .circulo-blanco button img {
     border-radius: 8px;
 }
 
-.productos-section{
+.productos-section {
     max-width: 100%;
     margin: auto;
 }
 
 .producto-galeria {
-    
+
     padding: 10px;
     background-color: var(--violeta-oscuro);
     border-radius: 24px;
@@ -533,7 +535,7 @@ header .circulo-blanco button img {
     width: 600px;
     max-width: 100%;
     display: flex;
-    
+
 }
 
 .producto-img {
@@ -685,12 +687,12 @@ header .circulo-blanco button img {
         grid-template-columns: 33% 33% 33%;
         gap: 10px;
     }
-    
-    video{
+
+    video {
         width: 80%;
         height: auto;
         margin: 0 auto;
-       
+
     }
 }
 
@@ -703,7 +705,8 @@ header .circulo-blanco button img {
         max-width: 100%;
         display: flex;
     }
-    video{
+
+    video {
         display: none;
     }
 }
