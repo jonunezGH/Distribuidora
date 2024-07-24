@@ -694,7 +694,7 @@ header .circulo-blanco button img {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .grid-productos {
         padding: 10px;
         border-radius: 24px;
