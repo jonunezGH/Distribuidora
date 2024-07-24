@@ -290,7 +290,7 @@ closeMenu.addEventListener('click', () => {
 });
 
 // Manejar la navegación y limpiar la URL
-document.querySelectorAll('.nav-link').forEach(link => {
+document.querySelectorAll('.nav-link, .ir-arriba').forEach(link => {
     link.addEventListener('click', (event) => {
         event.preventDefault();
         const targetId = link.getAttribute('href').substring(1);
