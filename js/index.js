@@ -631,3 +631,23 @@ function mostrarResultados(resultados) {
         productosSection.appendChild(productoDiv);
     });
 }
+
+
+const modoOscuroToggle = document.getElementById('modoOscuroToggle');
+const body = document.body;
+
+// Función para cambiar el modo
+function toggleModoOscuro() {
+  body.classList.toggle('modo-oscuro');
+  // Guardar preferencia en localStorage
+  localStorage.setItem('modoOscuro', body.classList.contains('modo-oscuro'));
+}
+
+// Evento para el cambio del interruptor
+modoOscuroToggle.addEventListener('change', toggleModoOscuro);
+
+// Comprobar preferencia guardada
+if (localStorage.getItem('modoOscuro') === 'true') {
+  main.classList.add('modo-oscuro');
+  modoOscuroToggle.checked = true;
+}
