@@ -208,13 +208,11 @@ resetBtn.addEventListener('click', async (e) => {
         if (usuario) {
             // Simular la actualización de la contraseña
             usuario.password = newPassword;
-            
             resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
             setTimeout(() => {
                 resetPassMessage.textContent = '';
                 forgotPasswordSection.style.display = 'none';
                 loginSection.style.display = 'grid';
-                
                 // Iniciar sesión automáticamente
                 handleLoginSuccess(usuario);
             }, 2000);
@@ -250,7 +248,7 @@ registerBtn.addEventListener('click', (e) => {
     const confirmRegisterPassword = confirmRegisterPasswordInput.value.trim();
     const direccion = direccionInput.value.trim();
     const ciudad = ciudadInput.value.trim();
-    
+
     if (direccion.length < 1) {
         registerErrorMessage.textContent = 'La dirección es obligatoria.';
         setTimeout(() => {
@@ -356,9 +354,9 @@ document.querySelectorAll('.nav-link, .ir-arriba, .logo').forEach(link => {
             history.pushState(null, '', `#${targetId}`);
 
             // Limpiar el fragmento de la URL después de la navegación
-            
-                history.replaceState(null, '', ' ');
-           
+
+            history.replaceState(null, '', ' ');
+
         }
     });
 });
@@ -454,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
     closeButton.addEventListener('click', () => {
         carritoSlide.classList.remove('mostrar');
         setTimeout(() => {
-            
+
             carritoSlide.style.display = 'none';
             irArriba.style.display = 'block';
         }, 100); // Duración de la transición
@@ -463,8 +461,8 @@ document.addEventListener('DOMContentLoaded', () => {
     obtenerProductos(); // Cargar productos al iniciar
 });
 
+const productosSection = document.getElementById('productos');
 function generarGaleriaProductos() {
-    const productosSection = document.getElementById('productos');
     productosSection.innerHTML = ''; // Limpiar la galería de productos
 
     // Agrupar productos por categoría
@@ -483,8 +481,8 @@ function generarGaleriaProductos() {
         // Crear y agregar el encabezado de la categoría
         const categoriaElement = document.createElement('h2');
         categoriaElement.innerText = categoria;
+        categoriaElement.classList.add('h2-categoria');
         categoriaElement.id = categoria.toLowerCase();
-        categoriaElement.style.color = '#571E57';
         productosSection.appendChild(categoriaElement);
 
         // Crear y agregar los productos de la categoría
@@ -638,16 +636,16 @@ const body = document.body;
 
 // Función para cambiar el modo
 function toggleModoOscuro() {
-  body.classList.toggle('modo-oscuro');
-  // Guardar preferencia en localStorage
-  localStorage.setItem('modoOscuro', body.classList.contains('modo-oscuro'));
+    body.classList.toggle('modo-oscuro');
+    // Guardar preferencia en localStorage
+    localStorage.setItem('modoOscuro', body.classList.contains('modo-oscuro'));
 }
 
 // Evento para el cambio del interruptor
 modoOscuroToggle.addEventListener('change', toggleModoOscuro);
 
 // Comprobar preferencia guardada
-if (localStorage.getItem('modoOscuro') === 'true') {
-  main.classList.add('modo-oscuro');
-  modoOscuroToggle.checked = true;
+if (localStorage.getItem('modoOscuro') !== 'true') {
+    main.classList.add('modo-oscuro');
+    modoOscuroToggle.checked = true;
 }
