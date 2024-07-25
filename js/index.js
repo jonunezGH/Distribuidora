@@ -12,6 +12,7 @@ const passwordInput = document.getElementById('password');
 const errorMessage = document.getElementById('error-message');
 const passMessage = document.getElementById('pass-message');
 const forgotPassword = document.getElementById('forgotPassword');
+const forgotEmailInput = document.getElementById('forgotemail');
 const resetBtn = document.getElementById('resetBtn');
 const newPasswordInput = document.getElementById('newPassword');
 const confirmPasswordInput = document.getElementById('confirmPassword');
@@ -130,17 +131,16 @@ function handleLoginSuccess(usuario) {
         main.classList.remove('blur');
 
         const logoutmessage = document.getElementById('logout-message');
-        const h2 = document.createElement('p');
-        h2.textContent = `${usuario.email}`;
-        logoutmessage.appendChild(h2);
+        logoutmessage.innerHTML = ''; // Limpiar el contenido anterior
+        const p = document.createElement('p');
+        p.textContent = `${usuario.email}`;
+        logoutmessage.appendChild(p);
 
         if (usuario.rol === 'gestor') {
             passMessage.textContent = `Inicio de sesión exitoso gestor`;
             setTimeout(() => {
                 passMessage.textContent = '';
             }, 2000);
-            h2.textContent = `${usuario.email}`;
-            logoutmessage.appendChild(h2);
             const banner = document.getElementById('banner');
             const videos = document.querySelectorAll('.video');
             if (banner) {
@@ -165,11 +165,20 @@ forgotPassword.addEventListener('click', (e) => {
     forgotPasswordSection.style.marginTop = '17px';
 });
 
-resetBtn.addEventListener('click', (e) => {
+resetBtn.addEventListener('click', async (e) => {
     e.preventDefault();
 
+    const forgotEmail = forgotEmailInput.value.trim();
     const newPassword = newPasswordInput.value.trim();
     const confirmPassword = confirmPasswordInput.value.trim();
+
+    if (!validateEmail(forgotEmail)) {
+        resetErrorMessage.textContent = 'Por favor, ingrese un email válido.';
+        setTimeout(() => {
+            resetErrorMessage.textContent = '';
+        }, 2000);
+        return;
+    }
 
     if (newPassword.length < 6) {
         resetErrorMessage.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
@@ -187,17 +196,41 @@ resetBtn.addEventListener('click', (e) => {
         return;
     }
 
-    resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
-    setTimeout(() => {
-        resetPassMessage.textContent = '';
-    }, 2000);
+    try {
+        const response = await fetch('/data/usuarios.json');
+        if (!response.ok) {
+            throw new Error('Error al cargar los datos de usuarios');
+        }
+        const usuarios = await response.json();
 
-    // Volver a la pantalla de login después de enviar el email de recuperación
-    setTimeout(() => {
-        forgotPasswordSection.style.display = 'none';
-        loginSection.style.display = 'grid';
-        passMessage.textContent = '';
-    }, 2000);
+        const usuario = usuarios.find(u => u.email === forgotEmail);
+
+        if (usuario) {
+            // Simular la actualización de la contraseña
+            usuario.password = newPassword;
+            
+            resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
+            setTimeout(() => {
+                resetPassMessage.textContent = '';
+                forgotPasswordSection.style.display = 'none';
+                loginSection.style.display = 'grid';
+                
+                // Iniciar sesión automáticamente
+                handleLoginSuccess(usuario);
+            }, 2000);
+        } else {
+            resetErrorMessage.textContent = 'No se encontró ningún usuario con ese email.';
+            setTimeout(() => {
+                resetErrorMessage.textContent = '';
+            }, 2000);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        resetErrorMessage.textContent = 'Error al verificar el email. Intente nuevamente.';
+        setTimeout(() => {
+            resetErrorMessage.textContent = '';
+        }, 2000);
+    }
 });
 
 signin.addEventListener('click', (e) => {
