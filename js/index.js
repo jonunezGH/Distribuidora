@@ -415,13 +415,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     carritoButton.addEventListener('click', () => {
         carritoSlide.style.width = '350px'; // Ancho del panel deslizante
+        irArriba.style.display = 'none';
     });
 
     closeButton.addEventListener('click', () => {
         carritoSlide.classList.remove('mostrar');
         setTimeout(() => {
-            carritoSlide.style.width = '0';
+            
             carritoSlide.style.display = 'none';
+            irArriba.style.display = 'block';
         }, 100); // Duración de la transición
     });
 
