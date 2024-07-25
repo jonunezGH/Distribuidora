@@ -23,6 +23,8 @@ const registerSection = document.getElementById('registerSection');
 const registerEmailInput = document.getElementById('registerEmail');
 const registerPasswordInput = document.getElementById('registerPassword');
 const confirmRegisterPasswordInput = document.getElementById('confirmRegisterPassword');
+const direccionInput = document.getElementById('direccion');
+const ciudadInput = document.getElementById('ciudad');
 const registerErrorMessage = document.getElementById('register-error-message');
 const registerBtn = document.getElementById('registerBtn');
 const backToLogin = document.getElementById('backToLogin');
@@ -213,6 +215,24 @@ registerBtn.addEventListener('click', (e) => {
     const registerEmail = registerEmailInput.value.trim();
     const registerPassword = registerPasswordInput.value.trim();
     const confirmRegisterPassword = confirmRegisterPasswordInput.value.trim();
+    const direccion = direccionInput.value.trim();
+    const ciudad = ciudadInput.value.trim();
+    
+    if (direccion.length < 1) {
+        registerErrorMessage.textContent = 'La dirección es obligatoria.';
+        setTimeout(() => {
+            registerErrorMessage.textContent = '';
+        }, 2000);
+        return;
+    }
+
+    if (ciudad.length < 1) {
+        registerErrorMessage.textContent = 'La ciudad es obligatoria.';
+        setTimeout(() => {
+            registerErrorMessage.textContent = '';
+        }, 2000);
+        return;
+    }
 
     if (!validateEmail(registerEmail)) {
         registerErrorMessage.textContent = 'Por favor ingresa un email válido.';
@@ -237,10 +257,10 @@ registerBtn.addEventListener('click', (e) => {
         }, 2000);
         return;
     }
-
+    const registerPassMessage = document.getElementById('register-pass-message');
     // Aquí puedes añadir la lógica para registrar al usuario
     registerErrorMessage.textContent = '';
-    passMessage.textContent = 'Registro exitoso';
+    registerPassMessage.textContent = 'Registro exitoso';
     setTimeout(() => {
         passMessage.textContent = '';
     }, 2000);

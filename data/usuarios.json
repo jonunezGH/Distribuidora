@@ -7,6 +7,8 @@
     {
       "email": "franciscosule@gmail.com",
       "password": "1q2w@@",
+      "direccion": "Vera 3614",
+      "ciudad": "Santa Fe",
       "rol": "usuario"
     }
   ]
