@@ -389,7 +389,7 @@ function actualizarCarrito() {
         const productoElement = document.createElement('div');
         productoElement.classList.add('producto');
         productoElement.innerHTML = `
-            <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+            <img loading="lazy" src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
             <div class="producto-info">
                 <h3 class="producto-nombre">${producto.nombre}</h3>
                 <p class="producto-descripcion">${producto.descripcion}</p>
@@ -492,7 +492,7 @@ function generarGaleriaProductos() {
 
             productoElement.innerHTML = `
             <div class="producto-galeria">
-                <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+                <img loading="lazy" src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
                 <div class="producto-info">
                     <h2 class="producto-nombre">${producto.nombre}</h2>
                     <p class="producto-descripcion">${producto.descripcion}</p>
@@ -612,7 +612,7 @@ function mostrarResultados(resultados) {
 
         productoDiv.innerHTML = `
             <div class="producto-galeria">
-                <img src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
+                <img loading="lazy" src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
                 <div class="producto-info">
                     <h2 class="producto-nombre">${producto.nombre}</h2>
                     <p class="producto-descripcion">${producto.descripcion}</p>
