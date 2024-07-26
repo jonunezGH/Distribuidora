@@ -645,7 +645,11 @@ function toggleModoOscuro() {
 modoOscuroToggle.addEventListener('change', toggleModoOscuro);
 
 // Comprobar preferencia guardada
-if (localStorage.getItem('modoOscuro') !== 'true') {
+if (localStorage.getItem('modoOscuro') === 'true') {
     main.classList.add('modo-oscuro');
     modoOscuroToggle.checked = true;
+}
+else{
+    main.classList.remove('modo-oscuro');
+    modoOscuroToggle.checked = false;
 }
