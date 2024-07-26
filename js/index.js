@@ -355,7 +355,9 @@ document.querySelectorAll('.nav-link, .ir-arriba, .logo').forEach(link => {
 
             // Limpiar el fragmento de la URL después de la navegación
 
-            history.replaceState(null, '', ' ');
+            setTimeout(() => {
+                history.replaceState(null, '', ' ');
+            }, 100);
 
         }
     });
