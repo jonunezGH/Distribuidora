@@ -51,17 +51,23 @@ const irArriba = document.querySelector('.ir-arriba');
             resetInactivityTimer();
         }
 
-        function simulateBotMessages() {
-            const botMessages = [
-                "¿En qué puedo ayudarte hoy?",
-                "Solo entiendo estas palabras: <br>-ayuda <br>-horario <br>-productos <br>-contacto <br>-ubicación <br>-envios",
-            ];
+        let mensajesInicialesEnviados = false;
 
-            botMessages.forEach((msg, index) => {
-                setTimeout(() => {
-                    appendBotMessage(msg);
-                }, index * 3000); // Mensajes cada 3 segundos
-            });
+        function simulateBotMessages() {
+            if (!mensajesInicialesEnviados) {
+                const botMessages = [
+                    "¿En qué puedo ayudarte hoy?",
+                    "Solo entiendo estas palabras: <br>-ayuda <br>-horario <br>-productos <br>-contacto <br>-ubicación <br>-envios",
+                ];
+
+                botMessages.forEach((msg, index) => {
+                    setTimeout(() => {
+                        appendBotMessage(msg);
+                    }, index * 3000); // Mensajes cada 3 segundos
+                });
+
+                mensajesInicialesEnviados = true;
+            }
         }
 
         function appendBotMessage(message) {
