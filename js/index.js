@@ -430,6 +430,19 @@ function actualizarCarrito() {
 
     totalCantidad.innerText = totalCantidadCarrito;
     totalPrecio.innerText = totalPrecioCarrito.toFixed(2);
+
+    // Actualizar visibilidad del botón de comprar
+    actualizarBotonComprar();
+}
+
+// Función para actualizar la visibilidad del botón de comprar
+function actualizarBotonComprar() {
+    const botonComprar = document.getElementById('boton-comprar');
+    if (productosEnCarrito.length > 0) {
+        botonComprar.style.display = 'block';
+    } else {
+        botonComprar.style.display = 'none';
+    }
 }
 
 carritoBtn.addEventListener('click', () => {
@@ -665,3 +678,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+
+const botonComprar = document.getElementById('boton-comprar');
+let estaComprando = false;
+
+function toggleEstadoCompra() {
+    estaComprando = !estaComprando;
+    
+    if (estaComprando) {
+        productosLista.style.display = 'none';
+        document.querySelector('.carrito-total').style.display = 'none';
+        document.querySelector('.fondo-carrito').style.display = 'none';
+        botonComprar.textContent = 'Volver';
+        botonComprar.style.top = '0';
+    } else {
+        productosLista.style.display = 'grid';
+        document.querySelector('.carrito-total').style.display = 'block';
+        document.querySelector('.fondo-carrito').style.display = 'block';
+        botonComprar.textContent = 'Comprar';
+    }
+}
+
+botonComprar.addEventListener('click', toggleEstadoCompra);
+
+// Llamar a actualizarBotonComprar al cargar la página
+document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
