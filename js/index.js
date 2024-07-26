@@ -639,17 +639,27 @@ function toggleModoOscuro() {
     body.classList.toggle('modo-oscuro');
     // Guardar preferencia en localStorage
     localStorage.setItem('modoOscuro', body.classList.contains('modo-oscuro'));
+    // Actualizar el texto del switch
+    pswich.textContent = body.classList.contains('modo-oscuro') ? 'Modo Oscuro' : 'Modo Claro';
 }
 
 // Evento para el cambio del interruptor
 modoOscuroToggle.addEventListener('change', toggleModoOscuro);
-
+const pswich = document.getElementById('pswich');
 // Comprobar preferencia guardada
 if (localStorage.getItem('modoOscuro') === 'true') {
-    main.classList.add('modo-oscuro');
-    modoOscuroToggle.checked = true;
-}
-else{
-    main.classList.remove('modo-oscuro');
+    pswich.textContent = 'Modo Oscuro';
+} else {
+    body.classList.remove('modo-oscuro');
     modoOscuroToggle.checked = false;
+    pswich.textContent = 'Modo Claro';
 }
+
+// Asegurarse de que el modo oscuro se aplique al cargar la página
+document.addEventListener('DOMContentLoaded', () => {
+    if (body.classList.contains('modo-oscuro')) {
+        document.querySelectorAll('*').forEach(elemento => {
+            elemento.classList.add('modo-oscuro');
+        });
+    }
+});

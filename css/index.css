@@ -847,6 +847,11 @@ body.modo-oscuro  .h2-categoria {
     color: var(--blanco); 
 }
 
+#pswich {
+    color: var(--blanco);
+    font-size: 12px;
+    margin-top: 5px;
+}
 
 
 body.modo-oscuro .bot-message {
