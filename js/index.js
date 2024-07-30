@@ -710,10 +710,21 @@ function toggleEstadoCompra() {
                 </select>
             </div>
             <button type="submit" id="finalizar-pedido">Finalizar pedido</button>
+            <p id="mensaje-exito"  style="display: none; color:#26ff00;">Pedido exitoso. Gracias por su compra</p>
         `;
 
         // Insertar el formulario después del botón de comprar
         botonComprar.parentNode.insertBefore(formularioEnvio, botonComprar.nextSibling);
+
+        // Agregar evento de submit al formulario
+        formularioEnvio.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mensajeExito = document.getElementById('mensaje-exito');
+            mensajeExito.style.display = 'block';
+            setTimeout(() => {
+                location.reload();
+            }, 3000);
+        });
 
         // Verificar si el usuario está registrado y tiene datos guardados
         const sesionUsuario = JSON.parse(localStorage.getItem('session'));
