@@ -684,17 +684,48 @@ let estaComprando = false;
 
 function toggleEstadoCompra() {
     estaComprando = !estaComprando;
-    
+
     if (estaComprando) {
         productosLista.style.display = 'none';
         document.querySelector('.carrito-total').style.display = 'none';
         document.querySelector('.fondo-carrito').style.display = 'none';
         botonComprar.textContent = 'Volver';
         botonComprar.style.top = '0';
+        // Crear elementos para el formulario de envío
+        const formularioEnvio = document.createElement('form');
+        formularioEnvio.id = 'formulario-envio';
+        formularioEnvio.innerHTML = `
+            <div class="formulario-envio">
+                <h3>Datos de envío</h3>
+                <input type="text" id="direccion-envio" placeholder="Dirección" required>
+                <input type="text" id="ciudad-envio" placeholder="Ciudad" required>
+            </div>
+            <div class="medios-pago">
+                <h3>Medios de pago</h3>
+                <select id="metodo-pago" required>
+                    <option disabled selected value="">Seleccione un método de pago</option>
+                    <option value="tarjeta">Tarjeta de crédito/débito</option>
+                    <option value="paypal">Mercado Pago</option>
+                    <option value="transferencia">Transferencia bancaria</option>
+                </select>
+            </div>
+            <button type="submit" id="finalizar-pedido">Finalizar pedido</button>
+        `;
+
+        // Insertar el formulario después del botón de comprar
+        botonComprar.parentNode.insertBefore(formularioEnvio, botonComprar.nextSibling);
+
+        // Verificar si el usuario está registrado y tiene datos guardados
+        const sesionUsuario = JSON.parse(localStorage.getItem('session'));
+        if (sesionUsuario && sesionUsuario.direccion && sesionUsuario.ciudad) {
+            document.getElementById('direccion-envio').value = sesionUsuario.direccion;
+            document.getElementById('ciudad-envio').value = sesionUsuario.ciudad;
+        }
     } else {
         productosLista.style.display = 'grid';
         document.querySelector('.carrito-total').style.display = 'block';
         document.querySelector('.fondo-carrito').style.display = 'block';
+        document.querySelector('#formulario-envio').remove();
         botonComprar.textContent = 'Comprar';
     }
 }

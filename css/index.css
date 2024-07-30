@@ -749,7 +749,7 @@ header .circulo-blanco button img {
 
 }
 
-.menu-toggle{
+.menu-toggle {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -841,12 +841,12 @@ body.modo-oscuro .chatbot-container {
     border-color: #333;
 }
 
-body  .h2-categoria{
-    color: var(--violeta-oscuro); 
+body .h2-categoria {
+    color: var(--violeta-oscuro);
 }
 
-body.modo-oscuro  .h2-categoria {
-    color: var(--blanco); 
+body.modo-oscuro .h2-categoria {
+    color: var(--blanco);
 }
 
 #pswich {
@@ -882,14 +882,31 @@ body.modo-oscuro .btn-clear-filter {
     background-color: var(--violeta-claro);
 }
 
-.boton-comprar{
+.boton-comprar,
+#finalizar-pedido {
     display: block;
+    border-radius: 24px;
+    padding: 10px;
+    margin: 10px auto;
+    color: var(--blanco);
     background-color: var(--negro);
-    color: var(--violeta-claro);
-    border: none;
-    font-size: 18px;
-    border-radius: 10px;
-    margin: auto;
-    padding: 15px;
     cursor: pointer;
+}
+
+.formulario-envio,
+.medios-pago {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.formulario-envio input,
+.medios-pago select {
+    border-radius: 24px;
+    padding: 10px;
+    color: var(--blanco);
+    background-color: var(--negro);
 }
