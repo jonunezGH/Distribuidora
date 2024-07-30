@@ -131,10 +131,9 @@ function handleLoginSuccess(usuario) {
         main.classList.remove('blur');
 
         const logoutmessage = document.getElementById('logout-message');
-        logoutmessage.innerHTML = ''; // Limpiar el contenido anterior
-        const p = document.createElement('p');
-        p.textContent = `${usuario.email}`;
-        logoutmessage.appendChild(p);
+        logoutmessage.textContent = ''; // Limpiar el contenido anterior
+        const datosUsuario = [usuario.email, usuario.direccion, usuario.ciudad].filter(Boolean);
+        logoutmessage.innerHTML = datosUsuario.map(dato => `<div style="margin: 5px auto;">${dato}</div>`).join('');
 
         if (usuario.rol === 'gestor') {
             passMessage.textContent = `Inicio de sesión exitoso gestor`;
