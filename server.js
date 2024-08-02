@@ -11,7 +11,7 @@ app.use(bodyParser.json());
 
 // Configura la conexión a la base de datos
 const connection = mysql.createConnection({
-    host: 'localhost',
+    host: '192.168.1.9',
     user: 'root',
     password: '1q2w@@',
     database: 'Produccion_Distribuidora'
