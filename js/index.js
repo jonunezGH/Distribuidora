@@ -89,7 +89,7 @@ loginBtn.addEventListener('click', async (e) => {
     errorMessage.textContent = '';
 
     try {
-        const response = await fetch('/data/usuarios.json');
+        const response = await fetch('http://localhost:3000/usuarios');
         if (!response.ok) {
             throw new Error('Error al cargar los datos de usuarios');
         }
@@ -196,7 +196,7 @@ resetBtn.addEventListener('click', async (e) => {
     }
 
     try {
-        const response = await fetch('/data/usuarios.json');
+        const response = await fetch('http://localhost:3000/usuarios');
         if (!response.ok) {
             throw new Error('Error al cargar los datos de usuarios');
         }
@@ -369,7 +369,7 @@ let productosEnCarrito = [];
 // Función para obtener productos desde el archivo JSON
 async function obtenerProductos() {
     try {
-        const response = await fetch('/data/productos.json');
+        const response = await fetch('http://localhost:3000/productos');
         if (!response.ok) {
             throw new Error('Error al cargar los productos');
         }
