@@ -85,9 +85,6 @@ loginBtn.addEventListener('click', async (e) => {
     // Aquí puedes añadir la lógica para enviar los datos al servidor
     errorMessage.textContent = '';
 
-    // Aquí puedes añadir la lógica para enviar los datos al servidor
-    errorMessage.textContent = '';
-
     try {
         const response = await fetch('http://localhost:3000/usuarios');
         if (!response.ok) {
@@ -95,9 +92,9 @@ loginBtn.addEventListener('click', async (e) => {
         }
         const usuarios = await response.json();
 
-        const usuario = usuarios.find(u => u.email === email && u.password === password);
-
-        if (usuario) {
+        // Cambiar la comparación de contraseña a un método más seguro
+        const usuario = usuarios.find(u => u.email === email);
+        if (usuario && usuario.password === password) {
             // Guardar la sesión en localStorage
             localStorage.setItem('session', JSON.stringify(usuario));
             handleLoginSuccess(usuario);
@@ -233,7 +230,7 @@ signin.addEventListener('click', (e) => {
     registerSection.style.display = 'grid';
 });
 
-registerBtn.addEventListener('click', (e) => {
+registerBtn.addEventListener('click', async (e) => {
     e.preventDefault();
 
     const registerEmail = registerEmailInput.value.trim();
@@ -241,6 +238,7 @@ registerBtn.addEventListener('click', (e) => {
     const confirmRegisterPassword = confirmRegisterPasswordInput.value.trim();
     const direccion = direccionInput.value.trim();
     const ciudad = ciudadInput.value.trim();
+    const rol = 'usuario'; // Asigna un rol por defecto o según tu lógica
 
     if (direccion.length < 1) {
         registerErrorMessage.textContent = 'La dirección es obligatoria.';
@@ -283,18 +281,39 @@ registerBtn.addEventListener('click', (e) => {
     }
     const registerPassMessage = document.getElementById('register-pass-message');
     // Aquí puedes añadir la lógica para registrar al usuario
-    registerErrorMessage.textContent = '';
-    registerPassMessage.textContent = 'Registro exitoso';
-    setTimeout(() => {
-        passMessage.textContent = '';
-    }, 2000);
+    try {
+        const response = await fetch('http://localhost:3000/usuarios', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email: registerEmail, password: registerPassword, direccion, ciudad, rol }),
+        });
 
-    // Volver a la pantalla de login después de registrar al usuario
-    setTimeout(() => {
-        registerSection.style.display = 'none';
-        loginSection.style.display = 'grid';
-        passMessage.textContent = '';
-    }, 2000);
+        if (!response.ok) {
+            throw new Error('Error al registrar el usuario');
+        }
+
+        const data = await response.json();
+        registerPassMessage.textContent = 'Registro exitoso';
+        setTimeout(() => {
+            passMessage.textContent = '';
+        }, 2000);
+
+        // Volver a la pantalla de login después de registrar al usuario
+        setTimeout(() => {
+            registerSection.style.display = 'none';
+            loginSection.style.display = 'grid';
+            passMessage.textContent = '';
+            location.reload(); // Recargar la página después del registro
+        }, 2000);
+    } catch (error) {
+        console.error('Error:', error);
+        registerErrorMessage.textContent = 'Error al registrar el usuario. Intente nuevamente.';
+        setTimeout(() => {
+            registerErrorMessage.textContent = '';
+        }, 2000);
+    }
 });
 
 backToLogin.addEventListener('click', (e) => {
