@@ -71,6 +71,28 @@ app.post('/usuarios', (req, res) => {
     });
 });
 
+app.put('/recuperar-contrasena', (req, res) => {
+    const { email, nuevaContrasena } = req.body;
+    connection.query('SELECT * FROM usuarios WHERE email = ?', [email], (err, results) => {
+        if (err) {
+            console.error('Error al buscar usuario:', err);
+            res.status(500).json({ error: 'Error al buscar usuario' });
+        } else if (results.length === 0) {
+            res.status(404).json({ error: 'Usuario no encontrado' });
+        } else {
+            const query = 'UPDATE usuarios SET password = ? WHERE email = ?';
+            connection.query(query, [nuevaContrasena, email], (err, results) => {
+                if (err) {
+                    console.error('Error al modificar contraseña:', err);
+                    res.status(500).json({ error: 'Error al modificar contraseña' });
+                } else {
+                    res.json({ message: 'Contraseña modificada exitosamente' });
+                }
+            });
+        }
+    });
+});
+
 app.listen(port, () => {
     console.log(`Servidor escuchando en http://localhost:${port}`);
 });

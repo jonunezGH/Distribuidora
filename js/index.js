@@ -196,31 +196,25 @@ resetBtn.addEventListener('click', async (e) => {
     }
 
     try {
-        const response = await fetch('http://localhost:3000/usuarios');
+        const response = await fetch('http://localhost:3000/recuperar-contrasena', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email: forgotEmail, nuevaContrasena: newPassword }),
+        });
+
         if (!response.ok) {
-            throw new Error('Error al cargar los datos de usuarios');
+            const errorData = await response.json();
+            throw new Error(errorData.error);
         }
-        const usuarios = await response.json();
 
-        const usuario = usuarios.find(u => u.email === forgotEmail);
-
-        if (usuario) {
-            // Simular la actualización de la contraseña
-            usuario.password = newPassword;
-            resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
-            setTimeout(() => {
-                resetPassMessage.textContent = '';
-                forgotPasswordSection.style.display = 'none';
-                loginSection.style.display = 'grid';
-                // Iniciar sesión automáticamente
-                handleLoginSuccess(usuario);
-            }, 2000);
-        } else {
-            resetErrorMessage.textContent = 'No se encontró ningún usuario con ese email.';
-            setTimeout(() => {
-                resetErrorMessage.textContent = '';
-            }, 2000);
-        }
+        resetPassMessage.textContent = 'Contraseña actualizada exitosamente';
+        setTimeout(() => {
+            resetPassMessage.textContent = '';
+            forgotPasswordSection.style.display = 'none';
+            loginSection.style.display = 'grid';
+        }, 2000);
     } catch (error) {
         console.error('Error:', error);
         resetErrorMessage.textContent = 'Error al verificar el email. Intente nuevamente.';
