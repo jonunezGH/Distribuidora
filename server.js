@@ -37,8 +37,8 @@ app.get('/productos', (req, res) => {
 app.get('/usuarios', (req, res) => {
     connection.query('SELECT * FROM usuarios', (err, results) => {
         if (err) {
-            console.error('Error al obtener productos:', err);
-            res.status(500).json({ error: 'Error al obtener productos' });
+            console.error('Error al obtener usuarios:', err);
+            res.status(500).json({ error: 'Error al obtener usuarios' });
         } else {
             res.json(results);
         }
