@@ -900,3 +900,50 @@ body.modo-oscuro .btn-clear-filter {
     color: var(--blanco);
     background-color: var(--negro);
 }
+.gestor{
+    display: none;
+    background-color: var(--violeta-oscuro);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+}
+
+.menuGestor{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 100%;
+    margin: 1rem;
+}
+
+.menuGestorBoton{
+    padding: 4rem 6rem;
+    align-items: start;
+    background-color: var(--negro);
+    color: var(--blanco);
+    border-radius: 24px;
+    cursor: pointer;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+}
+
+.menuGestorBoton img{
+    opacity: .5;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .menuGestor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .menuGestorBoton {
+        padding: 1rem 2rem;
+        border-radius: 24px;
+        width: 100%;
+        height: 100%;
+    }
+}
