@@ -140,6 +140,7 @@ function handleLoginSuccess(usuario) {
             const banner = document.getElementById('banner');
             const videos = document.querySelectorAll('.video');
             const seccionGestor = document.getElementById('gestor')
+            const contenedorFiltros = document.getElementById('contenedorFiltros')
             if (banner) {
                 banner.style.display = 'none';
             }
@@ -148,6 +149,7 @@ function handleLoginSuccess(usuario) {
             });
             productoUnidad.style.display = 'none';
             carritoBtn.style.display = 'none';
+            contenedorFiltros.style.display = 'none';
             seccionGestor .style.display = 'flex'
         }
     }, 1000);
