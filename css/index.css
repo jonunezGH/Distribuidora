@@ -321,7 +321,6 @@ header .circulo-blanco button img {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    margin-bottom: 1rem;
     display: flex;
 }
 
@@ -682,7 +681,7 @@ header .circulo-blanco button img {
     video {
         width: 90%;
         height: auto;
-        margin: 0 auto;
+        margin: 20px auto;
     }
 }
 
@@ -952,5 +951,68 @@ body.modo-oscuro .btn-clear-filter {
         display: flex;
         flex-direction: column;
         justify-content: center;
+    }
+}
+
+.fondoFiltros {
+    
+    position: relative;
+    background-color: var(--negro);
+    display: block;
+    padding: 10px; /* Reducido para pantallas más pequeñas */
+    border-radius: 10px; /* Reducido para pantallas más pequeñas */
+    margin: 0 auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Reducido para pantallas más pequeñas */
+    width: 100%;
+    margin-top: 5px;
+    max-width: 800px;
+    
+    
+}
+
+.contenedorFiltros {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px; /* Reducido para pantallas más pequeñas */
+    flex-wrap: wrap; /* Añadido para que los botones se ajusten a la pantalla */
+}
+
+.botonFiltros {
+    font-family: var(--fuente);
+    font-weight: bold;
+    background-color: var(--violeta-oscuro);
+    color: var(--blanco);
+    padding: 10px; /* Reducido para pantallas más pequeñas */
+    text-align: center;
+    border: 2px solid rgb(61, 9, 47); /* Reducido para pantallas más pequeñas */
+    border-radius: 20px; /* Reducido para pantallas más pequeñas */
+    font-size: 16px; /* Reducido para pantallas más pequeñas */
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 20px; /* Reducido para pantallas más pequeñas */
+    flex: 1;
+    margin: 5px; /* Reducido para espacio entre botones */
+}
+
+.botonFiltros:hover {
+    background-color: var(--violeta-claro);
+}
+
+@media (max-width: 768px) {
+    .fondoFiltros {
+        padding: 5px; /* Ajustado para pantallas más pequeñas */
+    }
+    .contenedorFiltros {
+        flex-direction: column; /* Cambiado para que los botones se muestren en columna */
+    }
+    .botonFiltros {
+        flex: none; /* Cambiado para que los botones no se estiren */
+        width: 100%; /* Ajustado para que los botones abarquen toda la pantalla */
+        margin: 5px 0; /* Ajustado para espacio entre botones */
+    }
+    .contenedorFiltros {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
     }
 }
