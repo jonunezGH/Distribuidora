@@ -954,6 +954,54 @@ body.modo-oscuro .btn-clear-filter {
     }
 }
 
+.seccionDinamica{
+    margin: auto;
+   
+}
+
+.gestorStock{
+    color: var(--claro);
+    text-align: center;
+}
+
+#volverButton{
+    cursor: pointer;
+    border-radius: 100%;
+    margin-left: 5px;
+}
+
+.producto-gestor{
+    background-color: var(--claro);
+    
+    border-radius: 24px;
+    margin:  10px;
+    
+}
+
+.producto-imagen-gestor  {
+    width: 100px;
+}
+
+.editaProducto{
+    position: relative;
+    display: grid;
+    gap: 10px;
+    margin: auto 15px;
+    color: var(--violeta-claro);
+    background-color: var(--negro);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.editaProducto input, .editaProducto textarea {
+    padding: 5px;
+    border-radius: 24px;
+}
+.editarbtn{
+    display: flex;
+    justify-content: center;
+}
+
 .fondoFiltros {
     
     position: relative;

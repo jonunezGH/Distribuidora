@@ -137,10 +137,14 @@ function handleLoginSuccess(usuario) {
             setTimeout(() => {
                 passMessage.textContent = '';
             }, 2000);
+        
             const banner = document.getElementById('banner');
             const videos = document.querySelectorAll('.video');
-            const seccionGestor = document.getElementById('gestor')
-            const contenedorFiltros = document.getElementById('contenedorFiltros')
+            const seccionGestor = document.getElementById('gestor');
+            const contenedorFiltros = document.getElementById('contenedorFiltros');
+            const menuGestor = document.getElementById('menuGestor');
+            const seccionDinamica = document.getElementById('seccionDinamica');
+        
             if (banner) {
                 banner.style.display = 'none';
             }
@@ -150,8 +154,206 @@ function handleLoginSuccess(usuario) {
             productoUnidad.style.display = 'none';
             carritoBtn.style.display = 'none';
             contenedorFiltros.style.display = 'none';
-            seccionGestor .style.display = 'flex'
+            seccionGestor.style.display = 'flex';
+        
+            // Función para mostrar contenido en la sección dinámica y ocultar el menú
+            function mostrarSeccion(contenido) {
+                menuGestor.style.display = 'none'; // Ocultar el menú
+                seccionDinamica.innerHTML = contenido;
+            }
+        
+            // Función para volver al menú
+            function volverAlMenu() {
+                seccionDinamica.innerHTML = ''; // Limpiar la sección dinámica
+                menuGestor.style.display = 'grid'; // Mostrar el menú
+            }
+        
+            // Maneja el evento click de cada botón
+            document.getElementById('stockButton').addEventListener('click', function() {
+                fetch('http://localhost:3000/productos')
+                .then(response => response.json())
+                .then(data => {
+                    mostrarSeccion(`
+                        <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
+                        <h2 class="gestorStock" >Gestión de Stock</h2>
+                       
+                        <div class="productos-section productos-section-gestor">
+                            ${data.map(producto => `
+                                <div class="producto producto-gestor">
+                                    <img src="${producto.imagen}" alt="${producto.nombre}"  class="producto-imagen-gestor">
+                                    <div class="producto-info">
+                                        <h3 class="producto-nombre">${producto.nombre}</h3>
+                                        <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button> <!-- Botón para editar -->
+                                        <p class="producto-descripcion">${producto.descripcion}</p>
+                                        <p class="producto-precio">Precio: $<span class="precio">${producto.precio}</span></p>
+                                        <div class="producto-controles">
+                                            <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
+                                            <span class="producto-cantidad">${producto.cantidad}</span>
+                                            <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `);
+                    document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+
+                    // Agregar evento para los botones de aumentar y disminuir
+                    document.querySelectorAll('.btn-aumentar').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const productoId = e.target.closest('.producto').querySelector('.btn-editar').dataset.id;
+                            const cantidadElement = e.target.closest('.producto-controles').querySelector('.producto-cantidad');
+                            let cantidadActual = parseInt(cantidadElement.textContent);
+                            cantidadActual++;
+                            cantidadElement.textContent = cantidadActual;
+
+                            // Actualizar el stock en el servidor
+                            fetch(`http://localhost:3000/productos/${productoId}`, {
+                                method: 'PUT',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({ cantidad: cantidadActual }),
+                            })
+                            .then(response => {
+                                if (!response.ok) throw new Error('Error al actualizar el stock');
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                            });
+                        });
+                    });
+
+                    document.querySelectorAll('.btn-disminuir').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const productoId = e.target.closest('.producto').querySelector('.btn-editar').dataset.id;
+                            const cantidadElement = e.target.closest('.producto-controles').querySelector('.producto-cantidad');
+                            let cantidadActual = parseInt(cantidadElement.textContent);
+                            if (cantidadActual > 0) {
+                                cantidadActual--;
+                                cantidadElement.textContent = cantidadActual;
+
+                                // Actualizar el stock en el servidor
+                                fetch(`http://localhost:3000/productos/${productoId}`, {
+                                    method: 'PUT',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({ cantidad: cantidadActual }),
+                                })
+                                .then(response => {
+                                    if (!response.ok) throw new Error('Error al actualizar el stock');
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            }
+                        });
+                    });
+
+                    // Agregar evento para el botón de editar
+                    document.querySelectorAll('.btn-editar').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const productoId = e.target.dataset.id;
+                            const producto = data.find(p => p.id == productoId);
+                            // Crear interfaz gráfica para editar
+                            const editForm = document.createElement('div');
+                            editForm.innerHTML = `
+                                <div class="editaProducto">
+                                    <h3>Editar Producto</h3>
+                                    <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
+                                    <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
+                                    <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
+                                    <div class="editarbtn">
+                                    <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
+                                    <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
+                                    </div>
+                                </div>
+                            `;
+                            e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
+
+                            // Guardar cambios
+                            document.getElementById('saveChanges').addEventListener('click', () => {
+                                const nombreInput = document.getElementById('editNombre').value;
+                                const descripcionInput = document.getElementById('editDescripcion').value;
+                                const precioInput = parseFloat(document.getElementById('editPrecio').value);
+
+                                if (nombreInput && descripcionInput && !isNaN(precioInput) && productoId) {
+                                    // {{ edit_1 }} Asegúrate de que la URL sea correcta y que el método sea PUT
+                                    fetch(`http://localhost:3000/productos/${productoId}`, {
+                                        method: 'PUT',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                        body: JSON.stringify({
+                                            nombre: nombreInput,
+                                            descripcion: descripcionInput,
+                                            precio: precioInput // Asegúrate de que el precio se envíe correctamente
+                                        }),
+                                    })
+                                    .then(response => {
+                                        if (!response.ok) throw new Error('Error al actualizar el producto');
+                                        alert('Producto actualizado exitosamente');
+                                        // {{ edit_2 }} Cerrar la barra de edición
+                                        editForm.remove(); // Eliminar el formulario de edición
+                                        location.reload(); // Recargar la página para ver los cambios
+                                    })
+                                    .catch(error => {
+                                        console.error('Error:', error);
+                                    });
+                                } else {
+                                    alert('Por favor, completa todos los campos correctamente.'); // Mensaje de error si los campos están vacíos
+                                }
+                            });
+
+                            // Cancelar edición
+                            document.getElementById('cancelEdit').addEventListener('click', () => {
+                                editForm.remove(); // Eliminar el formulario de edición
+                            });
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            });
+        
+            document.getElementById('pedidosButton').addEventListener('click', function() {
+                mostrarSeccion(`
+                    <h2>Gestión de Pedidos</h2>
+                    <input type="text" placeholder="Número de pedido">
+                    <button>Buscar Pedido</button>
+                    <button id="volverButton">Volver</button>
+                `);
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            });
+        
+            document.getElementById('preferenciasButton').addEventListener('click', function() {
+                mostrarSeccion(`
+                    <h2>Preferencias</h2>
+                    <label>Notificaciones: <input type="checkbox"></label>
+                    <label>Idioma: 
+                        <select>
+                            <option>Español</option>
+                            <option>Inglés</option>
+                        </select>
+                    </label>
+                    <button id="volverButton">Volver</button>
+                `);
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            });
+        
+            document.getElementById('historialButton').addEventListener('click', function() {
+                mostrarSeccion(`
+                    <h2>Historial de Pedidos</h2>
+                    <p>Aquí se mostrará el historial de todos los pedidos realizados.</p>
+                    <button id="volverButton">Volver</button>
+                `);
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            });
         }
+        
+        
     }, 1000);
 }
 
@@ -612,6 +814,7 @@ clearFilterBtn.addEventListener('click', () => {
     clearFilterBtn.style.display = 'none';
 });
 
+
 searchForm.appendChild(clearFilterBtn);
 
 searchForm.addEventListener('submit', buscarProductos);
@@ -674,6 +877,7 @@ function toggleModoOscuro() {
     pswich.textContent = body.classList.contains('modo-oscuro') ? 'Modo Oscuro' : 'Modo Claro';
 }
 
+
 // Evento para el cambio del interruptor
 modoOscuroToggle.addEventListener('change', toggleModoOscuro);
 const pswich = document.getElementById('pswich');
@@ -685,6 +889,7 @@ if (localStorage.getItem('modoOscuro') === 'true') {
     modoOscuroToggle.checked = false;
     pswich.textContent = 'Modo Claro';
 }
+
 
 // Asegurarse de que el modo oscuro se aplique al cargar la página
 document.addEventListener('DOMContentLoaded', () => {
