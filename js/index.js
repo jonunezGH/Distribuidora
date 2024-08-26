@@ -194,50 +194,59 @@ function handleLoginSuccess(usuario) {
                     document.getElementById('volverButton').addEventListener('click', volverAlMenu);
 
                     
-                    document.querySelectorAll('.btn-disminuir').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            const productoId = e.target.closest('.producto').querySelector('.btn-editar').dataset.id;
-                            const cantidadElement = e.target.closest('.producto-controles').querySelector('.producto-cantidad');
-                            let cantidadActual = parseInt(cantidadElement.textContent);
-                            if (cantidadActual > 0) {
-                                cantidadActual--;
-                                cantidadElement.textContent = cantidadActual;
-
-                                
-                            }
-                        });
-                    });
 
                     // Agregar evento para el botón de editar
-                    document.querySelectorAll('.btn-editar').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            const productoId = e.target.dataset.id;
-                            const producto = data.find(p => p.id == productoId);
-                            // Crear interfaz gráfica para editar
-                            const editForm = document.createElement('div');
-                            editForm.innerHTML = `
-                                <div class="editaProducto">
-                                    <h3>Editar Producto</h3>
-                                    <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
-                                    <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
-                                    <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
-                                    <div class="editarbtn">
-                                    <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
-                                    <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
-                                    </div>
-                                </div>
-                            `;
-                            e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
+                    let isEditing = false; // Controla si está en modo edición
 
-                            
-                            
+document.querySelectorAll('.btn-editar').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        if (!isEditing) { // Solo permite editar si no hay otro formulario abierto
+            isEditing = true; // Activa el modo edición
+            
+            const productoId = e.target.dataset.id;
+            const producto = data.find(p => p.id == productoId);
+            
+            // Crear interfaz gráfica para editar
+            const editForm = document.createElement('div');
+            editForm.innerHTML = `
+                <div class="editaProducto">
+                    <h3>Editar Producto</h3>
+                    <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
+                    <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
+                    <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
+                    <div class="editarbtn">
+                        <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
+                        <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
+                    </div>
+                </div>
+            `;
+            e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
 
-                            // Cancelar edición
-                            document.getElementById('cancelEdit').addEventListener('click', () => {
-                                editForm.remove(); // Eliminar el formulario de edición
-                            });
-                        });
-                    });
+            // Guardar cambios
+            document.getElementById('saveChanges').addEventListener('click', () => {
+                // Actualizar datos del producto
+                producto.nombre = document.getElementById('editNombre').value;
+                producto.descripcion = document.getElementById('editDescripcion').value;
+                producto.precio = parseFloat(document.getElementById('editPrecio').value);
+
+                // Aquí va la lógica para guardar los cambios en la base de datos o array
+
+                // Cierra el formulario de edición y desactiva el modo edición
+                editForm.remove();
+                isEditing = false;
+            });
+
+            // Cancelar edición
+            document.getElementById('cancelEdit').addEventListener('click', () => {
+                editForm.remove(); // Eliminar el formulario de edición
+                isEditing = false; // Desactivar el modo edición
+            });
+        } else {
+            alert('Ya hay un producto en modo edición. Cancela o guarda los cambios antes de editar otro.');
+        }
+    });
+});
+
                 })
                 .catch(error => {
                     console.error('Error:', error);
