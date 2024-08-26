@@ -810,6 +810,11 @@ body.modo-oscuro {
     color: var(--blanco);
 }
 
+body.modo-oscuro .producto-info {
+    
+    color: var(--violeta-oscuro);
+}
+
 body.modo-oscuro main {
     background-color: #1e1e1e;
     border-color: #333;

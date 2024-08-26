@@ -94,12 +94,12 @@ const irArriba = document.querySelector('.ir-arriba');
                 "envios": "Realizamos envíos a domicilio de lunes a viernes. Los pedidos realizados antes de las 3 PM se entregan el mismo día.",
                 //anti bardo
                 "boludo": "¿Y qué? No me importa gato.",
-                "Pelotudo": "Hablás por vos",
-                "Forro": "Eso lo dirás vos",
-                "Sorete": "Eso dice mucho más de vos que de mí",
-                "Hijo de puta": "¿Algo más?",
-                "Mogólico": "Es tu opinión",
-                "Estúpido": "No me interesa",
+                "pelotudo": "Hablás por vos",
+                "forro": "Eso lo dirás vos",
+                "sorete": "Eso dice mucho más de vos que de mí",
+                "hijo de puta": "¿Algo más?",
+                "mogólico": "Es tu opinión",
+                "estúpido": "No me interesa",
                 "puto": "Mirá quien habla",
             
             };

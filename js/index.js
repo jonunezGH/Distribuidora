@@ -186,11 +186,6 @@ function handleLoginSuccess(usuario) {
                                         <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button> <!-- Botón para editar -->
                                         <p class="producto-descripcion">${producto.descripcion}</p>
                                         <p class="producto-precio">Precio: $<span class="precio">${producto.precio}</span></p>
-                                        <div class="producto-controles">
-                                            <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                                            <span class="producto-cantidad">${producto.cantidad}</span>
-                                            <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
-                                        </div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -198,32 +193,7 @@ function handleLoginSuccess(usuario) {
                     `);
                     document.getElementById('volverButton').addEventListener('click', volverAlMenu);
 
-                    // Agregar evento para los botones de aumentar y disminuir
-                    document.querySelectorAll('.btn-aumentar').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            const productoId = e.target.closest('.producto').querySelector('.btn-editar').dataset.id;
-                            const cantidadElement = e.target.closest('.producto-controles').querySelector('.producto-cantidad');
-                            let cantidadActual = parseInt(cantidadElement.textContent);
-                            cantidadActual++;
-                            cantidadElement.textContent = cantidadActual;
-
-                            // Actualizar el stock en el servidor
-                            fetch(`http://localhost:3000/productos/${productoId}`, {
-                                method: 'PUT',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                },
-                                body: JSON.stringify({ cantidad: cantidadActual }),
-                            })
-                            .then(response => {
-                                if (!response.ok) throw new Error('Error al actualizar el stock');
-                            })
-                            .catch(error => {
-                                console.error('Error:', error);
-                            });
-                        });
-                    });
-
+                    
                     document.querySelectorAll('.btn-disminuir').forEach(btn => {
                         btn.addEventListener('click', (e) => {
                             const productoId = e.target.closest('.producto').querySelector('.btn-editar').dataset.id;
@@ -233,20 +203,7 @@ function handleLoginSuccess(usuario) {
                                 cantidadActual--;
                                 cantidadElement.textContent = cantidadActual;
 
-                                // Actualizar el stock en el servidor
-                                fetch(`http://localhost:3000/productos/${productoId}`, {
-                                    method: 'PUT',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify({ cantidad: cantidadActual }),
-                                })
-                                .then(response => {
-                                    if (!response.ok) throw new Error('Error al actualizar el stock');
-                                })
-                                .catch(error => {
-                                    console.error('Error:', error);
-                                });
+                                
                             }
                         });
                     });
@@ -272,39 +229,8 @@ function handleLoginSuccess(usuario) {
                             `;
                             e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
 
-                            // Guardar cambios
-                            document.getElementById('saveChanges').addEventListener('click', () => {
-                                const nombreInput = document.getElementById('editNombre').value;
-                                const descripcionInput = document.getElementById('editDescripcion').value;
-                                const precioInput = parseFloat(document.getElementById('editPrecio').value);
-
-                                if (nombreInput && descripcionInput && !isNaN(precioInput) && productoId) {
-                                    // {{ edit_1 }} Asegúrate de que la URL sea correcta y que el método sea PUT
-                                    fetch(`http://localhost:3000/productos/${productoId}`, {
-                                        method: 'PUT',
-                                        headers: {
-                                            'Content-Type': 'application/json',
-                                        },
-                                        body: JSON.stringify({
-                                            nombre: nombreInput,
-                                            descripcion: descripcionInput,
-                                            precio: precioInput // Asegúrate de que el precio se envíe correctamente
-                                        }),
-                                    })
-                                    .then(response => {
-                                        if (!response.ok) throw new Error('Error al actualizar el producto');
-                                        alert('Producto actualizado exitosamente');
-                                        // {{ edit_2 }} Cerrar la barra de edición
-                                        editForm.remove(); // Eliminar el formulario de edición
-                                        location.reload(); // Recargar la página para ver los cambios
-                                    })
-                                    .catch(error => {
-                                        console.error('Error:', error);
-                                    });
-                                } else {
-                                    alert('Por favor, completa todos los campos correctamente.'); // Mensaje de error si los campos están vacíos
-                                }
-                            });
+                            
+                            
 
                             // Cancelar edición
                             document.getElementById('cancelEdit').addEventListener('click', () => {
