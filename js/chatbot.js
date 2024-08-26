@@ -74,7 +74,7 @@ const irArriba = document.querySelector('.ir-arriba');
             const messageContainer = document.createElement('div');
             messageContainer.className = 'chatbot-message bot-message';
             messageContainer.innerHTML = `
-                <img src="/static/img/chat1.png" alt="Mascota">
+                <img src="/static/img/chat2.png" alt="Mascota">
                 <p>${message}</p>
             `;
             document.getElementById('chatbotMessages').appendChild(messageContainer);
