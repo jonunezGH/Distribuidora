@@ -184,7 +184,7 @@ function handleLoginSuccess(usuario) {
                                     <div class="producto-info">
                                         <h3 class="producto-nombre">${producto.nombre}</h3>
                                         <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button> <!-- Botón para editar -->
-                                        <p class="producto-descripcion">${producto.descripcion}</p>
+                                        <p class="producto-descripcion-gestor">${producto.descripcion}</p>
                                         <p class="producto-precio">Precio: $<span class="precio">${producto.precio}</span></p>
                                     </div>
                                 </div>
@@ -246,16 +246,17 @@ function handleLoginSuccess(usuario) {
         
             document.getElementById('pedidosButton').addEventListener('click', function() {
                 mostrarSeccion(`
+                    <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
                     <h2>Gestión de Pedidos</h2>
                     <input type="text" placeholder="Número de pedido">
                     <button>Buscar Pedido</button>
-                    <button id="volverButton">Volver</button>
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
         
             document.getElementById('preferenciasButton').addEventListener('click', function() {
                 mostrarSeccion(`
+                    <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
                     <h2>Preferencias</h2>
                     <label>Notificaciones: <input type="checkbox"></label>
                     <label>Idioma: 
@@ -264,16 +265,17 @@ function handleLoginSuccess(usuario) {
                             <option>Inglés</option>
                         </select>
                     </label>
-                    <button id="volverButton">Volver</button>
+                    
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
         
             document.getElementById('historialButton').addEventListener('click', function() {
                 mostrarSeccion(`
+                    <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
                     <h2>Historial de Pedidos</h2>
                     <p>Aquí se mostrará el historial de todos los pedidos realizados.</p>
-                    <button id="volverButton">Volver</button>
+                    
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
