@@ -8,12 +8,19 @@
   <link rel="shortcut icon" href="/static/img/chat1.png" type="image/x-icon">
   <link rel="stylesheet" href="css/index.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="/static/videos/chat1.gif" >
+  <link rel="preconnect" href="/js/carga.js" >
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
   <title>Distribuidora</title>
 </head>
 
 <body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <img src="/static/videos/chat1.gif" alt="Cargando...">
+  </div>
   <header>
     <div class="menu-toggle">
       <button type="button" id="menu" class="custom-button"><img src="/static/img/menu.png" width="40"
@@ -205,6 +212,7 @@
 
 
   <script src="js/index.js"></script>
+  <script src="js/carga.js"></script>
   <script src="js/chatbot.js"></script>
   <!-- <script>
         if ('serviceWorker' in navigator) {

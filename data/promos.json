@@ -1,0 +1,30 @@
+[
+    {
+        "nombre": "Cerveza Patagonia",
+        "descripcion": "Cerveza Patagonia 440cc IPA Estelar",
+        "precio": 1200,
+        "categoria": "Cerveza",
+        "stock": 20,
+        "imagen": "/static/img/productos/Cerveza Patagonia 440cc IPA Estelar.jpg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Budweiser",
+        "descripcion": "Cerveza Budweiser 355cc",
+        "precio": 950,
+        "categoria": "Cerveza",
+        "stock": 15,
+        "imagen": "/static/img/productos/bud.jpeg",
+        "cantidad": 0
+    },
+    {
+        "nombre": "Cerveza Quilmes Cristal",
+        "descripcion": "Cerveza Quilmes Cristal 1L",
+        "precio": 800,
+        "categoria": "Cerveza",
+        "stock": 30,
+        "imagen": "/static/img/productos/Cerveza Quilmes Cristal 1L.jpg",
+        "cantidad": 0
+    }
+    
+]
