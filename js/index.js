@@ -904,3 +904,10 @@ botonComprar.addEventListener('click', toggleEstadoCompra);
 
 // Llamar a actualizarBotonComprar al cargar la página
 document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
+
+document.getElementById("chatbotTrigger").addEventListener("click", function() {
+    const sonido = document.getElementById("sonidoCarga");
+    sonido.play().catch(error => {
+        console.error("No se puede reproducir el sonido automáticamente debido a las políticas del navegador: ", error);
+    });
+});

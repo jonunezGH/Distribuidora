@@ -10,8 +10,7 @@ const irArriba = document.querySelector('.ir-arriba');
                 img.style.display = 'none';
                 span.style.display = 'none';
                 
-                irArriba.style.bottom = '5.1rem';
-            }, 10000); // 10 segundos de inactividad
+            }, 60000); // 10 segundos de inactividad
         }
 
         function toggleChatbot() {
