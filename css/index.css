@@ -281,6 +281,9 @@ header .circulo-blanco button img {
     right: 25px;
     font-size: 36px;
     color: var(--blanco);
+    background-color: transparent;
+    border: none;
+    margin-top: 5px;
     cursor: pointer;
 }
 
