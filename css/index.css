@@ -307,7 +307,7 @@ header .circulo-blanco button img {
 
 .banner {
     position: relative;
-    background-image: url(/static/img/bannerdesenfoque.png);
+    background-image: url(/static/img/webp/bannerdesenfoque.webp);
     background-repeat: no-repeat;
     background-size: cover;
     width: 100%;
@@ -1019,7 +1019,7 @@ body.modo-oscuro .btn-clear-filter {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Reducido para pantallas más pequeñas */
     width: 100%;
     margin-top: 5px;
-    max-width: 800px;
+   
     
     
 }
@@ -1028,7 +1028,9 @@ body.modo-oscuro .btn-clear-filter {
     display: flex;
     justify-content: space-between;
     margin-bottom: 10px; /* Reducido para pantallas más pequeñas */
-    flex-wrap: wrap; /* Añadido para que los botones se ajusten a la pantalla */
+   /* flex-wrap: wrap;  Añadido para que los botones se ajusten a la pantalla */
+   max-width: 800px;
+   margin: auto;
 }
 
 .botonFiltros {
