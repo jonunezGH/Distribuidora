@@ -55,9 +55,7 @@ body {
 }
 
 body {
-    background-image: url(/static/img/fondo.jpg);
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-color: var(--claro);
 }
 
 @media (min-width: 600px) {
@@ -66,9 +64,7 @@ body {
         flex-direction: column;
         margin: auto;
         align-items: center;
-        background-image: url(/static/img/fondo2.jpg);
-        background-size: cover;
-        background-repeat: no-repeat;
+        background-color: var(--violeta-claro);   
     }
 }
 
