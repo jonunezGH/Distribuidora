@@ -137,14 +137,14 @@ function handleLoginSuccess(usuario) {
             setTimeout(() => {
                 passMessage.textContent = '';
             }, 2000);
-        
+
             const banner = document.getElementById('banner');
             const videos = document.querySelectorAll('.video');
             const seccionGestor = document.getElementById('gestor');
             const contenedorFiltros = document.getElementById('contenedorFiltros');
             const menuGestor = document.getElementById('menuGestor');
             const seccionDinamica = document.getElementById('seccionDinamica');
-        
+
             if (banner) {
                 banner.style.display = 'none';
             }
@@ -155,27 +155,33 @@ function handleLoginSuccess(usuario) {
             carritoBtn.style.display = 'none';
             contenedorFiltros.style.display = 'none';
             seccionGestor.style.display = 'flex';
-        
+
             // Función para mostrar contenido en la sección dinámica y ocultar el menú
             function mostrarSeccion(contenido) {
                 menuGestor.style.display = 'none'; // Ocultar el menú
                 seccionDinamica.innerHTML = contenido;
             }
-        
+
             // Función para volver al menú
             function volverAlMenu() {
                 seccionDinamica.innerHTML = ''; // Limpiar la sección dinámica
                 menuGestor.style.display = 'grid'; // Mostrar el menú
             }
-        
+
             // Maneja el evento click de cada botón
-            document.getElementById('stockButton').addEventListener('click', function() {
+            document.getElementById('stockButton').addEventListener('click', function () {
                 fetch('http://localhost:3000/productos')
-                .then(response => response.json())
-                .then(data => {
-                    mostrarSeccion(`
-                        <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
-                        <h2 class="gestorStock" >Gestión de Stock</h2>
+                    .then(response => response.json())
+                    .then(data => {
+                        mostrarSeccion(`
+                        <button id="volverButton">
+                        <picture>
+                        <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                        <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                        </picture>
+                        </button>
+                        <h2 class="gestorStock">Gestión de Stock</h2>
+
                        
                         <div class="productos-section productos-section-gestor">
                             ${data.map(producto => `
@@ -191,24 +197,24 @@ function handleLoginSuccess(usuario) {
                             `).join('')}
                         </div>
                     `);
-                    document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+                        document.getElementById('volverButton').addEventListener('click', volverAlMenu);
 
-                    
 
-                    // Agregar evento para el botón de editar
-                    let isEditing = false; // Controla si está en modo edición
 
-document.querySelectorAll('.btn-editar').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-        if (!isEditing) { // Solo permite editar si no hay otro formulario abierto
-            isEditing = true; // Activa el modo edición
-            
-            const productoId = e.target.dataset.id;
-            const producto = data.find(p => p.id == productoId);
-            
-            // Crear interfaz gráfica para editar
-            const editForm = document.createElement('div');
-            editForm.innerHTML = `
+                        // Agregar evento para el botón de editar
+                        let isEditing = false; // Controla si está en modo edición
+
+                        document.querySelectorAll('.btn-editar').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                if (!isEditing) { // Solo permite editar si no hay otro formulario abierto
+                                    isEditing = true; // Activa el modo edición
+
+                                    const productoId = e.target.dataset.id;
+                                    const producto = data.find(p => p.id == productoId);
+
+                                    // Crear interfaz gráfica para editar
+                                    const editForm = document.createElement('div');
+                                    editForm.innerHTML = `
                 <div class="editaProducto">
                     <h3>Editar Producto</h3>
                     <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
@@ -220,52 +226,63 @@ document.querySelectorAll('.btn-editar').forEach(btn => {
                     </div>
                 </div>
             `;
-            e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
+                                    e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
 
-            // Guardar cambios
-            document.getElementById('saveChanges').addEventListener('click', () => {
-                // Actualizar datos del producto
-                producto.nombre = document.getElementById('editNombre').value;
-                producto.descripcion = document.getElementById('editDescripcion').value;
-                producto.precio = parseFloat(document.getElementById('editPrecio').value);
+                                    // Guardar cambios
+                                    document.getElementById('saveChanges').addEventListener('click', () => {
+                                        // Actualizar datos del producto
+                                        producto.nombre = document.getElementById('editNombre').value;
+                                        producto.descripcion = document.getElementById('editDescripcion').value;
+                                        producto.precio = parseFloat(document.getElementById('editPrecio').value);
 
-                // Aquí va la lógica para guardar los cambios en la base de datos o array
+                                        // Aquí va la lógica para guardar los cambios en la base de datos o array
 
-                // Cierra el formulario de edición y desactiva el modo edición
-                editForm.remove();
-                isEditing = false;
+                                        // Cierra el formulario de edición y desactiva el modo edición
+                                        editForm.remove();
+                                        isEditing = false;
+                                    });
+
+                                    // Cancelar edición
+                                    document.getElementById('cancelEdit').addEventListener('click', () => {
+                                        editForm.remove(); // Eliminar el formulario de edición
+                                        isEditing = false; // Desactivar el modo edición
+                                    });
+                                } else {
+                                    alert('Ya hay un producto en modo edición. Cancela o guarda los cambios antes de editar otro.');
+                                }
+                            });
+                        });
+
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
             });
 
-            // Cancelar edición
-            document.getElementById('cancelEdit').addEventListener('click', () => {
-                editForm.remove(); // Eliminar el formulario de edición
-                isEditing = false; // Desactivar el modo edición
-            });
-        } else {
-            alert('Ya hay un producto en modo edición. Cancela o guarda los cambios antes de editar otro.');
-        }
-    });
-});
-
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                });
-            });
-        
-            document.getElementById('pedidosButton').addEventListener('click', function() {
+            document.getElementById('pedidosButton').addEventListener('click', function () {
                 mostrarSeccion(`
-                    <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
+                    <button id="volverButton">
+                    <picture>
+                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                    </button>
+
                     <h2>Gestión de Pedidos</h2>
                     <input type="text" placeholder="Número de pedido">
                     <button>Buscar Pedido</button>
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
-        
-            document.getElementById('preferenciasButton').addEventListener('click', function() {
+
+            document.getElementById('preferenciasButton').addEventListener('click', function () {
                 mostrarSeccion(`
-                    <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
+                    <button id="volverButton">
+                    <picture>
+                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                    </button>
                     <h2>Preferencias</h2>
                     <label>Notificaciones: <input type="checkbox"></label>
                     <label>Idioma: 
@@ -278,19 +295,23 @@ document.querySelectorAll('.btn-editar').forEach(btn => {
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
-        
-            document.getElementById('historialButton').addEventListener('click', function() {
+
+            document.getElementById('historialButton').addEventListener('click', function () {
                 mostrarSeccion(`
-                    <button id="volverButton"><img src="/static/img/Salida.png" width="50" alt="Salir"></button>
-                    <h2>Historial de Pedidos</h2>
+                    <button id="volverButton">
+                    <picture>
+                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                    </button>                    <h2>Historial de Pedidos</h2>
                     <p>Aquí se mostrará el historial de todos los pedidos realizados.</p>
                     
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
         }
-        
-        
+
+
     }, 1000);
 }
 
@@ -552,10 +573,21 @@ function actualizarCarrito() {
                 <p class="producto-descripcion">${producto.descripcion}</p>
             </div>
             <div class="producto-controles">
-                <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                <span class="producto-cantidad">${producto.cantidad}</span>
-                <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
-            </div>
+            <button class="btn-disminuir">
+            <picture>
+            <source srcset="/static/img/webp/menos.webp" type="image/webp">
+            <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+            </picture>
+            </button>
+            <span class="producto-cantidad">${producto.cantidad}</span>
+            <button class="btn-aumentar">
+            <picture>
+            <source srcset="/static/img/webp/plus.webp" type="image/webp">
+            <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+        </picture>
+        </button>
+        </div>
+
         `;
 
         productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
@@ -669,10 +701,21 @@ function generarGaleriaProductos() {
                     <p class="producto-precio">$${producto.precio}</p>
                     </div>
                     <div class="producto-controles">
-                        <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                        <span class="producto-cantidad">${producto.cantidad}</span>
-                        <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                    <button class="btn-disminuir">
+                    <picture>
+                    <source srcset="/static/img/webp/menos.webp" type="image/webp">
+                    <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+                    </picture>
+                    </button>
+                    <span class="producto-cantidad">${producto.cantidad}</span>
+                    <button class="btn-aumentar">
+                    <picture>
+                    <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                    <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+                    </picture>
+                    </button>
                     </div>
+
                 </div>
             </div>
             `;
@@ -790,10 +833,21 @@ function mostrarResultados(resultados) {
                     <p class="producto-precio">$${producto.precio}</p>
                 </div>
                 <div class="producto-controles">
-                    <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                    <span class="producto-cantidad">${producto.cantidad}</span>
-                    <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                <button class="btn-disminuir">
+                  <picture>
+                    <source srcset="/static/img/webp/menos.webp" type="image/webp">
+                    <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+                  </picture>
+                </button>
+                <span class="producto-cantidad">${producto.cantidad}</span>
+                <button class="btn-aumentar">
+                  <picture>
+                    <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                    <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+                  </picture>
+                </button>
                 </div>
+
             </div>
         `;
 
@@ -876,7 +930,7 @@ function toggleEstadoCompra() {
         botonComprar.parentNode.insertBefore(formularioEnvio, botonComprar.nextSibling);
 
         // Agregar evento de submit al formulario
-        formularioEnvio.addEventListener('submit', function(e) {
+        formularioEnvio.addEventListener('submit', function (e) {
             e.preventDefault();
             const mensajeExito = document.getElementById('mensaje-exito');
             mensajeExito.style.display = 'block';
@@ -905,7 +959,7 @@ botonComprar.addEventListener('click', toggleEstadoCompra);
 // Llamar a actualizarBotonComprar al cargar la página
 document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
 
-document.getElementById("chatbotTrigger").addEventListener("click", function() {
+document.getElementById("chatbotTrigger").addEventListener("click", function () {
     const sonido = document.getElementById("sonidoCarga");
     sonido.play().catch(error => {
         console.error("No se puede reproducir el sonido automáticamente debido a las políticas del navegador: ", error);
