@@ -1,5 +1,7 @@
 CREATE DATABASE Produccion_Distribuidora;
 
+USE DATABASE Produccion_Distribuidora;
+
 CREATE TABLE productos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(255) NOT NULL,
@@ -23,10 +25,10 @@ CREATE TABLE usuarios (
 
 
 
-INSERT INTO usuarios (email, password, direccion, ciudad, rol)
-VALUES
-    ('admin@gmail.com', 'admin1234', NULL, NULL, 'gestor'),
-    ('franciscosule@gmail.com', '1q2w@@', 'Vera 3614', 'Santa Fe', 'usuario');
+    INSERT INTO usuarios (email, password, direccion, ciudad, rol)
+    VALUES
+        ('admin@gmail.com', 'admin1234', NULL, NULL, 'gestor'),
+        ('franciscosule@gmail.com', '1q2w@@', 'Vera 3614', 'Santa Fe', 'usuario');
 
 INSERT INTO productos (nombre, descripcion, precio, categoria, stock, imagen, cantidad)
 VALUES

@@ -2,6 +2,7 @@ const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const bcrypt = require('bcrypt');
 
 const app = express();
 const port = 3000;
@@ -13,7 +14,7 @@ app.use(bodyParser.json());
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '1q2w@@',
+    password: 'admin',
     database: 'Produccion_Distribuidora'
 });
 
@@ -45,8 +46,9 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
-app.post('/productos', (req, res) => {
+app.post('/agregar-producto', (req, res) => {
     const { nombre, descripcion, precio, categoria, stock, imagen, cantidad } = req.body;
+    console.log(nombre,descripcion,precio,cantidad);
     const query = 'INSERT INTO productos (nombre, descripcion, precio, categoria, stock, imagen, cantidad) VALUES (?, ?, ?, ?, ?, ?, ?)';
     connection.query(query, [nombre, descripcion, precio, categoria, stock, imagen, cantidad || 0], (err, results) => {
         if (err) {
