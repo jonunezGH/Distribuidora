@@ -181,7 +181,25 @@ function handleLoginSuccess(usuario) {
                         </picture>
                         </button>
                         <h2 class="gestorStock">Gestión de Stock</h2>
-
+                        <button id="agregarProducto" class="producto producto-gestor agregar-producto">
+                            <img src="/static/img/plus.png" alt="Agregar Producto" class="producto-imagen-gestor">
+                            <h3>Agregar</h3>
+                        </button>
+                        <div id="formularioAgregarProducto" style="display: none;">
+                           
+                            <form id="formAgregarProducto" class="editaProducto">
+                                <label>Nombre: <input type="text" id="nombre" name="nombre" required></label>
+                                <label>Descripción: <textarea id="descripcion" name="descripcion" required></textarea></label>
+                                <label>Precio: <input type="number" id="precio" name="precio" step="0.01" required></label>
+                                <label>Categoría: <input type="text" id="categoria" name="categoria" required></label>
+                                <label>Stock: <input type="number" id="stock" name="stock" required></label>
+                                <label>Imagen: <input type="text" id="imagen" name="imagen" required></label>
+                                <div class="editarbtn">
+                                    <button type="submit" class="btn-clear-filter" id="saveChanges">Agregar</button>
+                                    <button class="btn-clear-filter" id="cancelar" onclick="document.getElementById('formularioAgregarProducto').style.display = 'none';">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
                        
                         <div class="productos-section productos-section-gestor">
                             ${data.map(producto => `
@@ -198,7 +216,60 @@ function handleLoginSuccess(usuario) {
                         </div>
                     `);
                         document.getElementById('volverButton').addEventListener('click', volverAlMenu);
-
+                    
+                        document.getElementById('agregarProducto').addEventListener('click', function() {
+                            document.getElementById('formularioAgregarProducto').style.display = 'block';
+                        });
+                        document.getElementById('saveChanges').addEventListener('click', function() {
+                            document.getElementById('formularioAgregarProducto').style.display = 'none';
+                        });
+                        document.getElementById('formAgregarProducto').addEventListener('submit', function(event) {
+                            event.preventDefault();
+                            const formData = new FormData(event.target);
+                        
+                            const nombre = formData.get('nombre');
+                            const descripcion = formData.get('descripcion');
+                            const precio = formData.get('precio');
+                            const categoria = formData.get('categoria');
+                            const stock = formData.get('stock');
+                            const imagen = formData.get('imagen');
+                        
+                            fetch('http://localhost:3000/agregar-producto', {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                    nombre,
+                                    descripcion,
+                                    precio,
+                                    categoria,
+                                    stock,
+                                    imagen,
+                                    cantidad: 0  // o el valor que desees
+                                }),
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                }
+                            })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('Error al agregar producto: ' + response.statusText);
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                console.log('Producto agregado con éxito:', data);
+                                // Actualizar la cantidad del producto en la galería
+                                const productoAgregado = productos.find(p => p.nombre === data.nombre);
+                                if (productoAgregado) {
+                                    productoAgregado.cantidad++; // Incrementar la cantidad
+                                }
+                                actualizarGaleria(); // Llamar a la función para actualizar la galería
+                            })
+                            .catch(error => {
+                                console.error('Error al agregar producto:', error);
+                            });
+                        });
+                        
+                    
 
 
                         // Agregar evento para el botón de editar

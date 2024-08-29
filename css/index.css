@@ -1011,6 +1011,21 @@ body.modo-oscuro .btn-clear-filter {
     justify-content: center;
 }
 
+
+.agregar-producto{
+    margin: auto ;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--verde);
+    width: 90%;
+    color: var(--blanco);
+    height: auto;
+}
+#formularioAgregarProducto{
+    margin: 12px auto;
+}
+
 .fondoFiltros {
     
     position: relative;
