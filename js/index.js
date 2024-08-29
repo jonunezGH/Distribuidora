@@ -735,6 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const productosSection = document.getElementById('productos');
+
 function generarGaleriaProductos() {
     productosSection.innerHTML = ''; // Limpiar la galería de productos
 
@@ -762,6 +763,7 @@ function generarGaleriaProductos() {
         productosDeCategoria.forEach(producto => {
             const productoElement = document.createElement('div');
             productoElement.classList.add('producto-galeria');
+            productoElement.setAttribute('data-id', producto.id); // Asignar un identificador único
 
             productoElement.innerHTML = `
             <div class="producto-galeria">
@@ -791,21 +793,24 @@ function generarGaleriaProductos() {
             </div>
             `;
 
+            // Lógica de disminuir cantidad
             productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
                 if (producto.cantidad > 0) {
                     producto.cantidad--;
                     if (producto.cantidad === 0) {
-                        productosEnCarrito = productosEnCarrito.filter(item => item.nombre !== producto.nombre);
+                        productosEnCarrito = productosEnCarrito.filter(item => item.id !== producto.id);
                     }
                     actualizarGaleria();
                     actualizarCarrito();
                 }
             });
 
+            // Lógica de aumentar cantidad
             productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
                 if (producto.cantidad < producto.stock) {
                     producto.cantidad++;
-                    if (!productosEnCarrito.includes(producto)) {
+                    const productoExistente = productosEnCarrito.find(item => item.id === producto.id);
+                    if (!productoExistente) {
                         productosEnCarrito.push(producto);
                     }
                     actualizarGaleria();
@@ -823,8 +828,8 @@ function actualizarGaleria() {
     const productoElements = document.querySelectorAll('.producto-galeria');
 
     productoElements.forEach(element => {
-        const productoNombre = element.querySelector('.producto-nombre').innerText;
-        const producto = productos.find(p => p.nombre === productoNombre);
+        const productoId = element.getAttribute('data-id');
+        const producto = productos.find(p => p.id == productoId);
 
         if (producto) {
             const cantidadElement = element.querySelector('.producto-cantidad');
@@ -834,7 +839,7 @@ function actualizarGaleria() {
 }
 
 function agregarAlCarrito(producto) {
-    const productoExistente = productosEnCarrito.find(item => item.nombre === producto.nombre);
+    const productoExistente = productosEnCarrito.find(item => item.id === producto.id);
 
     if (productoExistente) {
         if (productoExistente.cantidad < producto.stock) {
@@ -842,9 +847,7 @@ function agregarAlCarrito(producto) {
         }
     } else {
         if (producto.cantidad > 0) {
-            productosEnCarrito.push({
-                ...producto
-            });
+            productosEnCarrito.push({ ...producto });
         }
     }
 
@@ -894,6 +897,7 @@ function mostrarResultados(resultados) {
     resultados.forEach(producto => {
         const productoDiv = document.createElement('div');
         productoDiv.className = 'producto';
+        productoDiv.setAttribute('data-id', producto.id); // Asignar un identificador único
 
         productoDiv.innerHTML = `
             <div class="producto-galeria">
@@ -925,7 +929,6 @@ function mostrarResultados(resultados) {
         productosSection.appendChild(productoDiv);
     });
 }
-
 
 const modoOscuroToggle = document.getElementById('modoOscuroToggle');
 const body = document.body;
@@ -1027,12 +1030,13 @@ function toggleEstadoCompra() {
 
 botonComprar.addEventListener('click', toggleEstadoCompra);
 
-// Llamar a actualizarBotonComprar al cargar la página
-document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
-
 document.getElementById("chatbotTrigger").addEventListener("click", function () {
     const sonido = document.getElementById("sonidoCarga");
     sonido.play().catch(error => {
         console.error("No se puede reproducir el sonido automáticamente debido a las políticas del navegador: ", error);
     });
 });
+
+// Llamar a actualizarBotonComprar al cargar la página
+document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
+
