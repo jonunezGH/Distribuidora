@@ -52,7 +52,7 @@ VALUES
     ('Vino Merlot Bodega Trapiche', 'Vino Merlot Trapiche 750ml', 3000, 'Vino', 18, 'https://www.espaciovino.com.ar/media/default/0001/55/thumb_54094_default_big.jpeg', 0),
     ('Tequila José Cuervo Especial', 'Tequila José Cuervo Especial 700ml', 3000, 'Tequila', 12, 'https://http2.mlstatic.com/D_NQ_NP_748148-MLA44792229369_022021-O.webp', 0),
     ('Tequila Don Julio Blanco', 'Tequila Don Julio Blanco 700ml', 3500, 'Tequila', 10, 'https://latavernaclub.com/wp-content/uploads/2024/04/don-julio-blanco.png', 0),
-    ('Tequila Espolón Reposado', 'Tequila Espolón Reposado 700ml', 3200, 'Tequila', 8, 'https://liquornmore.com/cdn/shop/files/100200_6d9a254f-e65d-450c-b451-83d90c93d3b0_1200x.jpg?v=1721153786', 0),
+    ('Tequila Espolón Reposado', 'Tequila Espolón Reposado 700ml', 3200, 'Tequila', 8, 'https://crownwineandspirits.com/cdn/shop/products/espolon-tequila-espolon-anejo-tequila-750ml-31515668512861.jpg?v=1664302588&width=900', 0),
     ('Ginebra Beefeater', 'Ginebra Beefeater 700ml', 2800, 'Ginebra', 10, 'https://www.espaciovino.com.ar/media/default/0001/59/thumb_58420_default_medium.jpeg', 0),
     ('Ginebra Tanqueray', 'Ginebra Tanqueray 700ml', 2900, 'Ginebra', 12, 'https://jumboargentina.vtexassets.com/arquivos/ids/791071/Gin-Tanqueray-Dry-700-Ml-1-875755.jpg?v=638283369906400000', 0),
     ('Ginebra Bombay Sapphire', 'Ginebra Bombay Sapphire 700ml', 3200, 'Ginebra', 8, 'https://media.revistagq.com/photos/61b21d99d4e84b8285df941c/1:1/w_769,h_769,c_limit/Bombay%20Sapphire.jpg', 0),
