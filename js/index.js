@@ -155,7 +155,17 @@ function handleLoginSuccess(usuario) {
             carritoBtn.style.display = 'none';
             contenedorFiltros.style.display = 'none';
             seccionGestor.style.display = 'flex';
+            document.querySelector('.ir-arriba').addEventListener('click', function() {
+                document.getElementById('gestor').scrollIntoView({ behavior: 'smooth' });
+            });
 
+            document.querySelector('.logo').addEventListener('click', function(event) {
+                event.preventDefault();
+                document.getElementById('gestor').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Remplazar el href cuando se es gestor
+            document.querySelector('.logo').href = '#gestor';
             // Función para mostrar contenido en la sección dinámica y ocultar el menú
             function mostrarSeccion(contenido) {
                 menuGestor.style.display = 'none'; // Ocultar el menú
@@ -168,7 +178,7 @@ function handleLoginSuccess(usuario) {
                 menuGestor.style.display = 'grid'; // Mostrar el menú
             }
 
-            // Maneja el evento click de cada botón
+          
             // Maneja el evento click de cada botón
             document.getElementById('stockButton').addEventListener('click', function () {
                 fetch('http://localhost:3000/productos')
@@ -273,6 +283,7 @@ function handleLoginSuccess(usuario) {
 
                                     // Actualizar la galería de productos
                                     actualizarGaleria();
+                                window.location.reload();
                                 })
                                 .catch(error => {
                                     console.error('Error al agregar producto:', error);
