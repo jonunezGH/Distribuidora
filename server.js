@@ -2,7 +2,7 @@ const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const cors = require('cors');
-const hashPassword = require( './utils/hashpws.js');
+const {hashPassword, authPassword} = require( './utils/hashpws.js');
 
 
 const app = express();
@@ -47,6 +47,38 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
+app.get('/usuario-login',(req,res)=>{
+    let email = req.body.email;
+    let password = req.body.password;
+    if(email){
+        connection.query('SELECT * FROM usuarios WHERE email = ?',[email],(err,results)=>{
+            if(err){
+                console.error("Error al obtener email",err);
+                res.status(500),json({error: "Error al obtener email"});
+            }else{
+                authPassword(password,results[0].password)
+                    .then(auth=>{
+                        console.log(auth);
+                        let user = {
+                            email : results[0].email,
+                            direccion : results[0].direccion,
+                            ciudad : results[0].ciudad,
+                            rol : results[0].rol
+                        }
+                        res.send(user);
+                    })
+                    .catch(err=>{
+                        console.log(err);
+                        res.send(err);
+                    })
+            }
+        })
+    }
+    
+})
+
+
+
 app.post('/agregar-producto', (req, res) => {
     const { nombre, descripcion, precio, categoria, stock, imagen, cantidad } = req.body;
     console.log(nombre,descripcion,precio,cantidad);
@@ -56,6 +88,7 @@ app.post('/agregar-producto', (req, res) => {
             console.error('Error al insertar producto:', err);
             res.status(500).json({ error: 'Error al insertar producto' });
         } else {
+            console.log("Producto agregado correctamente!");
             res.json({ id: results.insertId, nombre, descripcion, precio, categoria, stock, imagen, cantidad: cantidad || 0 });
         }
     });
@@ -63,18 +96,22 @@ app.post('/agregar-producto', (req, res) => {
 
 app.post('/usuarios', (req, res) => {
     const { email, password, direccion, ciudad, rol } = req.body;
-    console.log(hashPassword(password));
-    const hashedPassword = hashPassword(password);
-    console.log(hashedPassword)
-    const query = 'INSERT INTO usuarios (email, password, direccion, ciudad, rol) VALUES (?, ?, ?, ?, ?)';
-    connection.query(query, [email, hashedPassword, direccion, ciudad, rol], (err, results) => {
-        if (err) {
-            console.error('Error al insertar usuario:', err);
-            res.status(500).json({ error: 'Error al insertar usuario' });
-        } else {
-            res.json({ id: results.insertId, email, direccion, ciudad, rol });
-        }
-    });
+    hashPassword(password)
+        .then(hash =>{
+            const query = 'INSERT INTO usuarios (email, password, direccion, ciudad, rol) VALUES (?, ?, ?, ?, ?)';
+            connection.query(query, [email, hash, direccion, ciudad, rol], (err, results) => {
+                if (err) {
+                    console.error('Error al insertar usuario:', err);
+                    res.status(500).json({ error: 'Error al insertar usuario' });
+                } else {
+                    res.json({ id: results.insertId, email, direccion, ciudad, rol });
+                    console.log("Contraseña hasehada: ",hash);
+                }
+            });
+        })
+        .catch(err=>{
+            console.error("Error hasheando contraseña: ",err);
+        })
 });
 
 app.put('/recuperar-contrasena', (req, res) => {
