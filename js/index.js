@@ -999,6 +999,7 @@ function toggleEstadoCompra() {
         document.querySelector('.fondo-carrito').style.display = 'none';
         botonComprar.textContent = 'Volver';
         botonComprar.style.top = '0';
+
         // Crear elementos para el formulario de envío
         const formularioEnvio = document.createElement('form');
         formularioEnvio.id = 'formulario-envio';
@@ -1013,26 +1014,16 @@ function toggleEstadoCompra() {
                 <select id="metodo-pago" required>
                     <option disabled selected value="">Seleccione un método de pago</option>
                     <option value="tarjeta">Tarjeta de crédito/débito</option>
-                    <option value="paypal">Mercado Pago</option>
+                    <option value="MercadoPago">Mercado Pago</option>
                     <option value="transferencia">Transferencia bancaria</option>
                 </select>
             </div>
             <button type="submit" id="finalizar-pedido">Finalizar pedido</button>
-            <p id="mensaje-exito"  style="display: none; color:#26ff00;">Pedido exitoso. Gracias por su compra</p>
+            <p id="mensaje-exito" style="display: none; color: #26ff00;">Pedido exitoso. Gracias por su compra</p>
         `;
 
         // Insertar el formulario después del botón de comprar
         botonComprar.parentNode.insertBefore(formularioEnvio, botonComprar.nextSibling);
-
-        // Agregar evento de submit al formulario
-        formularioEnvio.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const mensajeExito = document.getElementById('mensaje-exito');
-            mensajeExito.style.display = 'block';
-            setTimeout(() => {
-                location.reload();
-            }, 3000);
-        });
 
         // Verificar si el usuario está registrado y tiene datos guardados
         const sesionUsuario = JSON.parse(localStorage.getItem('session'));
@@ -1040,11 +1031,50 @@ function toggleEstadoCompra() {
             document.getElementById('direccion-envio').value = sesionUsuario.direccion;
             document.getElementById('ciudad-envio').value = sesionUsuario.ciudad;
         }
+
+        // Agregar evento de submit al formulario
+        formularioEnvio.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Obtén los datos del formulario
+            const direccionEnvio = document.getElementById('direccion-envio').value;
+            const ciudadEnvio = document.getElementById('ciudad-envio').value;
+            const metodoPago = document.getElementById('metodo-pago').value;
+            const email = sesionUsuario ? sesionUsuario.email : 'cliente_email@example.com'; // Asegúrate de que email exista
+
+            console.log('Productos en carrito:', productosEnCarrito);
+
+            // Prepara los datos para enviar
+            const datos = {
+                direccion_envio: direccionEnvio,
+                ciudad_envio: ciudadEnvio,
+                metodo_pago: metodoPago,
+                productos: productosEnCarrito.map(p => `${p.nombre}: ${p.cantidad}`).join(', '),
+                email: email,
+                reply_to: email
+            };
+
+            // Inicializa EmailJS con tu User ID
+            emailjs.init('h15rDXye92HYOJZnl'); // Reemplaza con tu User ID
+
+            // Función para enviar el correo
+            emailjs.send('service_4jqr6gy', 'template_mt5s14w', datos)
+                .then((response) => {
+                    console.log('Éxito:', response);
+                    document.getElementById('mensaje-exito').style.display = 'block';
+                    setTimeout(() => {
+                        location.reload();
+                    }, 3000);
+                }, (error) => {
+                    console.error('Error:', error);
+                });
+        });
+
     } else {
         productosLista.style.display = 'grid';
         document.querySelector('.carrito-total').style.display = 'block';
         document.querySelector('.fondo-carrito').style.display = 'block';
-        document.querySelector('#formulario-envio').remove();
+        document.querySelector('#formulario-envio')?.remove();
         botonComprar.textContent = 'Comprar';
     }
 }
@@ -1058,6 +1088,13 @@ document.getElementById("chatbotTrigger").addEventListener("click", function () 
     });
 });
 
-// Llamar a actualizarBotonComprar al cargar la página
-document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
+botonComprar.addEventListener('click', toggleEstadoCompra);
+
+document.getElementById("chatbotTrigger").addEventListener("click", function () {
+    const sonido = document.getElementById("sonidoCarga");
+    sonido.play().catch(error => {
+        console.error("No se puede reproducir el sonido automáticamente debido a las políticas del navegador: ", error);
+    });
+});
+
 
