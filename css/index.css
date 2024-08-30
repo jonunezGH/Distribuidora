@@ -1138,11 +1138,4 @@ body.modo-oscuro .btn-clear-filter {
 
 
 
-/* Agrega un fondo similar al de la imagen completa */
-body {
-    background-color: #4a225d;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-   
-}
+
