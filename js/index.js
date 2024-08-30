@@ -1006,6 +1006,7 @@ function toggleEstadoCompra() {
         formularioEnvio.innerHTML = `
             <div class="formulario-envio">
                 <h3>Datos de envío</h3>
+                <input type="mail" id="email" placeholder="Email" required>
                 <input type="text" id="direccion-envio" placeholder="Dirección" required>
                 <input type="text" id="ciudad-envio" placeholder="Ciudad" required>
             </div>
@@ -1030,6 +1031,7 @@ function toggleEstadoCompra() {
         if (sesionUsuario && sesionUsuario.direccion && sesionUsuario.ciudad) {
             document.getElementById('direccion-envio').value = sesionUsuario.direccion;
             document.getElementById('ciudad-envio').value = sesionUsuario.ciudad;
+            document.getElementById('email').value = sesionUsuario.email;
         }
 
         // Agregar evento de submit al formulario
