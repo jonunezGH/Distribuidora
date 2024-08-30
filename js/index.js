@@ -1042,7 +1042,7 @@ function toggleEstadoCompra() {
             const direccionEnvio = document.getElementById('direccion-envio').value;
             const ciudadEnvio = document.getElementById('ciudad-envio').value;
             const metodoPago = document.getElementById('metodo-pago').value;
-            const email = sesionUsuario ? sesionUsuario.email : 'cliente_email@example.com'; // Asegúrate de que email exista
+            const email = sesionUsuario ? sesionUsuario.email : document.getElementById('email').value; // Trae el mail guardado de usuario o el ingresado por el usuario
 
             console.log('Productos en carrito:', productosEnCarrito);
 
