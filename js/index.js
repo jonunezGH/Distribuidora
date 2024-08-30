@@ -155,7 +155,17 @@ function handleLoginSuccess(usuario) {
             carritoBtn.style.display = 'none';
             contenedorFiltros.style.display = 'none';
             seccionGestor.style.display = 'flex';
+            document.querySelector('.ir-arriba').addEventListener('click', function() {
+                document.getElementById('gestor').scrollIntoView({ behavior: 'smooth' });
+            });
 
+            document.querySelector('.logo').addEventListener('click', function(event) {
+                event.preventDefault();
+                document.getElementById('gestor').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Remplazar el href cuando se es gestor
+            document.querySelector('.logo').href = '#gestor';
             // Función para mostrar contenido en la sección dinámica y ocultar el menú
             function mostrarSeccion(contenido) {
                 menuGestor.style.display = 'none'; // Ocultar el menú
@@ -168,7 +178,7 @@ function handleLoginSuccess(usuario) {
                 menuGestor.style.display = 'grid'; // Mostrar el menú
             }
 
-            // Maneja el evento click de cada botón
+          
             // Maneja el evento click de cada botón
             document.getElementById('stockButton').addEventListener('click', function () {
                 fetch('http://localhost:3000/productos')
@@ -273,6 +283,7 @@ function handleLoginSuccess(usuario) {
 
                                     // Actualizar la galería de productos
                                     actualizarGaleria();
+                                window.location.reload();
                                 })
                                 .catch(error => {
                                     console.error('Error al agregar producto:', error);
@@ -301,6 +312,7 @@ function handleLoginSuccess(usuario) {
                     <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
                     <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
                     <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
+                    <label>Stock: <input type="number" id="editStock" value="${producto.stock}" step="0.01"></label>
                     <div class="editarbtn">
                         <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
                         <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
@@ -315,6 +327,7 @@ function handleLoginSuccess(usuario) {
                                         producto.nombre = document.getElementById('editNombre').value;
                                         producto.descripcion = document.getElementById('editDescripcion').value;
                                         producto.precio = parseFloat(document.getElementById('editPrecio').value);
+                                        producto.stock = document.getElementById('editStock').value;
 
                                         // Aquí va la lógica para guardar los cambios en la base de datos o array
 
@@ -328,9 +341,7 @@ function handleLoginSuccess(usuario) {
                                         editForm.remove(); // Eliminar el formulario de edición
                                         isEditing = false; // Desactivar el modo edición
                                     });
-                                } else {
-                                    alert('Ya hay un producto en modo edición. Cancela o guarda los cambios antes de editar otro.');
-                                }
+                                } 
                             });
                         });
 
@@ -988,12 +999,14 @@ function toggleEstadoCompra() {
         document.querySelector('.fondo-carrito').style.display = 'none';
         botonComprar.textContent = 'Volver';
         botonComprar.style.top = '0';
+
         // Crear elementos para el formulario de envío
         const formularioEnvio = document.createElement('form');
         formularioEnvio.id = 'formulario-envio';
         formularioEnvio.innerHTML = `
             <div class="formulario-envio">
                 <h3>Datos de envío</h3>
+                <input type="mail" id="email" placeholder="Email" required>
                 <input type="text" id="direccion-envio" placeholder="Dirección" required>
                 <input type="text" id="ciudad-envio" placeholder="Ciudad" required>
             </div>
@@ -1002,38 +1015,68 @@ function toggleEstadoCompra() {
                 <select id="metodo-pago" required>
                     <option disabled selected value="">Seleccione un método de pago</option>
                     <option value="tarjeta">Tarjeta de crédito/débito</option>
-                    <option value="paypal">Mercado Pago</option>
+                    <option value="MercadoPago">Mercado Pago</option>
                     <option value="transferencia">Transferencia bancaria</option>
                 </select>
             </div>
             <button type="submit" id="finalizar-pedido">Finalizar pedido</button>
-            <p id="mensaje-exito"  style="display: none; color:#26ff00;">Pedido exitoso. Gracias por su compra</p>
+            <p id="mensaje-exito" style="display: none; color: #26ff00;">Pedido exitoso. Gracias por su compra</p>
         `;
 
         // Insertar el formulario después del botón de comprar
         botonComprar.parentNode.insertBefore(formularioEnvio, botonComprar.nextSibling);
-
-        // Agregar evento de submit al formulario
-        formularioEnvio.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const mensajeExito = document.getElementById('mensaje-exito');
-            mensajeExito.style.display = 'block';
-            setTimeout(() => {
-                location.reload();
-            }, 3000);
-        });
 
         // Verificar si el usuario está registrado y tiene datos guardados
         const sesionUsuario = JSON.parse(localStorage.getItem('session'));
         if (sesionUsuario && sesionUsuario.direccion && sesionUsuario.ciudad) {
             document.getElementById('direccion-envio').value = sesionUsuario.direccion;
             document.getElementById('ciudad-envio').value = sesionUsuario.ciudad;
+            document.getElementById('email').value = sesionUsuario.email;
         }
+
+        // Agregar evento de submit al formulario
+        formularioEnvio.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Obtén los datos del formulario
+            const direccionEnvio = document.getElementById('direccion-envio').value;
+            const ciudadEnvio = document.getElementById('ciudad-envio').value;
+            const metodoPago = document.getElementById('metodo-pago').value;
+            const email = sesionUsuario ? sesionUsuario.email : 'cliente_email@example.com'; // Asegúrate de que email exista
+
+            console.log('Productos en carrito:', productosEnCarrito);
+
+            // Prepara los datos para enviar
+            const datos = {
+                direccion_envio: direccionEnvio,
+                ciudad_envio: ciudadEnvio,
+                metodo_pago: metodoPago,
+                productos: productosEnCarrito.map(p => `${p.nombre}: ${p.cantidad}`).join(', '),
+                email: email,
+                reply_to: email
+            };
+
+            // Inicializa EmailJS con tu User ID
+            emailjs.init('h15rDXye92HYOJZnl'); // Reemplaza con tu User ID
+
+            // Función para enviar el correo
+            emailjs.send('service_4jqr6gy', 'template_mt5s14w', datos)
+                .then((response) => {
+                    console.log('Éxito:', response);
+                    document.getElementById('mensaje-exito').style.display = 'block';
+                    setTimeout(() => {
+                        location.reload();
+                    }, 3000);
+                }, (error) => {
+                    console.error('Error:', error);
+                });
+        });
+
     } else {
         productosLista.style.display = 'grid';
         document.querySelector('.carrito-total').style.display = 'block';
         document.querySelector('.fondo-carrito').style.display = 'block';
-        document.querySelector('#formulario-envio').remove();
+        document.querySelector('#formulario-envio')?.remove();
         botonComprar.textContent = 'Comprar';
     }
 }
@@ -1047,6 +1090,13 @@ document.getElementById("chatbotTrigger").addEventListener("click", function () 
     });
 });
 
-// Llamar a actualizarBotonComprar al cargar la página
-document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
+botonComprar.addEventListener('click', toggleEstadoCompra);
+
+document.getElementById("chatbotTrigger").addEventListener("click", function () {
+    const sonido = document.getElementById("sonidoCarga");
+    sonido.play().catch(error => {
+        console.error("No se puede reproducir el sonido automáticamente debido a las políticas del navegador: ", error);
+    });
+});
+
 
