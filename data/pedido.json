@@ -1,0 +1,12 @@
+[
+    {
+        "numero": 77575,
+        "fecha": "2024-08-30",
+        "total": 150.00,
+        "direccionEnvio": "Calle Falsa 123, Ciudad, País",
+        "carrito": [
+            { "producto": "Producto 1", "precio": 50.00 },
+            { "producto": "Producto 2", "precio": 100.00 }
+        ]
+    }
+]

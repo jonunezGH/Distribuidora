@@ -155,11 +155,11 @@ function handleLoginSuccess(usuario) {
             carritoBtn.style.display = 'none';
             contenedorFiltros.style.display = 'none';
             seccionGestor.style.display = 'flex';
-            document.querySelector('.ir-arriba').addEventListener('click', function() {
+            document.querySelector('.ir-arriba').addEventListener('click', function () {
                 document.getElementById('gestor').scrollIntoView({ behavior: 'smooth' });
             });
 
-            document.querySelector('.logo').addEventListener('click', function(event) {
+            document.querySelector('.logo').addEventListener('click', function (event) {
                 event.preventDefault();
                 document.getElementById('gestor').scrollIntoView({ behavior: 'smooth' });
             });
@@ -178,7 +178,7 @@ function handleLoginSuccess(usuario) {
                 menuGestor.style.display = 'grid'; // Mostrar el menú
             }
 
-          
+
             // Maneja el evento click de cada botón
             document.getElementById('stockButton').addEventListener('click', function () {
                 fetch('http://localhost:3000/productos')
@@ -283,7 +283,7 @@ function handleLoginSuccess(usuario) {
 
                                     // Actualizar la galería de productos
                                     actualizarGaleria();
-                                window.location.reload();
+                                    window.location.reload();
                                 })
                                 .catch(error => {
                                     console.error('Error al agregar producto:', error);
@@ -341,7 +341,7 @@ function handleLoginSuccess(usuario) {
                                         editForm.remove(); // Eliminar el formulario de edición
                                         isEditing = false; // Desactivar el modo edición
                                     });
-                                } 
+                                }
                             });
                         });
 
@@ -352,20 +352,64 @@ function handleLoginSuccess(usuario) {
             });
 
             document.getElementById('pedidosButton').addEventListener('click', function () {
-                mostrarSeccion(`
-                    <button id="volverButton">
-                    <picture>
-                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
-                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
-                    </picture>
-                    </button>
+                fetch('data/pedido.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        mostrarSeccion(`
+                            <button id="volverButton" class="volver-btn">
+                                <picture>
+                                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                                </picture>
+                            </button>
+                            <h2 class="gestorStock">Gestión de Pedidos</h2>
+                            <div class="productos-section productos-section-gestor">
+                                ${data.map(pedido => `
+                                    <div class="producto producto-gestor">
+                                        <div class="producto-info">
+                                            <h3 class="producto-nombre">Pedido #${pedido.numero}</h3>
+                                            <p class="producto-descripcion-gestor">Fecha: ${pedido.fecha}</p>
+                                            <p class="producto-precio">Total: $${pedido.total}</p>
+                                            <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
+                                        </div>
+                                        <div class="pedido-actions">
+                                            <button class=" btn-aceptar">
+                                                <picture>
+                                                    <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
+                                                    <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
+                                                </picture>
+                                            </button>
+                                            <button class=" btn-cancelar">
+                                                <picture>
+                                                    <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
+                                                    <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
+                                                </picture>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `);
 
-                    <h2>Gestión de Pedidos</h2>
-                    <input type="text" placeholder="Número de pedido">
-                    <button>Buscar Pedido</button>
-                `);
-                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+                        // Eventos para volver al menú y manejar acciones de los pedidos
+                        document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+                        document.querySelectorAll('.btn-aceptar').forEach(button => {
+                            button.addEventListener('click', function () {
+                                // Lógica para aceptar el pedido
+                            });
+                        });
+                        document.querySelectorAll('.btn-cancelar').forEach(button => {
+                            button.addEventListener('click', function () {
+                                // Lógica para cancelar el pedido
+                            });
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
             });
+
+
 
             document.getElementById('preferenciasButton').addEventListener('click', function () {
                 mostrarSeccion(`
