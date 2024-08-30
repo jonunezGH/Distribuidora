@@ -365,27 +365,39 @@ function handleLoginSuccess(usuario) {
                             <h2 class="gestorStock">Gestión de Pedidos</h2>
                             <div class="productos-section productos-section-gestor">
                                 ${data.map(pedido => `
-                                    <div class="producto producto-gestor">
-                                        <div class="producto-info">
-                                            <h3 class="producto-nombre">Pedido #${pedido.numero}</h3>
-                                            <p class="producto-descripcion-gestor">Fecha: ${pedido.fecha}</p>
-                                            <p class="producto-precio">Total: $${pedido.total}</p>
-                                            <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
+                                    <div class="info-pedido-gestor">
+                                        <div class="producto producto-gestor">
+                                            <div class="producto-info">
+                                                <h3 class="producto-nombre">Pedido #${pedido.numero}</h3>
+                                                <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
+                                                
+                                                <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
+                                                <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
+                                                <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
+                                                <div class="carrito-detalle">
+                                                    <h4>Detalles del Carrito:</h4>
+                                                    ${pedido.carrito.map(item => `
+                                                        <p class="carrito-item">${item.producto}: $${item.precio}</p>
+                                                    `).join('')}
+                                                    <p class="producto-precio">Total: $${pedido.total}</p>
+                                                </div>
+                                            </div>
+                                            <div class="pedido-actions">
+                                                <button class=" btn-aceptar">
+                                                    <picture>
+                                                        <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
+                                                        <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
+                                                    </picture>
+                                                </button>
+                                                <button class=" btn-cancelar">
+                                                    <picture>
+                                                        <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
+                                                        <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
+                                                    </picture>
+                                                </button>
+                                            </div>
                                         </div>
-                                        <div class="pedido-actions">
-                                            <button class=" btn-aceptar">
-                                                <picture>
-                                                    <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
-                                                    <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
-                                                </picture>
-                                            </button>
-                                            <button class=" btn-cancelar">
-                                                <picture>
-                                                    <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
-                                                    <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
-                                                </picture>
-                                            </button>
-                                        </div>
+                                    </div>
                                     </div>
                                 `).join('')}
                             </div>
