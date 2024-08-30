@@ -6,43 +6,84 @@
   <!-- <link rel="manifest" href="/manifest.json"> -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="shortcut icon" href="/static/img/chat1.png" type="image/x-icon">
+  <link rel="preload" href="/js/carga.js" as="script">
+  <link rel="preload" href="/static/font/Inter-Italic-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/index.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="preload" href="/static/videos/chat1.gif" as="image">
   <title>Distribuidora</title>
 </head>
 
-<body>
-  <header>
-    <div class="menu-toggle">
-      <button type="button" id="menu" class="custom-button"><img src="/static/img/menu.png" width="40"
-          alt="Menu"></button>
-          
-    </div>
-    <div class="circulo-blanco">
-      <a href="#banner" class="logo" ><img src="/static/img/Logo2.png" alt="Logo"></a>
-    </div>
-    <div>
-      <button type="button" id="usuario" class="custom-button"><img src="/static/img/usuario.png" width="40"
-          alt="Usuario"></button>
-      <button type="button" id="carrito" class="custom-button"><img src="/static/img/Carrito.png" width="40"
-          alt="Carrito"></button>
-    </div>
-  </header>
 
-  <nav id="sidebarMenu" class="sidebar">
-    <span id="closeMenu" class="closebtn">&times;</span>
-    <ul>
-      <li><label class="switch">
-        <input type="checkbox" id="modoOscuroToggle">
-        <span class="slider"></span>
-    </label> <p id="pswich"></p></li>
-      <li><a href="#banner" class="nav-link">Inicio</a></li>
-      <li><a href="#productos" class="nav-link">Productos</a></li>
-      <li><a href="#soporte" class="nav-link">Soporte</a></li>
-    </ul>
-  </nav>
+<body>
+
+  <!-- Loader con descripción para accesibilidad -->
+<div id="loader" role="status" aria-live="polite">
+  <img src="/static/videos/chat1.gif" alt="Animación de carga" role="presentation">
+</div>
+
+<header>
+  <div class="menu-toggle">
+    <button type="button" id="menu" class="custom-button" aria-label="Abrir menú">
+      <img src="/static/img/menu.png" width="40" alt="Icono del menú">
+    </button>
+  </div>
+  
+  <div class="circulo-blanco">
+    <a href="#banner" class="logo" aria-label="Ir al banner">
+      <picture>
+        <source srcset="/static/img/webp/Logo2.webp" type="image/webp">
+        <img loading="lazy" src="/static/img/Logo2.png" alt="Logotipo de la empresa">
+      </picture>
+    </a>
+  </div>
+  
+  <div>
+    <button type="button" id="usuario" class="custom-button" aria-label="Perfil de usuario">
+      <picture>
+        <source srcset="/static/img/webp/usuario.webp" type="image/webp">
+        <img src="/static/img/usuario.png" width="40" alt="Icono de usuario" loading="lazy">
+      </picture>
+    </button>
+
+    <button type="button" id="carrito" class="custom-button" aria-label="Ver carrito de compras">
+      <picture>
+        <source srcset="/static/img/webp/Carrito.webp" type="image/webp">
+        <img src="/static/img/Carrito.png" width="40" alt="Icono del carrito de compras" loading="lazy">
+      </picture>
+    </button>
+  </div>
+</header>
+
+<nav id="sidebarMenu" class="sidebar" role="navigation" aria-label="Menú lateral">
+  <!-- Botón para cerrar el menú con aria-label para describir su acción -->
+  <button id="closeMenu" class="closebtn" aria-label="Cerrar menú" aria-expanded="false" aria-controls="sidebarMenu">
+    &times;
+  </button>
+  
+  <ul>
+    <li>
+      <!-- Toggle para el modo oscuro con control ARIA para el estado del checkbox -->
+      <label class="switch" for="modoOscuroToggle">
+        <input type="checkbox" id="modoOscuroToggle" aria-checked="false" aria-label="Activar modo oscuro">
+        <span class="slider" role="presentation"></span>
+      </label>
+      <!-- Texto oculto para usuarios que dependen de lectores de pantalla -->
+      <p id="pswich" class="visually-hidden">Modo oscuro</p>
+    </li>
+    <li>
+      <a href="#banner" class="nav-link" aria-label="Ir a la sección de Inicio">Inicio</a>
+    </li>
+    <li>
+      <a href="#productos" class="nav-link" aria-label="Ir a la sección de Productos">Productos</a>
+    </li>
+    <li>
+      <a href="#soporte" class="nav-link" aria-label="Ir a la sección de Soporte">Soporte</a>
+    </li>
+  </ul>
+</nav>
+
+
 
   <main id="main">
     <!-- Banner  -->
@@ -53,24 +94,51 @@
         <form class="search-bar">
           <input type="text" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos">
           <button type="submit">
-            <img src="/static/img/buscar.png" width="20" alt="">
+            <picture>
+              <source srcset="/static/img/webp/buscar.webp" type="image/webp">
+              <img src="/static/img/buscar.png" width="20" alt="buscar" loading="lazy">
+            </picture>
+
           </button>
         </form>
       </div>
     </div>
     <!-- filtros  -->
-    
-    <div class="chatbot-trigger" id="chatbotTrigger">
-      <span id="ayuda">Hola, soy GoGo <br>¿Necesitas ayuda?</span>
-      <img src="/static/img/chat1.png" alt="Chat Icon" class="chat-icon">
+    <div id="contenedorFiltros" class="fondoFiltros">
+      <div class="contenedorFiltros">
+        <a href="#cerveza" class="botonFiltros">Cerveza</a>
+        <a href="#vino" class="botonFiltros">Vinos</a>
+        <a href="#gaseosa" class="botonFiltros">Gaseosa</a>
+        <a href="#licores" class="botonFiltros">Licores</a>
+      </div>
+      <div class="contenedorFiltros">
+        <a href="#cocteles" class="botonFiltros">Cocteles</a>
+        <a href="#whisky" class="botonFiltros">Whisky</a>
+        <a href="#varios" class="botonFiltros">Varios</a>
+        <a href="#hielo" class="botonFiltros">Hielo</a>
+      </div>
     </div>
+
+    <div class="chatbot-trigger" id="chatbotTrigger">
+      <audio id="sonidoCarga" src="/static/videos/GoGo.mp3"></audio>
+      <span id="ayuda">Hola, soy GoGo <br>¿Necesitas ayuda?</span>
+      <picture>
+        <source srcset="/static/img/webp/chat1.webp" type="image/webp">
+        <img src="/static/img/chat1.png" alt="Chat Icon" class="chat-icon" loading="lazy">
+      </picture>
+    </div>
+
 
     <div class="chatbot-container" id="chatbot">
       <div class="chatbot-header">
-        <img src="/static/img/chat1.png" alt="Chat Icon" class="chat-icon">
+        <img src="/static/img/chat2.png" alt="Chat Icon" class="chat-icon">
         Chatbot GoGO
-        <span class="close-chatbot" onclick="toggleChatbot()"><img style="filter: invert();"
-            src="/static/img/cerrar.png" width="25" alt=""></span>
+        <span class="close-chatbot" onclick="toggleChatbot()">
+          <picture>
+            <source srcset="/static/img/webp/cerrar.webp" type="image/webp">
+            <img style="filter: invert();" src="/static/img/cerrar.png" width="25" alt="cerrar" loading="lazy">
+          </picture>
+        </span>
       </div>
       <div class="chatbot-messages" id="chatbotMessages">
         <!-- Mensajes del chatbot -->
@@ -80,10 +148,20 @@
         <button onclick="sendMessage()">Enviar</button>
       </div>
     </div>
-    <a href="#banner" class="ir-arriba"><img src="/static/img/arriba.png" width="40" alt="Ir Arriba"></a>
+    <a href="#banner" class="ir-arriba">
+      <picture>
+        <source srcset="/static/img/webp/arriba.webp" type="image/webp">
+        <img src="/static/img/arriba.png" width="40" alt="Ir Arriba" loading="lazy">
+      </picture>
+    </a>
 
     <div id="carritoProductos" class="carrito-slide">
-      <span class="cerrar-slide"><img style="filter: invert();" src="/static/img/cerrar.png" width="25" alt=""></span>
+      <span class="cerrar-slide">
+        <picture>
+          <source srcset="/static/img/webp/cerrar.webp" type="image/webp">
+          <img style="filter: invert();" src="/static/img/cerrar.png" width="25" alt="cerrar" loading="lazy">
+        </picture>
+      </span>
       <h2>Carrito</h2>
       <div class="productos-lista"></div>
       <div class="carrito-total">
@@ -105,21 +183,72 @@
     </section>
 
 
-<!--gestor-->
+    <!--gestor-->
+    <section class="gestor" id="gestor">
+      <div>
+        <picture>
+          <source srcset="/static/img/webp/usuario.webp" type="image/webp">
+          <img src="/static/img/usuario.png" width="200" height="200" alt="" loading="lazy">
+        </picture>
+      </div>
+      <div class="menuGestor" id="menuGestor">
+        <button class="menuGestorBoton" id="stockButton">
+          <h3>Stock</h3>
+          <picture>
+            <source srcset="/static/img/webp/inventario.webp" type="image/webp">
+            <img src="/static/img/inventario.svg" alt="" width="70" height="70" loading="lazy">
+          </picture>
+        </button>
+        <button class="menuGestorBoton" id="pedidosButton">
+          <h3>Pedidos</h3>
+          <picture>
+            <source srcset="/static/img/webp/pedido.webp" type="image/webp">
+            <img src="/static/img/pedido.png" alt="" width="70" height="70" loading="lazy">
+          </picture>
+        </button>
+        <button class="menuGestorBoton" id="preferenciasButton">
+          <h3>Preferencias</h3>
+          <picture>
+            <source srcset="/static/img/webp/preferencias.webp" type="image/webp">
+            <img src="/static/img/preferencias.png" alt="" width="70" height="70" loading="lazy">
+          </picture>
+        </button>
+        <button class="menuGestorBoton" id="historialButton">
+          <h3>Historial</h3>
+          <picture>
+            <source srcset="/static/img/webp/historial-de-pedidos.webp" type="image/webp">
+            <img src="/static/img/historial-de-pedidos.png" alt="" width="70" height="70" loading="lazy">
+          </picture>
+        </button>
+      </div>
+      <div id="seccionDinamica"></div>
+    </section>
 
 
   </main>
 
   <footer>
-    <img src="/static/img/Logo2.png" alt="Logo" class="footer-logo" width="40">
+    <picture>
+      <source srcset="/static/img/webp/Logo2.webp" type="image/webp">
+      <img src="/static/img/Logo2.png" alt="Logo" class="footer-logo" width="40" loading="lazy">
+    </picture>
     <div class="contenedor-redes">
-      <a target="_blank" href="https://www.instagram.com/helsinki.delivery/" class="button-ig"> <img src="/static/img/instagram.png"
-          width="40" alt="instagram"></a>
-      <a target="_blank" href="https://api.whatsapp.com/send/?phone=543425107079&text&type=phone_number&app_absent=0" class="button-wsp"><img
-          src="/static/img/logo_whatsapp.png" width="40" alt="Whatssap"></a>
+      <a target="_blank" href="https://www.instagram.com/helsinki.delivery/" class="button-ig">
+        <picture>
+          <source srcset="/static/img/webp/instagram.webp" type="image/webp">
+          <img src="/static/img/instagram.png" width="40" alt="Instagram" loading="lazy">
+        </picture>
+      </a>
+      <a target="_blank" href="https://api.whatsapp.com/send/?phone=543425107079&text&type=phone_number&app_absent=0"
+        class="button-wsp">
+        <picture>
+          <source srcset="/static/img/webp/logo_whatsapp.webp" type="image/webp">
+          <img src="/static/img/logo_whatsapp.png" width="40" alt="WhatsApp" loading="lazy">
+        </picture>
+      </a>
     </div>
-
   </footer>
+
 
 
   <!-- Pop-up login estructura -->
@@ -157,8 +286,8 @@
         <input type="password" name="registerPassword" id="registerPassword" placeholder="Contraseña">
         <input type="password" name="confirmRegisterPassword" id="confirmRegisterPassword"
           placeholder="Confirmar Contraseña">
-          <input type="text" name="direccion" id="direccion" placeholder="Dirección de envío">
-          <input type="text" name="ciudad" id="ciudad" placeholder="Ciudad">
+        <input type="text" name="direccion" id="direccion" placeholder="Dirección de envío">
+        <input type="text" name="ciudad" id="ciudad" placeholder="Ciudad">
         <p id="register-error-message" class="error-message"></p>
         <p id="register-pass-message" class="verde-mensaje"></p>
         <button type="submit" id="registerBtn">Registrarse</button>
@@ -180,6 +309,7 @@
 
 
   <script src="js/index.js"></script>
+  <script src="js/carga.js"></script>
   <script src="js/chatbot.js"></script>
   <!-- <script>
         if ('serviceWorker' in navigator) {

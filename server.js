@@ -2,6 +2,8 @@ const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const hashPassword = require( './utils/hashpws.js');
+
 
 const app = express();
 const port = 3000;
@@ -45,8 +47,9 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
-app.post('/productos', (req, res) => {
+app.post('/agregar-producto', (req, res) => {
     const { nombre, descripcion, precio, categoria, stock, imagen, cantidad } = req.body;
+    console.log(nombre,descripcion,precio,cantidad);
     const query = 'INSERT INTO productos (nombre, descripcion, precio, categoria, stock, imagen, cantidad) VALUES (?, ?, ?, ?, ?, ?, ?)';
     connection.query(query, [nombre, descripcion, precio, categoria, stock, imagen, cantidad || 0], (err, results) => {
         if (err) {
@@ -60,8 +63,11 @@ app.post('/productos', (req, res) => {
 
 app.post('/usuarios', (req, res) => {
     const { email, password, direccion, ciudad, rol } = req.body;
+    console.log(hashPassword(password));
+    const hashedPassword = hashPassword(password);
+    console.log(hashedPassword)
     const query = 'INSERT INTO usuarios (email, password, direccion, ciudad, rol) VALUES (?, ?, ?, ?, ?)';
-    connection.query(query, [email, password, direccion, ciudad, rol], (err, results) => {
+    connection.query(query, [email, hashedPassword, direccion, ciudad, rol], (err, results) => {
         if (err) {
             console.error('Error al insertar usuario:', err);
             res.status(500).json({ error: 'Error al insertar usuario' });

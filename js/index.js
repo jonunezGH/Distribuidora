@@ -137,8 +137,14 @@ function handleLoginSuccess(usuario) {
             setTimeout(() => {
                 passMessage.textContent = '';
             }, 2000);
+
             const banner = document.getElementById('banner');
             const videos = document.querySelectorAll('.video');
+            const seccionGestor = document.getElementById('gestor');
+            const contenedorFiltros = document.getElementById('contenedorFiltros');
+            const menuGestor = document.getElementById('menuGestor');
+            const seccionDinamica = document.getElementById('seccionDinamica');
+
             if (banner) {
                 banner.style.display = 'none';
             }
@@ -147,7 +153,246 @@ function handleLoginSuccess(usuario) {
             });
             productoUnidad.style.display = 'none';
             carritoBtn.style.display = 'none';
+            contenedorFiltros.style.display = 'none';
+            seccionGestor.style.display = 'flex';
+
+            // Función para mostrar contenido en la sección dinámica y ocultar el menú
+            function mostrarSeccion(contenido) {
+                menuGestor.style.display = 'none'; // Ocultar el menú
+                seccionDinamica.innerHTML = contenido;
+            }
+
+            // Función para volver al menú
+            function volverAlMenu() {
+                seccionDinamica.innerHTML = ''; // Limpiar la sección dinámica
+                menuGestor.style.display = 'grid'; // Mostrar el menú
+            }
+
+            // Maneja el evento click de cada botón
+            // Maneja el evento click de cada botón
+            document.getElementById('stockButton').addEventListener('click', function () {
+                fetch('http://localhost:3000/productos')
+                    .then(response => response.json())
+                    .then(data => {
+                        mostrarSeccion(`
+                <button id="volverButton">
+                    <picture>
+                        <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                        <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                </button>
+                <h2 class="gestorStock">Gestión de Stock</h2>
+                <button id="agregarProducto" class="producto producto-gestor agregar-producto">
+                <picture>
+                <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                <img src="/static/img/plus.png" loading="lazy" alt="Agregar Producto" class="producto-imagen-gestor">
+                </picture>
+
+                    <h3>Agregar</h3>
+                </button>
+                <div id="formularioAgregarProducto" style="display: none;">
+                    <form id="formAgregarProducto" class="editaProducto">
+                        <label>Nombre: <input type="text" id="nombre" name="nombre" required></label>
+                        <label>Descripción: <textarea id="descripcion" name="descripcion" required></textarea></label>
+                        <label>Precio: <input type="number" id="precio" name="precio" step="0.01" required></label>
+                        <label>Categoría: <input type="text" id="categoria" name="categoria" required></label>
+                        <label>Stock: <input type="number" id="stock" name="stock" required></label>
+                        <label>Imagen: <input type="text" id="imagen" name="imagen" required></label>
+                        <div class="editarbtn">
+                            <button type="submit" class="btn-clear-filter" id="saveChanges">Agregar</button>
+                            <button type="button" class="btn-clear-filter" id="cancelar">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="productos-section productos-section-gestor">
+                    ${data.map(producto => `
+                        <div class="producto producto-gestor">
+                            <img src="${producto.imagen}" loading="lazy" alt="${producto.nombre}" class="producto-imagen-gestor">
+                            <div class="producto-info">
+                                <h3 class="producto-nombre">${producto.nombre}</h3>
+                                <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button>
+                                <p class="producto-descripcion-gestor">${producto.descripcion}</p>
+                                <p class="producto-precio">Precio: $<span class="precio">${producto.precio}</span></p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `);
+
+                        document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+
+                        document.getElementById('agregarProducto').addEventListener('click', function () {
+                            document.getElementById('formularioAgregarProducto').style.display = 'block';
+                        });
+
+                        document.getElementById('cancelar').addEventListener('click', function () {
+                            // Ocultar el formulario y limpiar los campos
+                            document.getElementById('formularioAgregarProducto').style.display = 'none';
+                            document.getElementById('formAgregarProducto').reset();
+                        });
+
+                        document.getElementById('formAgregarProducto').addEventListener('submit', function (event) {
+                            event.preventDefault(); // Prevenir el comportamiento por defecto del formulario
+
+                            const formData = new FormData(event.target);
+
+                            const nombre = formData.get('nombre');
+                            const descripcion = formData.get('descripcion');
+                            const precio = formData.get('precio');
+                            const categoria = formData.get('categoria');
+                            const stock = formData.get('stock');
+                            const imagen = formData.get('imagen');
+
+                            fetch('http://localhost:3000/agregar-producto', {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                    nombre,
+                                    descripcion,
+                                    precio,
+                                    categoria,
+                                    stock,
+                                    imagen,
+                                    cantidad: 0  // O el valor que desees
+                                }),
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                }
+                            })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error('Error al agregar producto: ' + response.statusText);
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    console.log('Producto agregado con éxito:', data);
+
+                                    // Ocultar el formulario y limpiar los campos
+                                    document.getElementById('formularioAgregarProducto').style.display = 'none';
+                                    document.getElementById('formAgregarProducto').reset();
+
+                                    // Actualizar la galería de productos
+                                    actualizarGaleria();
+                                })
+                                .catch(error => {
+                                    console.error('Error al agregar producto:', error);
+                                });
+                        });
+
+
+
+
+                        // Agregar evento para el botón de editar
+                        let isEditing = false; // Controla si está en modo edición
+
+                        document.querySelectorAll('.btn-editar').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                if (!isEditing) { // Solo permite editar si no hay otro formulario abierto
+                                    isEditing = true; // Activa el modo edición
+
+                                    const productoId = e.target.dataset.id;
+                                    const producto = data.find(p => p.id == productoId);
+
+                                    // Crear interfaz gráfica para editar
+                                    const editForm = document.createElement('div');
+                                    editForm.innerHTML = `
+                <div class="editaProducto">
+                    <h3>Editar Producto</h3>
+                    <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
+                    <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
+                    <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
+                    <div class="editarbtn">
+                        <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
+                        <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
+                    </div>
+                </div>
+            `;
+                                    e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
+
+                                    // Guardar cambios
+                                    document.getElementById('saveChanges').addEventListener('click', () => {
+                                        // Actualizar datos del producto
+                                        producto.nombre = document.getElementById('editNombre').value;
+                                        producto.descripcion = document.getElementById('editDescripcion').value;
+                                        producto.precio = parseFloat(document.getElementById('editPrecio').value);
+
+                                        // Aquí va la lógica para guardar los cambios en la base de datos o array
+
+                                        // Cierra el formulario de edición y desactiva el modo edición
+                                        editForm.remove();
+                                        isEditing = false;
+                                    });
+
+                                    // Cancelar edición
+                                    document.getElementById('cancelEdit').addEventListener('click', () => {
+                                        editForm.remove(); // Eliminar el formulario de edición
+                                        isEditing = false; // Desactivar el modo edición
+                                    });
+                                } else {
+                                    alert('Ya hay un producto en modo edición. Cancela o guarda los cambios antes de editar otro.');
+                                }
+                            });
+                        });
+
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+            });
+
+            document.getElementById('pedidosButton').addEventListener('click', function () {
+                mostrarSeccion(`
+                    <button id="volverButton">
+                    <picture>
+                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                    </button>
+
+                    <h2>Gestión de Pedidos</h2>
+                    <input type="text" placeholder="Número de pedido">
+                    <button>Buscar Pedido</button>
+                `);
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            });
+
+            document.getElementById('preferenciasButton').addEventListener('click', function () {
+                mostrarSeccion(`
+                    <button id="volverButton">
+                    <picture>
+                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                    </button>
+                    <h2>Preferencias</h2>
+                    <label>Notificaciones: <input type="checkbox"></label>
+                    <label>Idioma: 
+                        <select>
+                            <option>Español</option>
+                            <option>Inglés</option>
+                        </select>
+                    </label>
+                    
+                `);
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            });
+
+            document.getElementById('historialButton').addEventListener('click', function () {
+                mostrarSeccion(`
+                    <button id="volverButton">
+                    <picture>
+                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                    </picture>
+                    </button>                    <h2>Historial de Pedidos</h2>
+                    <p>Aquí se mostrará el historial de todos los pedidos realizados.</p>
+                    
+                `);
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            });
         }
+
+
     }, 1000);
 }
 
@@ -353,7 +598,7 @@ closeMenu.addEventListener('click', () => {
 });
 
 // Manejar la navegación y limpiar la URL
-document.querySelectorAll('.nav-link, .ir-arriba, .logo').forEach(link => {
+document.querySelectorAll('.nav-link, .ir-arriba, .logo, .botonFiltros').forEach(link => {
     link.addEventListener('click', (event) => {
         event.preventDefault();
         const targetId = link.getAttribute('href').substring(1);
@@ -409,10 +654,21 @@ function actualizarCarrito() {
                 <p class="producto-descripcion">${producto.descripcion}</p>
             </div>
             <div class="producto-controles">
-                <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                <span class="producto-cantidad">${producto.cantidad}</span>
-                <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
-            </div>
+            <button class="btn-disminuir">
+            <picture>
+            <source srcset="/static/img/webp/menos.webp" type="image/webp">
+            <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+            </picture>
+            </button>
+            <span class="producto-cantidad">${producto.cantidad}</span>
+            <button class="btn-aumentar">
+            <picture>
+            <source srcset="/static/img/webp/plus.webp" type="image/webp">
+            <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+        </picture>
+        </button>
+        </div>
+
         `;
 
         productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
@@ -489,6 +745,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const productosSection = document.getElementById('productos');
+
 function generarGaleriaProductos() {
     productosSection.innerHTML = ''; // Limpiar la galería de productos
 
@@ -516,6 +773,7 @@ function generarGaleriaProductos() {
         productosDeCategoria.forEach(producto => {
             const productoElement = document.createElement('div');
             productoElement.classList.add('producto-galeria');
+            productoElement.setAttribute('data-id', producto.id); // Asignar un identificador único
 
             productoElement.innerHTML = `
             <div class="producto-galeria">
@@ -526,29 +784,43 @@ function generarGaleriaProductos() {
                     <p class="producto-precio">$${producto.precio}</p>
                     </div>
                     <div class="producto-controles">
-                        <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                        <span class="producto-cantidad">${producto.cantidad}</span>
-                        <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                    <button class="btn-disminuir">
+                    <picture>
+                    <source srcset="/static/img/webp/menos.webp" type="image/webp">
+                    <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+                    </picture>
+                    </button>
+                    <span class="producto-cantidad">${producto.cantidad}</span>
+                    <button class="btn-aumentar">
+                    <picture>
+                    <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                    <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+                    </picture>
+                    </button>
                     </div>
+
                 </div>
             </div>
             `;
 
+            // Lógica de disminuir cantidad
             productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
                 if (producto.cantidad > 0) {
                     producto.cantidad--;
                     if (producto.cantidad === 0) {
-                        productosEnCarrito = productosEnCarrito.filter(item => item.nombre !== producto.nombre);
+                        productosEnCarrito = productosEnCarrito.filter(item => item.id !== producto.id);
                     }
                     actualizarGaleria();
                     actualizarCarrito();
                 }
             });
 
+            // Lógica de aumentar cantidad
             productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
                 if (producto.cantidad < producto.stock) {
                     producto.cantidad++;
-                    if (!productosEnCarrito.includes(producto)) {
+                    const productoExistente = productosEnCarrito.find(item => item.id === producto.id);
+                    if (!productoExistente) {
                         productosEnCarrito.push(producto);
                     }
                     actualizarGaleria();
@@ -566,8 +838,8 @@ function actualizarGaleria() {
     const productoElements = document.querySelectorAll('.producto-galeria');
 
     productoElements.forEach(element => {
-        const productoNombre = element.querySelector('.producto-nombre').innerText;
-        const producto = productos.find(p => p.nombre === productoNombre);
+        const productoId = element.getAttribute('data-id');
+        const producto = productos.find(p => p.id == productoId);
 
         if (producto) {
             const cantidadElement = element.querySelector('.producto-cantidad');
@@ -577,7 +849,7 @@ function actualizarGaleria() {
 }
 
 function agregarAlCarrito(producto) {
-    const productoExistente = productosEnCarrito.find(item => item.nombre === producto.nombre);
+    const productoExistente = productosEnCarrito.find(item => item.id === producto.id);
 
     if (productoExistente) {
         if (productoExistente.cantidad < producto.stock) {
@@ -585,9 +857,7 @@ function agregarAlCarrito(producto) {
         }
     } else {
         if (producto.cantidad > 0) {
-            productosEnCarrito.push({
-                ...producto
-            });
+            productosEnCarrito.push({ ...producto });
         }
     }
 
@@ -607,6 +877,7 @@ clearFilterBtn.addEventListener('click', () => {
     generarGaleriaProductos();
     clearFilterBtn.style.display = 'none';
 });
+
 
 searchForm.appendChild(clearFilterBtn);
 
@@ -636,6 +907,7 @@ function mostrarResultados(resultados) {
     resultados.forEach(producto => {
         const productoDiv = document.createElement('div');
         productoDiv.className = 'producto';
+        productoDiv.setAttribute('data-id', producto.id); // Asignar un identificador único
 
         productoDiv.innerHTML = `
             <div class="producto-galeria">
@@ -646,17 +918,27 @@ function mostrarResultados(resultados) {
                     <p class="producto-precio">$${producto.precio}</p>
                 </div>
                 <div class="producto-controles">
-                    <button class="btn-disminuir"><img src="/static/img/menos.png" width="30" alt=""></button>
-                    <span class="producto-cantidad">${producto.cantidad}</span>
-                    <button class="btn-aumentar"><img src="/static/img/plus.png" width="30" alt=""></button>
+                <button class="btn-disminuir">
+                  <picture>
+                    <source srcset="/static/img/webp/menos.webp" type="image/webp">
+                    <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+                  </picture>
+                </button>
+                <span class="producto-cantidad">${producto.cantidad}</span>
+                <button class="btn-aumentar">
+                  <picture>
+                    <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                    <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+                  </picture>
+                </button>
                 </div>
+
             </div>
         `;
 
         productosSection.appendChild(productoDiv);
     });
 }
-
 
 const modoOscuroToggle = document.getElementById('modoOscuroToggle');
 const body = document.body;
@@ -670,6 +952,7 @@ function toggleModoOscuro() {
     pswich.textContent = body.classList.contains('modo-oscuro') ? 'Modo Oscuro' : 'Modo Claro';
 }
 
+
 // Evento para el cambio del interruptor
 modoOscuroToggle.addEventListener('change', toggleModoOscuro);
 const pswich = document.getElementById('pswich');
@@ -681,6 +964,7 @@ if (localStorage.getItem('modoOscuro') === 'true') {
     modoOscuroToggle.checked = false;
     pswich.textContent = 'Modo Claro';
 }
+
 
 // Asegurarse de que el modo oscuro se aplique al cargar la página
 document.addEventListener('DOMContentLoaded', () => {
@@ -730,7 +1014,7 @@ function toggleEstadoCompra() {
         botonComprar.parentNode.insertBefore(formularioEnvio, botonComprar.nextSibling);
 
         // Agregar evento de submit al formulario
-        formularioEnvio.addEventListener('submit', function(e) {
+        formularioEnvio.addEventListener('submit', function (e) {
             e.preventDefault();
             const mensajeExito = document.getElementById('mensaje-exito');
             mensajeExito.style.display = 'block';
@@ -756,5 +1040,13 @@ function toggleEstadoCompra() {
 
 botonComprar.addEventListener('click', toggleEstadoCompra);
 
+document.getElementById("chatbotTrigger").addEventListener("click", function () {
+    const sonido = document.getElementById("sonidoCarga");
+    sonido.play().catch(error => {
+        console.error("No se puede reproducir el sonido automáticamente debido a las políticas del navegador: ", error);
+    });
+});
+
 // Llamar a actualizarBotonComprar al cargar la página
 document.addEventListener('DOMContentLoaded', actualizarBotonComprar);
+

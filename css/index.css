@@ -55,9 +55,7 @@ body {
 }
 
 body {
-    background-image: url(/static/img/fondo.jpg);
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-color: var(--claro);
 }
 
 @media (min-width: 600px) {
@@ -66,9 +64,7 @@ body {
         flex-direction: column;
         margin: auto;
         align-items: center;
-        background-image: url(/static/img/fondo2.jpg);
-        background-size: cover;
-        background-repeat: no-repeat;
+        background-color: var(--violeta-claro);   
     }
 }
 
@@ -285,6 +281,9 @@ header .circulo-blanco button img {
     right: 25px;
     font-size: 36px;
     color: var(--blanco);
+    background-color: transparent;
+    border: none;
+    margin-top: 5px;
     cursor: pointer;
 }
 
@@ -311,7 +310,7 @@ header .circulo-blanco button img {
 
 .banner {
     position: relative;
-    background-image: url(/static/img/bannerdesenfoque.png);
+    background-image: url(/static/img/webp/bannerdesenfoque.webp);
     background-repeat: no-repeat;
     background-size: cover;
     width: 100%;
@@ -321,7 +320,6 @@ header .circulo-blanco button img {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    margin-bottom: 1rem;
     display: flex;
 }
 
@@ -682,7 +680,7 @@ header .circulo-blanco button img {
     video {
         width: 90%;
         height: auto;
-        margin: 0 auto;
+        margin: 20px auto;
     }
 }
 
@@ -811,6 +809,11 @@ body.modo-oscuro {
     color: var(--blanco);
 }
 
+body.modo-oscuro .producto-info {
+    
+    color: var(--violeta-oscuro);
+}
+
 body.modo-oscuro main {
     background-color: #1e1e1e;
     border-color: #333;
@@ -900,3 +903,189 @@ body.modo-oscuro .btn-clear-filter {
     color: var(--blanco);
     background-color: var(--negro);
 }
+.gestor{
+    display: none;
+    background-color: var(--violeta-oscuro);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+}
+
+.menuGestor{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 100%;
+    margin: 1rem;
+}
+
+.menuGestorBoton{
+    padding: 4rem 6rem;
+    align-items: center;
+    background-color: var(--negro);
+    color: var(--blanco);
+    border-radius: 24px;
+    cursor: pointer;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.menuGestorBoton img{
+    opacity: .5;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .menuGestor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .menuGestorBoton {
+        padding: 1rem 2rem;
+        border-radius: 24px;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+.seccionDinamica{
+    margin: auto;
+   
+}
+
+.gestorStock{
+    color: var(--claro);
+    text-align: center;
+}
+
+#volverButton{
+    cursor: pointer;
+    border-radius: 100%;
+    margin-left: 5px;
+}
+
+.producto-gestor{
+    background-color: var(--claro);
+    
+    border-radius: 24px;
+    margin:  10px;
+    
+}
+
+.producto-imagen-gestor  {
+    width: 100px;
+}
+
+.editaProducto{
+    position: relative;
+    display: grid;
+    gap: 10px;
+    margin: auto 15px;
+    color: var(--violeta-claro);
+    background-color: var(--negro);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.producto-descripcion-gestor {
+    font-size: 0.9rem;
+    color: var(--negro);
+}
+
+.editaProducto input, .editaProducto textarea {
+    padding: 5px;
+    border-radius: 24px;
+}
+.editarbtn{
+    display: flex;
+    justify-content: center;
+}
+
+
+.agregar-producto{
+    margin: auto ;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--verde);
+    width: 90%;
+    color: var(--blanco);
+    height: auto;
+}
+#formularioAgregarProducto{
+    margin: 12px auto;
+}
+
+.fondoFiltros {
+    
+    position: relative;
+    background-color: var(--negro);
+    display: block;
+    padding: 10px; /* Reducido para pantallas más pequeñas */
+    border-radius: 10px; /* Reducido para pantallas más pequeñas */
+    margin: 0 auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Reducido para pantallas más pequeñas */
+    width: 100%;
+    margin-top: 5px;
+   
+}
+
+.contenedorFiltros {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px; /* Reducido para pantallas más pequeñas */
+   /* flex-wrap: wrap;  Añadido para que los botones se ajusten a la pantalla */
+   max-width: 800px;
+   margin: auto;
+}
+
+.botonFiltros {
+    font-family: var(--fuente);
+    font-weight: bold;
+    background-color: var(--violeta-oscuro);
+    color: var(--blanco);
+    padding: 10px; /* Reducido para pantallas más pequeñas */
+    text-align: center;
+    border: 2px solid rgb(61, 9, 47); /* Reducido para pantallas más pequeñas */
+    border-radius: 20px; /* Reducido para pantallas más pequeñas */
+    font-size: 16px; /* Reducido para pantallas más pequeñas */
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 20px; /* Reducido para pantallas más pequeñas */
+    flex: 1;
+    margin: 5px; /* Reducido para espacio entre botones */
+}
+
+.botonFiltros:hover {
+    background-color: var(--violeta-claro);
+}
+
+@media (max-width: 768px) {
+    .fondoFiltros {
+        padding: 5px; /* Ajustado para pantallas más pequeñas */
+    }
+    .contenedorFiltros {
+        flex-direction: column; /* Cambiado para que los botones se muestren en columna */
+    }
+    .botonFiltros {
+        flex: none; /* Cambiado para que los botones no se estiren */
+        width: 100%; /* Ajustado para que los botones abarquen toda la pantalla */
+        margin: 5px 0; /* Ajustado para espacio entre botones */
+    }
+    .contenedorFiltros {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
