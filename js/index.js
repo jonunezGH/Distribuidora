@@ -312,6 +312,7 @@ function handleLoginSuccess(usuario) {
                     <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
                     <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
                     <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
+                    <label>Stock: <input type="number" id="editStock" value="${producto.stock}" step="0.01"></label>
                     <div class="editarbtn">
                         <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
                         <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
@@ -326,6 +327,7 @@ function handleLoginSuccess(usuario) {
                                         producto.nombre = document.getElementById('editNombre').value;
                                         producto.descripcion = document.getElementById('editDescripcion').value;
                                         producto.precio = parseFloat(document.getElementById('editPrecio').value);
+                                        producto.stock = document.getElementById('editStock').value;
 
                                         // Aquí va la lógica para guardar los cambios en la base de datos o array
 
@@ -339,9 +341,7 @@ function handleLoginSuccess(usuario) {
                                         editForm.remove(); // Eliminar el formulario de edición
                                         isEditing = false; // Desactivar el modo edición
                                     });
-                                } else {
-                                    alert('Ya hay un producto en modo edición. Cancela o guarda los cambios antes de editar otro.');
-                                }
+                                } 
                             });
                         });
 
