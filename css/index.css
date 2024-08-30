@@ -1108,12 +1108,6 @@ body.modo-oscuro .btn-clear-filter {
     gap: 5px;
 }
 
-.producto-nombre {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: #4a225d;
-}
 
 .producto-detalles, .producto-direccion {
     margin-bottom: 10px;
