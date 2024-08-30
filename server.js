@@ -13,7 +13,7 @@ app.use(bodyParser.json());
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '1q2w@@',
+    password: 'Cacciabue451',
     database: 'Produccion_Distribuidora'
 });
 
