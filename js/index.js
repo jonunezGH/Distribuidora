@@ -170,11 +170,11 @@ function handleLoginSuccess(usuario) {
 
             // Maneja el evento click de cada botón
             // Maneja el evento click de cada botón
-document.getElementById('stockButton').addEventListener('click', function () {
-    fetch('http://localhost:3000/productos')
-        .then(response => response.json())
-        .then(data => {
-            mostrarSeccion(`
+            document.getElementById('stockButton').addEventListener('click', function () {
+                fetch('http://localhost:3000/productos')
+                    .then(response => response.json())
+                    .then(data => {
+                        mostrarSeccion(`
                 <button id="volverButton">
                     <picture>
                         <source srcset="/static/img/webp/Salida.webp" type="image/webp">
@@ -183,7 +183,11 @@ document.getElementById('stockButton').addEventListener('click', function () {
                 </button>
                 <h2 class="gestorStock">Gestión de Stock</h2>
                 <button id="agregarProducto" class="producto producto-gestor agregar-producto">
-                    <img src="/static/img/plus.png" alt="Agregar Producto" class="producto-imagen-gestor">
+                <picture>
+                <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                <img src="/static/img/plus.png" loading="lazy" alt="Agregar Producto" class="producto-imagen-gestor">
+                </picture>
+
                     <h3>Agregar</h3>
                 </button>
                 <div id="formularioAgregarProducto" style="display: none;">
@@ -203,7 +207,7 @@ document.getElementById('stockButton').addEventListener('click', function () {
                 <div class="productos-section productos-section-gestor">
                     ${data.map(producto => `
                         <div class="producto producto-gestor">
-                            <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-imagen-gestor">
+                            <img src="${producto.imagen}" loading="lazy" alt="${producto.nombre}" class="producto-imagen-gestor">
                             <div class="producto-info">
                                 <h3 class="producto-nombre">${producto.nombre}</h3>
                                 <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button>
@@ -215,67 +219,67 @@ document.getElementById('stockButton').addEventListener('click', function () {
                 </div>
             `);
 
-            document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+                        document.getElementById('volverButton').addEventListener('click', volverAlMenu);
 
-            document.getElementById('agregarProducto').addEventListener('click', function () {
-                document.getElementById('formularioAgregarProducto').style.display = 'block';
-            });
-
-            document.getElementById('cancelar').addEventListener('click', function () {
-                // Ocultar el formulario y limpiar los campos
-                document.getElementById('formularioAgregarProducto').style.display = 'none';
-                document.getElementById('formAgregarProducto').reset();
-            });
-
-            document.getElementById('formAgregarProducto').addEventListener('submit', function (event) {
-                event.preventDefault(); // Prevenir el comportamiento por defecto del formulario
-
-                const formData = new FormData(event.target);
-
-                const nombre = formData.get('nombre');
-                const descripcion = formData.get('descripcion');
-                const precio = formData.get('precio');
-                const categoria = formData.get('categoria');
-                const stock = formData.get('stock');
-                const imagen = formData.get('imagen');
-
-                fetch('http://localhost:3000/agregar-producto', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        nombre,
-                        descripcion,
-                        precio,
-                        categoria,
-                        stock,
-                        imagen,
-                        cantidad: 0  // O el valor que desees
-                    }),
-                    headers: {
-                        'Content-Type': 'application/json'
-                    }
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Error al agregar producto: ' + response.statusText);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    console.log('Producto agregado con éxito:', data);
-
-                    // Ocultar el formulario y limpiar los campos
-                    document.getElementById('formularioAgregarProducto').style.display = 'none';
-                    document.getElementById('formAgregarProducto').reset();
-
-                    // Actualizar la galería de productos
-                    actualizarGaleria();
-                })
-                .catch(error => {
-                    console.error('Error al agregar producto:', error);
-                });
+                        document.getElementById('agregarProducto').addEventListener('click', function () {
+                            document.getElementById('formularioAgregarProducto').style.display = 'block';
                         });
-                        
-                    
+
+                        document.getElementById('cancelar').addEventListener('click', function () {
+                            // Ocultar el formulario y limpiar los campos
+                            document.getElementById('formularioAgregarProducto').style.display = 'none';
+                            document.getElementById('formAgregarProducto').reset();
+                        });
+
+                        document.getElementById('formAgregarProducto').addEventListener('submit', function (event) {
+                            event.preventDefault(); // Prevenir el comportamiento por defecto del formulario
+
+                            const formData = new FormData(event.target);
+
+                            const nombre = formData.get('nombre');
+                            const descripcion = formData.get('descripcion');
+                            const precio = formData.get('precio');
+                            const categoria = formData.get('categoria');
+                            const stock = formData.get('stock');
+                            const imagen = formData.get('imagen');
+
+                            fetch('http://localhost:3000/agregar-producto', {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                    nombre,
+                                    descripcion,
+                                    precio,
+                                    categoria,
+                                    stock,
+                                    imagen,
+                                    cantidad: 0  // O el valor que desees
+                                }),
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                }
+                            })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error('Error al agregar producto: ' + response.statusText);
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    console.log('Producto agregado con éxito:', data);
+
+                                    // Ocultar el formulario y limpiar los campos
+                                    document.getElementById('formularioAgregarProducto').style.display = 'none';
+                                    document.getElementById('formAgregarProducto').reset();
+
+                                    // Actualizar la galería de productos
+                                    actualizarGaleria();
+                                })
+                                .catch(error => {
+                                    console.error('Error al agregar producto:', error);
+                                });
+                        });
+
+
 
 
                         // Agregar evento para el botón de editar
