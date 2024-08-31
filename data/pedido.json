@@ -2,13 +2,26 @@
     {
         "numero": 77575,
         "fecha": "2024-08-30",
-        "total": 150.00,
+        "total": 4600.00,
         "direccionEnvio": "Calle Falsa 123, Ciudad, País",
         "correo": "cliente@example.com",
         "metodoDePago": "Tarjeta de Crédito",
         "carrito": [
-            { "producto": "Producto 1", "precio": 50.00 },
-            { "producto": "Producto 2", "precio": 100.00 }
+            { "producto": "Tequila Don Julio Blanco", "precio": 3500.00 },
+            { "producto": "Cerveza Patagonia Amber", "precio": 1100.00 }
+        ]
+    },
+    
+    {
+        "numero": 77576,
+        "fecha": "2024-08-31",
+        "total": 4600.00,
+        "direccionEnvio": "Calle Falsa 124, Ciudad, País",
+        "correo": "cliente@example.com",
+        "metodoDePago": "Mercado Pago",
+        "carrito": [
+            { "producto": "Tequila Don Julio Blanco", "precio": 3500.00 },
+            { "producto": "Cerveza Patagonia Amber", "precio": 1100.00 }
         ]
     }
 ]

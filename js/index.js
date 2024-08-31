@@ -355,6 +355,16 @@ function handleLoginSuccess(usuario) {
                 fetch('data/pedido.json')
                     .then(response => response.json())
                     .then(data => {
+                        // Obtener la fecha actual
+                        const today = new Date().toISOString().split('T')[0];
+            
+                        // Filtrar los pedidos que corresponden a la fecha de hoy
+                        const pedidosHoy = data.filter(pedido => {
+                            const fechaPedido = new Date(pedido.fecha).toISOString().split('T')[0];
+                            return fechaPedido === today;
+                        });
+            
+                        // Mostrar solo los pedidos del día
                         mostrarSeccion(`
                             <button id="volverButton" class="volver-btn">
                                 <picture>
@@ -364,13 +374,12 @@ function handleLoginSuccess(usuario) {
                             </button>
                             <h2 class="gestorStock">Gestión de Pedidos</h2>
                             <div class="productos-section productos-section-gestor">
-                                ${data.map(pedido => `
+                                ${pedidosHoy.length > 0 ? pedidosHoy.map(pedido => `
                                     <div class="info-pedido-gestor">
                                         <div class="producto pedidos-producto-gestor">
                                             <div class="producto-info-pedido">
                                                 <h3 class="producto-nombre-pedido">Pedido #${pedido.numero}</h3>
                                                 <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
-                                                
                                                 <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
                                                 <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
                                                 <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
@@ -398,11 +407,10 @@ function handleLoginSuccess(usuario) {
                                             </div>
                                         </div>
                                     </div>
-                                    </div>
-                                `).join('')}
+                                `).join('') : '<p>No hay pedidos para hoy.</p>'}
                             </div>
                         `);
-
+            
                         // Eventos para volver al menú y manejar acciones de los pedidos
                         document.getElementById('volverButton').addEventListener('click', volverAlMenu);
                         document.querySelectorAll('.btn-aceptar').forEach(button => {
@@ -420,7 +428,7 @@ function handleLoginSuccess(usuario) {
                         console.error('Error:', error);
                     });
             });
-
+            
 
 
             document.getElementById('preferenciasButton').addEventListener('click', function () {
@@ -443,19 +451,55 @@ function handleLoginSuccess(usuario) {
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
             });
-
             document.getElementById('historialButton').addEventListener('click', function () {
                 mostrarSeccion(`
-                    <button id="volverButton">
-                    <picture>
-                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
-                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
-                    </picture>
-                    </button>                    <h2>Historial de Pedidos</h2>
-                    <p>Aquí se mostrará el historial de todos los pedidos realizados.</p>
-                    
+                    <button id="volverButton" class="volver-btn">
+                        <picture>
+                            <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                            <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                        </picture>
+                    </button>
+                    <h2 class="gestorStock">Historial de Pedidos</h2>
+                    <div id="pedidos-lista" class="productos-section productos-section-gestor"></div>
                 `);
+            
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            
+                fetch('/data/pedido.json')
+                    .then(response => response.json())
+                    .then(pedidos => {
+                        // Ordenar los pedidos por número de pedido de más nuevo a más viejo
+                        pedidos.sort((a, b) => b.numero - a.numero);
+                        const pedidosHtml = pedidos.map(pedido => `
+                            <div class="info-pedido-gestor">
+                                <div class="producto pedidos-producto-gestor">
+                                    <div class="producto-info-pedido">
+                                        <h3 class="producto-nombre-pedido">Pedido #${pedido.numero}</h3>
+                                        <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
+                                        <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
+                                        <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
+                                        <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
+                                        <div class="carrito-detalle-pedido">
+                                            <h4>Detalles del Carrito:</h4>
+                                            <ul>
+                                                ${pedido.carrito.map(producto => `
+                                                    <li class="carrito-item-pedido">${producto.producto}: $${producto.precio}</li>
+                                                `).join('')}
+                                            </ul>
+                                            <p class="producto-precio-pedido">Total: $${pedido.total}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+            
+                        document.getElementById('pedidos-lista').innerHTML = pedidosHtml;
+            
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+            
             });
         }
 
