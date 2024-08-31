@@ -1104,20 +1104,22 @@ body.modo-oscuro .btn-clear-filter {
     
 }
 
-.producto-info {
+.producto-info-pedido {
     display: grid;
     gap: 5px;
+    color: var(--negro);
+    max-width: 600px;
 }
 
 
 .producto-detalles, .producto-direccion {
     margin-bottom: 10px;
-    color: #333;
+    color: var(--negro);
 }
 
 .producto-fecha-precio {
     text-align: right;
-    color: #333;
+    color: var(--negro);
     display: flex;
     flex-direction: column;
     align-items: flex-end;

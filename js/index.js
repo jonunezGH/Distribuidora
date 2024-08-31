@@ -367,19 +367,19 @@ function handleLoginSuccess(usuario) {
                                 ${data.map(pedido => `
                                     <div class="info-pedido-gestor">
                                         <div class="producto pedidos-producto-gestor">
-                                            <div class="producto-info">
-                                                <h3 class="producto-nombre">Pedido #${pedido.numero}</h3>
+                                            <div class="producto-info-pedido">
+                                                <h3 class="producto-nombre-pedido">Pedido #${pedido.numero}</h3>
                                                 <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
                                                 
                                                 <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
                                                 <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
                                                 <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
-                                                <div class="carrito-detalle">
+                                                <div class="carrito-detalle-pedido">
                                                     <h4>Detalles del Carrito:</h4>
                                                     ${pedido.carrito.map(item => `
-                                                        <p class="carrito-item">${item.producto}: $${item.precio}</p>
+                                                        <p class="carrito-item-pedido">${item.producto}: $${item.precio}</p>
                                                     `).join('')}
-                                                    <p class="producto-precio">Total: $${pedido.total}</p>
+                                                    <p class="producto-precio-pedido">Total: $${pedido.total}</p>
                                                 </div>
                                             </div>
                                             <div class="pedido-actions">
