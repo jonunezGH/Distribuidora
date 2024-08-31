@@ -366,7 +366,7 @@ function handleLoginSuccess(usuario) {
                             <div class="productos-section productos-section-gestor">
                                 ${data.map(pedido => `
                                     <div class="info-pedido-gestor">
-                                        <div class="producto producto-gestor">
+                                        <div class="producto pedidos-producto-gestor">
                                             <div class="producto-info">
                                                 <h3 class="producto-nombre">Pedido #${pedido.numero}</h3>
                                                 <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
