@@ -16,10 +16,10 @@ const irArriba = document.querySelector('.ir-arriba');
         function toggleChatbot() {
             const chatbot = document.getElementById('chatbot');
             const trigger = document.getElementById('chatbotTrigger');
-            const isChatbotVisible = chatbot.style.display === 'block';
+            const isChatbotVisible = chatbot.style.display === 'grid';
             const ayuda = document.getElementById('ayuda');
             
-            chatbot.style.display = isChatbotVisible ? 'none' : 'block';
+            chatbot.style.display = isChatbotVisible ? 'none' : 'grid';
             trigger.style.display = isChatbotVisible ? 'grid' : 'none';
             irArriba.style.display = isChatbotVisible ? 'block' : 'none';
             ayuda.style.display = 'none';
