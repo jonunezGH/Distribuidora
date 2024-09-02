@@ -10,18 +10,24 @@ const port = 3000;
 
 app.use(cors());
 app.use(bodyParser.json());
+app.use(express.json());
 
 // Configura la conexión a la base de datos
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '1q2w@@',
+    password: 'Cacciabue451',
     database: 'Produccion_Distribuidora'
 });
 
 connection.connect((err) => {
     if (err) throw err;
     console.log('Conectado a la base de datos MySQL!');
+});
+
+
+app.listen(port, () => {
+    console.log(`Servidor escuchando en http://localhost:${port}`);
 });
 
 // Define las rutas
@@ -47,9 +53,10 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
-app.get('/usuario-login',(req,res)=>{
+app.post('/usuario-login',(req,res)=>{
     let email = req.body.email;
     let password = req.body.password;
+    console.log("datos: ",email,password);
     if(email){
         connection.query('SELECT * FROM usuarios WHERE email = ?',[email],(err,results)=>{
             if(err){
@@ -76,8 +83,6 @@ app.get('/usuario-login',(req,res)=>{
     }
     
 })
-
-
 
 app.post('/agregar-producto', (req, res) => {
     const { nombre, descripcion, precio, categoria, stock, imagen, cantidad } = req.body;
@@ -123,19 +128,21 @@ app.put('/recuperar-contrasena', (req, res) => {
         } else if (results.length === 0) {
             res.status(404).json({ error: 'Usuario no encontrado' });
         } else {
-            const query = 'UPDATE usuarios SET password = ? WHERE email = ?';
-            connection.query(query, [nuevaContrasena, email], (err, results) => {
-                if (err) {
-                    console.error('Error al modificar contraseña:', err);
-                    res.status(500).json({ error: 'Error al modificar contraseña' });
-                } else {
-                    res.json({ message: 'Contraseña modificada exitosamente' });
-                }
-            });
-        }
+            hashPassword(nuevaContrasena)
+            .then(hash =>{
+                const query = 'UPDATE usuarios SET password = ? WHERE email = ?';
+                connection.query(query, [hash, email], (err, results) => {
+                    if (err) {
+                        console.error('Error al modificar contraseña:', err);
+                        res.status(500).json({ error: 'Error al modificar contraseña' });
+                    } else {
+                        res.json({ message: 'Contraseña modificada exitosamente' });
+                    }
+                });
+            })
+            .catch(err=>{
+                console.error("Error hasheando contraseña: ",err);
+            })
+        } 
     });
-});
-
-app.listen(port, () => {
-    console.log(`Servidor escuchando en http://localhost:${port}`);
 });

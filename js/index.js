@@ -86,15 +86,23 @@ loginBtn.addEventListener('click', async (e) => {
     errorMessage.textContent = '';
 
     try {
-        const response = await fetch('http://localhost:3000/usuarios');
+        let response = await fetch('http://localhost:3000/usuario-login',{
+            method: 'POST',
+            body: JSON.stringify({
+                email, 
+                password
+            }),
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
         if (!response.ok) {
             throw new Error('Error al cargar los datos de usuarios');
         }
-        const usuarios = await response.json();
 
-        // Cambiar la comparación de contraseña a un método más seguro
-        const usuario = usuarios.find(u => u.email === email);
-        if (usuario && usuario.password === password) {
+        const usuario = await response.json();
+    
+        if (usuario) {
             // Guardar la sesión en localStorage
             localStorage.setItem('session', JSON.stringify(usuario));
             handleLoginSuccess(usuario);
