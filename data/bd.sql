@@ -25,6 +25,7 @@ CREATE TABLE usuarios (
 
 
 
+
     INSERT INTO usuarios (email, password, direccion, ciudad, rol)
     VALUES
         ('admin@gmail.com', 'admin1234', NULL, NULL, 'gestor'),
@@ -42,7 +43,7 @@ VALUES
     ('Cerveza Corona', 'Cerveza Corona 330cc', 1050, 'Cerveza', 15, 'https://masonlineprod.vtexassets.com/arquivos/ids/184480/Cerveza-Rubia-Corona-330-Cc-1-462778.jpg?v=637841630114030000', 0),
     ('Cerveza Patagonia Amber', 'Cerveza Patagonia Amber 440cc', 1100, 'Cerveza', 10, 'https://beermarket.com.ar/wp-content/uploads/2023/07/amberx1.png', 0),
     ('Whisky Jack Daniel\'s', 'Whisky Jack Daniel\'s 750ml', 3000, 'Whisky', 12, 'https://dcdn.mitiendanube.com/stores/503/976/products/jac-daniels-regular-old-nro7-transparente1-6e5dc12cd05e02046116474489306999-480-0.png', 0),
-    ('Whisky Johnnie Walker Red Label', 'Whisky Jack Daniel\'s 750ml', 2500, 'Whisky', 15, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCBxCRbBOzrWTxFHra0_MRCLwQ0mSyzNdYHw&s', 0),
+    ('Whisky Johnnie Walker Red Label', 'Whisky Jack Daniel\s 750ml', 2500, 'Whisky', 15, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCBxCRbBOzrWTxFHra0_MRCLwQ0mSyzNdYHw&s', 0),
     ('Whisky Chivas Regal 12', 'Whisky Chivas Regal 12 años 750ml', 3200, 'Whisky', 8, 'https://acdn.mitiendanube.com/stores/968/403/products/chivas-500ml1-017385c908d2bd86ef16218188620624-640-0.png', 0),
     ('Whisky Ballantine\'s', 'Whisky Ballantine\'s 700ml', 2700, 'Whisky', 14, 'https://acdn.mitiendanube.com/stores/798/865/products/119497880-20b8dd2f732e8ad9b716974410161700-480-0.jpg', 0),
     ('Whisky Glenfiddich 12', 'Whisky Glenfiddich 12 años 700ml', 3500, 'Whisky', 10, 'https://m.media-amazon.com/images/I/81aZPDbUwXL._AC_SL1500_.jpg', 0),
@@ -61,5 +62,23 @@ VALUES
     ('Amaretto Disaronno', 'Amaretto Disaronno 700ml', 2500, 'Aperitivos', 10, 'https://http2.mlstatic.com/D_NQ_NP_892349-MLA42665817678_072020-O.webp', 0),
     ('Licor Baileys', 'Licor Baileys 700ml', 2700, 'Licores', 12, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBPlZBH5QqyRjCqLdb-IoJpUj923W7hjPXNQ&s', 0),
     ('Fernet Branca', 'Fernet Branca 750ml', 2700, 'Aperitivos', 12, 'https://beermarket.com.ar/wp-content/uploads/2020/11/750ml.png', 0);
+
+    CREATE TABLE orden (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+	fecha DATE, 
+    total DECIMAL(10, 2) NOT NULL,
+    direccion_envio VARCHAR(255),
+    correo VARCHAR(255),
+    metodo_pago SET('Tarjeta de crédito/débito','Mercado Pago','Transferencia bancaria')
+);
+
+CREATE TABLE orden_producto (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    orden_id INT NOT NULL,
+    producto_id INT NOT NULL,
+    cantidad INT DEFAULT 1,
+    FOREIGN KEY (orden_id) REFERENCES orden(id),
+	FOREIGN KEY (producto_id) REFERENCES productos(id)
+);
 
 

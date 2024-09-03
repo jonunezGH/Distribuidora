@@ -56,7 +56,6 @@ app.get('/usuarios', (req, res) => {
 app.post('/usuario-login',(req,res)=>{
     let email = req.body.email;
     let password = req.body.password;
-    console.log("datos: ",email,password);
     if(email){
         connection.query('SELECT * FROM usuarios WHERE email = ?',[email],(err,results)=>{
             if(err){
@@ -118,6 +117,41 @@ app.post('/usuarios', (req, res) => {
             console.error("Error hasheando contraseña: ",err);
         })
 });
+
+app.post('/carrito',(req,res)=>{
+    // const fecha = new Date();
+    // const hoy = `${fecha.getFullYear()}-${fecha.getMonth()}-${fecha.getDate()}`;
+    // console.log(hoy)
+    const {total,direccion_envio,correo,metodo_pago,productos} = req.body;
+
+    const queryOrden = 'INSERT INTO orden (total, direccion_envio, correo, metodo_pago) VALUES (?, ?, ?, ?)';
+    connection.query(queryOrden, [total, direccion_envio, correo, metodo_pago], (err, results) => {
+        if (err) {
+            console.error('Error al crear pedido:', err);
+            res.status(500).json({ error: 'Error al crear pedido' });
+        }
+
+        const idOrden = results.insertId;
+        console.log("Pedido creado correctamente con ID:", idOrden);
+
+        const query_orden_productos = 'INSERT INTO orden_producto (orden_id,producto_id) VALUES ?';
+
+        const valores = productos.map(producto => [idOrden, producto.id]);
+
+            console.log(valores)
+        connection.query(query_orden_productos, [valores], (err, results) => {
+            if (err) {
+                console.error('Error al crear orden_pedido:', err);
+                return res.status(500).json({ error: 'Error al crear orden_pedido' });
+            }
+
+            console.log("Orden_Pedido creado correctamente!");
+            res.json({ success: true, message: 'Pedido y productos añadidos correctamente.' });
+        });
+
+    });
+
+})
 
 app.put('/recuperar-contrasena', (req, res) => {
     const { email, nuevaContrasena } = req.body;
