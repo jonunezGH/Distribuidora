@@ -65,7 +65,7 @@ VALUES
 
     CREATE TABLE orden (
     id INT AUTO_INCREMENT PRIMARY KEY,
-	fecha DATE, 
+	fecha DATE DEFAULT URRENT_TIMESTAMP, 
     total DECIMAL(10, 2) NOT NULL,
     direccion_envio VARCHAR(255),
     correo VARCHAR(255),

@@ -1120,12 +1120,13 @@ function toggleEstadoCompra() {
             </div>
             <div class="medios-pago">
                 <h3>Medios de pago</h3>
-                <select id="metodo-pago" required>
-                    <option disabled selected value="">Seleccione un método de pago</option>
-                    <option value="tarjeta">Tarjeta de crédito/débito</option>
-                    <option value="MercadoPago">Mercado Pago</option>
-                    <option value="transferencia">Transferencia bancaria</option>
-                </select>
+<select id="metodo-pago" required>
+    <option disabled selected value="">Seleccione un método de pago</option>
+    <option value="Tarjeta de crédito/débito">Tarjeta de crédito/débito</option>
+    <option value="Mercado Pago">Mercado Pago</option>
+    <option value="Transferencia bancaria">Transferencia bancaria</option>
+</select>
+
             </div>
             <button type="submit" id="finalizar-pedido">Finalizar pedido</button>
             <p id="mensaje-exito" style="display: none; color: #26ff00;">Pedido exitoso. Gracias por su compra</p>
@@ -1145,15 +1146,18 @@ function toggleEstadoCompra() {
         // Agregar evento de submit al formulario
         formularioEnvio.addEventListener('submit', function (e) {
             e.preventDefault();
-
+        
             // Obtén los datos del formulario
             const direccionEnvio = document.getElementById('direccion-envio').value;
             const ciudadEnvio = document.getElementById('ciudad-envio').value;
             const metodoPago = document.getElementById('metodo-pago').value;
-            const email = sesionUsuario ? sesionUsuario.email : document.getElementById('email').value; // Trae el mail guardado de usuario o el ingresado por el usuario
-
+            const email = sesionUsuario ? sesionUsuario.email : document.getElementById('email').value;
+        
             console.log('Productos en carrito:', productosEnCarrito);
-
+        
+            // Calcula el total del carrito
+            let totalPrecioCarrito = productosEnCarrito.reduce((total, producto) => total + (producto.precio * producto.cantidad), 0);
+        
             // Prepara los datos para enviar
             const datos = {
                 direccion_envio: direccionEnvio,
@@ -1163,10 +1167,10 @@ function toggleEstadoCompra() {
                 email: email,
                 reply_to: email
             };
-
+        
             // Inicializa EmailJS con tu User ID
             emailjs.init('h15rDXye92HYOJZnl'); // Reemplaza con tu User ID
-
+        
             // Función para enviar el correo
             emailjs.send('service_4jqr6gy', 'template_mt5s14w', datos)
                 .then((response) => {
@@ -1176,9 +1180,38 @@ function toggleEstadoCompra() {
                         location.reload();
                     }, 3000);
                 }, (error) => {
-                    console.error('Error:', error);
+                    console.error('Error al enviar correo:', error);
                 });
+        
+            // Intentar enviar la información a /carrito en el servidor
+            fetch('http://localhost:3000/carrito', {
+                method: 'POST',
+                body: JSON.stringify({
+                    total: totalPrecioCarrito,
+                    direccion_envio: direccionEnvio,
+                    correo: email,
+                    metodo_pago: metodoPago,
+                    productos: productosEnCarrito
+                }),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error al intentar enviar la información al carrito: ' + response.statusText);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Intento de envío de información al carrito con éxito:', data);
+            })
+            .catch(error => {
+                console.error('Error al intentar enviar la información al carrito:', error);
+            });
         });
+        
+
 
     } else {
         productosLista.style.display = 'grid';
@@ -1198,7 +1231,6 @@ document.getElementById("chatbotTrigger").addEventListener("click", function () 
     });
 });
 
-botonComprar.addEventListener('click', toggleEstadoCompra);
 
 document.getElementById("chatbotTrigger").addEventListener("click", function () {
     const sonido = document.getElementById("sonidoCarga");
