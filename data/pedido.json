@@ -7,21 +7,21 @@
         "correo": "cliente@example.com",
         "metodoDePago": "Tarjeta de Crédito",
         "carrito": [
-            { "producto": "Tequila Don Julio Blanco", "precio": 3500.00 },
-            { "producto": "Cerveza Patagonia Amber", "precio": 1100.00 }
+            { "producto": "Tequila Don Julio Blanco", "precio": 3500.00, "cantidad": 1 },
+            { "producto": "Cerveza Patagonia Amber", "precio": 1100.00, "cantidad": 3 }
         ]
     },
     
     {
         "numero": 77576,
-        "fecha": "2024-08-31",
+        "fecha": "2024-09-02",
         "total": 4600.00,
         "direccionEnvio": "Calle Falsa 124, Ciudad, País",
         "correo": "cliente@example.com",
         "metodoDePago": "Mercado Pago",
         "carrito": [
-            { "producto": "Tequila Don Julio Blanco", "precio": 3500.00 },
-            { "producto": "Cerveza Patagonia Amber", "precio": 1100.00 }
+            { "producto": "Tequila Don Julio Blanco", "precio": 3500.00, "cantidad": 2 },
+            { "producto": "Cerveza Patagonia Amber", "precio": 1100.00, "cantidad": 3 }
         ]
     }
 ]

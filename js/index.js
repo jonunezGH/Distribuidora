@@ -394,7 +394,7 @@ function handleLoginSuccess(usuario) {
                                                 <div class="carrito-detalle-pedido">
                                                     <h4>Detalles del Carrito:</h4>
                                                     ${pedido.carrito.map(item => `
-                                                        <p class="carrito-item-pedido">${item.producto}: $${item.precio}</p>
+                                                        <p class="carrito-item-pedido">${item.producto}: $${item.precio} x ${item.cantidad}</p>
                                                     `).join('')}
                                                     <p class="producto-precio-pedido">Total: $${pedido.total}</p>
                                                 </div>
@@ -491,7 +491,7 @@ function handleLoginSuccess(usuario) {
                                             <h4>Detalles del Carrito:</h4>
                                             <ul>
                                                 ${pedido.carrito.map(producto => `
-                                                    <li class="carrito-item-pedido">${producto.producto}: $${producto.precio}</li>
+                                                    <li class="carrito-item-pedido">${producto.producto} x ${producto.cantidad ? producto.cantidad : 1}: $${producto.precio}</li>
                                                 `).join('')}
                                             </ul>
                                             <p class="producto-precio-pedido">Total: $${pedido.total}</p>
