@@ -1163,11 +1163,11 @@ function toggleEstadoCompra() {
                 direccion_envio: direccionEnvio,
                 ciudad_envio: ciudadEnvio,
                 metodo_pago: metodoPago,
-                productos: productosEnCarrito.map(p => `${p.nombre}: ${p.cantidad}`).join(', '),
+                productos: productosEnCarrito.map(p => `${p.nombre}: ${p.cantidad}`).join(',\n'),
+                total_carrito: totalPrecioCarrito,
                 email: email,
                 reply_to: email
             };
-        
             // Inicializa EmailJS con tu User ID
             emailjs.init('h15rDXye92HYOJZnl'); // Reemplaza con tu User ID
         
@@ -1175,7 +1175,7 @@ function toggleEstadoCompra() {
             emailjs.send('service_4jqr6gy', 'template_mt5s14w', datos)
                 .then((response) => {
                     console.log('Éxito:', response);
-                    document.getElementById('mensaje-exito').style.display = 'block';
+                    document.getElementById('mensaje-exito').style.display = 'block';                    
                     setTimeout(() => {
                         location.reload();
                     }, 3000);
