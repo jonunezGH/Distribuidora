@@ -118,40 +118,48 @@ app.post('/usuarios', (req, res) => {
         })
 });
 
-app.post('/carrito',(req,res)=>{
-    // const fecha = new Date();
-    // const hoy = `${fecha.getFullYear()}-${fecha.getMonth()}-${fecha.getDate()}`;
-    // console.log(hoy)
-    const {total,direccion_envio,correo,metodo_pago,productos} = req.body;
+app.post('/carrito', (req, res) => {
+    const { total, direccion_envio, correo, metodo_pago, productos } = req.body;
 
     const queryOrden = 'INSERT INTO orden (total, direccion_envio, correo, metodo_pago) VALUES (?, ?, ?, ?)';
     connection.query(queryOrden, [total, direccion_envio, correo, metodo_pago], (err, results) => {
         if (err) {
             console.error('Error al crear pedido:', err);
-            res.status(500).json({ error: 'Error al crear pedido' });
+            return res.status(500).json({ error: 'Error al crear pedido' });
         }
 
         const idOrden = results.insertId;
         console.log("Pedido creado correctamente con ID:", idOrden);
 
-        const query_orden_productos = 'INSERT INTO orden_producto (orden_id,producto_id) VALUES ?';
+        // Inserta los productos asociados a la orden
+        const query_orden_productos = 'INSERT INTO orden_producto (orden_id, producto_id, cantidad) VALUES ?';
+        const valores = productos.map(producto => [idOrden, producto.id, producto.cantidad]);
 
-        const valores = productos.map(producto => [idOrden, producto.id]);
-
-            console.log(valores)
         connection.query(query_orden_productos, [valores], (err, results) => {
             if (err) {
-                console.error('Error al crear orden_pedido:', err);
-                return res.status(500).json({ error: 'Error al crear orden_pedido' });
+                console.error('Error al crear orden_producto:', err);
+                return res.status(500).json({ error: 'Error al crear orden_producto' });
             }
 
-            console.log("Orden_Pedido creado correctamente!");
-            res.json({ success: true, message: 'Pedido y productos añadidos correctamente.' });
+            console.log("Productos añadidos correctamente a la orden!");
+
+            // Actualiza el stock de cada producto
+            productos.forEach(producto => {
+                const query_actualizar_stock = 'UPDATE productos SET stock = stock - ? WHERE id = ?';
+                connection.query(query_actualizar_stock, [producto.cantidad, producto.id], (err, results) => {
+                    if (err) {
+                        console.error('Error al actualizar stock:', err);
+                        return res.status(500).json({ error: 'Error al actualizar stock' });
+                    }
+                    console.log(`Stock de ${producto.nombre} actualizado correctamente.`);
+                });
+            });
+
+            res.json({ success: true, message: 'Pedido y productos añadidos correctamente, y stock actualizado.' });
         });
-
     });
+});
 
-})
 
 app.put('/recuperar-contrasena', (req, res) => {
     const { email, nuevaContrasena } = req.body;
