@@ -991,6 +991,7 @@ body.modo-oscuro .btn-clear-filter {
 
 .producto-imagen-gestor {
     width: 100px;
+    border-radius: 14px;
 }
 
 .editaProducto {
@@ -998,7 +999,8 @@ body.modo-oscuro .btn-clear-filter {
     display: grid;
     gap: 10px;
     margin: auto 15px;
-    color: var(--violeta-claro);
+    color: var(--blanco);
+    font-weight: bold;
     background-color: var(--negro);
     border-radius: 12px;
     padding: 15px;

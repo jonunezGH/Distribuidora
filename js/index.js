@@ -320,7 +320,7 @@ function handleLoginSuccess(usuario) {
                     <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
                     <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
                     <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
-                    <label>Stock: <input type="number" id="editStock" value="${producto.stock}" step="0.01"></label>
+                    <label>Stock: <input type="number" id="editStock" value="${producto.stock}" step="1.00"></label>
                     <div class="editarbtn">
                         <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
                         <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
