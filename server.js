@@ -2,7 +2,7 @@ const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const cors = require('cors');
-const {hashPassword, authPassword} = require( './utils/hashpws.js');
+const { hashPassword, authPassword } = require('./utils/hashpws.js');
 
 
 const app = express();
@@ -53,39 +53,39 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
-app.post('/usuario-login',(req,res)=>{
+app.post('/usuario-login', (req, res) => {
     let email = req.body.email;
     let password = req.body.password;
-    if(email){
-        connection.query('SELECT * FROM usuarios WHERE email = ?',[email],(err,results)=>{
-            if(err){
-                console.error("Error al obtener email",err);
-                res.status(500),json({error: "Error al obtener email"});
-            }else{
-                authPassword(password,results[0].password)
-                    .then(auth=>{
+    if (email) {
+        connection.query('SELECT * FROM usuarios WHERE email = ?', [email], (err, results) => {
+            if (err) {
+                console.error("Error al obtener email", err);
+                res.status(500), json({ error: "Error al obtener email" });
+            } else {
+                authPassword(password, results[0].password)
+                    .then(auth => {
                         console.log(auth);
                         let user = {
-                            email : results[0].email,
-                            direccion : results[0].direccion,
-                            ciudad : results[0].ciudad,
-                            rol : results[0].rol
+                            email: results[0].email,
+                            direccion: results[0].direccion,
+                            ciudad: results[0].ciudad,
+                            rol: results[0].rol
                         }
                         res.send(user);
                     })
-                    .catch(err=>{
+                    .catch(err => {
                         console.log(err);
                         res.send(err);
                     })
             }
         })
     }
-    
+
 })
 
 app.post('/agregar-producto', (req, res) => {
     const { nombre, descripcion, precio, categoria, stock, imagen, cantidad } = req.body;
-    console.log(nombre,descripcion,precio,cantidad);
+    console.log(nombre, descripcion, precio, cantidad);
     const query = 'INSERT INTO productos (nombre, descripcion, precio, categoria, stock, imagen, cantidad) VALUES (?, ?, ?, ?, ?, ?, ?)';
     connection.query(query, [nombre, descripcion, precio, categoria, stock, imagen, cantidad || 0], (err, results) => {
         if (err) {
@@ -101,7 +101,7 @@ app.post('/agregar-producto', (req, res) => {
 app.post('/usuarios', (req, res) => {
     const { email, password, direccion, ciudad, rol } = req.body;
     hashPassword(password)
-        .then(hash =>{
+        .then(hash => {
             const query = 'INSERT INTO usuarios (email, password, direccion, ciudad, rol) VALUES (?, ?, ?, ?, ?)';
             connection.query(query, [email, hash, direccion, ciudad, rol], (err, results) => {
                 if (err) {
@@ -109,12 +109,12 @@ app.post('/usuarios', (req, res) => {
                     res.status(500).json({ error: 'Error al insertar usuario' });
                 } else {
                     res.json({ id: results.insertId, email, direccion, ciudad, rol });
-                    console.log("Contraseña hasehada: ",hash);
+                    console.log("Contraseña hasehada: ", hash);
                 }
             });
         })
-        .catch(err=>{
-            console.error("Error hasheando contraseña: ",err);
+        .catch(err => {
+            console.error("Error hasheando contraseña: ", err);
         })
 });
 
@@ -171,20 +171,20 @@ app.put('/recuperar-contrasena', (req, res) => {
             res.status(404).json({ error: 'Usuario no encontrado' });
         } else {
             hashPassword(nuevaContrasena)
-            .then(hash =>{
-                const query = 'UPDATE usuarios SET password = ? WHERE email = ?';
-                connection.query(query, [hash, email], (err, results) => {
-                    if (err) {
-                        console.error('Error al modificar contraseña:', err);
-                        res.status(500).json({ error: 'Error al modificar contraseña' });
-                    } else {
-                        res.json({ message: 'Contraseña modificada exitosamente' });
-                    }
-                });
-            })
-            .catch(err=>{
-                console.error("Error hasheando contraseña: ",err);
-            })
-        } 
+                .then(hash => {
+                    const query = 'UPDATE usuarios SET password = ? WHERE email = ?';
+                    connection.query(query, [hash, email], (err, results) => {
+                        if (err) {
+                            console.error('Error al modificar contraseña:', err);
+                            res.status(500).json({ error: 'Error al modificar contraseña' });
+                        } else {
+                            res.json({ message: 'Contraseña modificada exitosamente' });
+                        }
+                    });
+                })
+                .catch(err => {
+                    console.error("Error hasheando contraseña: ", err);
+                })
+        }
     });
 });

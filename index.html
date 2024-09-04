@@ -18,70 +18,70 @@
 <body>
 
   <!-- Loader con descripción para accesibilidad -->
-<div id="loader" role="status" aria-live="polite">
-  <img src="/static/videos/chat1.gif" alt="Animación de carga" role="presentation">
-</div>
-
-<header>
-  <div class="menu-toggle">
-    <button type="button" id="menu" class="custom-button" aria-label="Abrir menú">
-      <img src="/static/img/menu.png" width="40" alt="Icono del menú">
-    </button>
+  <div id="loader" role="status" aria-live="polite">
+    <img src="/static/videos/chat1.gif" alt="Animación de carga" role="presentation">
   </div>
-  
-  <div class="circulo-blanco">
-    <a href="#banner" class="logo" aria-label="Ir al banner">
-      <picture>
-        <source srcset="/static/img/webp/Logo2.webp" type="image/webp">
-        <img loading="lazy" src="/static/img/Logo2.png" alt="Logotipo de la empresa">
-      </picture>
-    </a>
-  </div>
-  
-  <div>
-    <button type="button" id="usuario" class="custom-button" aria-label="Perfil de usuario">
-      <picture>
-        <source srcset="/static/img/webp/usuario.webp" type="image/webp">
-        <img src="/static/img/usuario.png" width="40" alt="Icono de usuario" loading="lazy">
-      </picture>
+
+  <header>
+    <div class="menu-toggle">
+      <button type="button" id="menu" class="custom-button" aria-label="Abrir menú">
+        <img src="/static/img/menu.png" width="40" alt="Icono del menú">
+      </button>
+    </div>
+
+    <div class="circulo-blanco">
+      <a href="#banner" class="logo" aria-label="Ir al banner">
+        <picture>
+          <source srcset="/static/img/webp/Logo2.webp" type="image/webp">
+          <img loading="lazy" src="/static/img/Logo2.png" alt="Logotipo de la empresa">
+        </picture>
+      </a>
+    </div>
+
+    <div>
+      <button type="button" id="usuario" class="custom-button" aria-label="Perfil de usuario">
+        <picture>
+          <source srcset="/static/img/webp/usuario.webp" type="image/webp">
+          <img src="/static/img/usuario.png" width="40" alt="Icono de usuario" loading="lazy">
+        </picture>
+      </button>
+
+      <button type="button" id="carrito" class="custom-button" aria-label="Ver carrito de compras">
+        <picture>
+          <source srcset="/static/img/webp/Carrito.webp" type="image/webp">
+          <img src="/static/img/Carrito.png" width="40" alt="Icono del carrito de compras" loading="lazy">
+        </picture>
+      </button>
+    </div>
+  </header>
+
+  <nav id="sidebarMenu" class="sidebar" role="navigation" aria-label="Menú lateral">
+    <!-- Botón para cerrar el menú con aria-label para describir su acción -->
+    <button id="closeMenu" class="closebtn" aria-label="Cerrar menú" aria-expanded="false" aria-controls="sidebarMenu">
+      &times;
     </button>
 
-    <button type="button" id="carrito" class="custom-button" aria-label="Ver carrito de compras">
-      <picture>
-        <source srcset="/static/img/webp/Carrito.webp" type="image/webp">
-        <img src="/static/img/Carrito.png" width="40" alt="Icono del carrito de compras" loading="lazy">
-      </picture>
-    </button>
-  </div>
-</header>
-
-<nav id="sidebarMenu" class="sidebar" role="navigation" aria-label="Menú lateral">
-  <!-- Botón para cerrar el menú con aria-label para describir su acción -->
-  <button id="closeMenu" class="closebtn" aria-label="Cerrar menú" aria-expanded="false" aria-controls="sidebarMenu">
-    &times;
-  </button>
-  
-  <ul>
-    <li>
-      <!-- Toggle para el modo oscuro con control ARIA para el estado del checkbox -->
-      <label class="switch" for="modoOscuroToggle">
-        <input type="checkbox" id="modoOscuroToggle" aria-checked="false" aria-label="Activar modo oscuro">
-        <span class="slider" role="presentation"></span>
-      </label>
-      <!-- Texto oculto para usuarios que dependen de lectores de pantalla -->
-      <p id="pswich" class="visually-hidden">Modo oscuro</p>
-    </li>
-    <li>
-      <a href="#banner" class="nav-link" aria-label="Ir a la sección de Inicio">Inicio</a>
-    </li>
-    <li>
-      <a href="#productos" class="nav-link" aria-label="Ir a la sección de Productos">Productos</a>
-    </li>
-    <li>
-      <a href="#soporte" class="nav-link" aria-label="Ir a la sección de Soporte">Soporte</a>
-    </li>
-  </ul>
-</nav>
+    <ul>
+      <li>
+        <!-- Toggle para el modo oscuro con control ARIA para el estado del checkbox -->
+        <label class="switch" for="modoOscuroToggle">
+          <input type="checkbox" id="modoOscuroToggle" aria-checked="false" aria-label="Activar modo oscuro">
+          <span class="slider" role="presentation"></span>
+        </label>
+        <!-- Texto oculto para usuarios que dependen de lectores de pantalla -->
+        <p id="pswich" class="visually-hidden">Modo oscuro</p>
+      </li>
+      <li>
+        <a href="#banner" class="nav-link" aria-label="Ir a la sección de Inicio">Inicio</a>
+      </li>
+      <li>
+        <a href="#productos" class="nav-link" aria-label="Ir a la sección de Productos">Productos</a>
+      </li>
+      <li>
+        <a href="#soporte" class="nav-link" aria-label="Ir a la sección de Soporte">Soporte</a>
+      </li>
+    </ul>
+  </nav>
 
 
 
@@ -310,9 +310,10 @@
 
   <script src="js/index.js"></script>
   <script src="js/carga.js"></script>
+  <script src="js/util.js"></script>
   <script src="js/chatbot.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <!-- <script>
         if ('serviceWorker' in navigator) {

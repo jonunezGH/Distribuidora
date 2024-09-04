@@ -16,6 +16,8 @@
     "express": "^4.19.2",
     "mysql2": "^3.11.0"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "prettier": "^3.0.0-alpha.6"
+  },
   "description": ""
 }
