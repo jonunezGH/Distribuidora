@@ -86,10 +86,10 @@ loginBtn.addEventListener('click', async (e) => {
     errorMessage.textContent = '';
 
     try {
-        let response = await fetch('http://localhost:3000/usuario-login',{
+        let response = await fetch('http://localhost:3000/usuario-login', {
             method: 'POST',
             body: JSON.stringify({
-                email, 
+                email,
                 password
             }),
             headers: {
@@ -101,7 +101,7 @@ loginBtn.addEventListener('click', async (e) => {
         }
 
         const usuario = await response.json();
-    
+
         if (usuario) {
             // Guardar la sesión en localStorage
             localStorage.setItem('session', JSON.stringify(usuario));
@@ -365,13 +365,13 @@ function handleLoginSuccess(usuario) {
                     .then(data => {
                         // Obtener la fecha actual
                         const today = new Date().toISOString().split('T')[0];
-            
+
                         // Filtrar los pedidos que corresponden a la fecha de hoy
                         const pedidosHoy = data.filter(pedido => {
                             const fechaPedido = new Date(pedido.fecha).toISOString().split('T')[0];
                             return fechaPedido === today;
                         });
-            
+
                         // Mostrar solo los pedidos del día
                         mostrarSeccion(`
                             <button id="volverButton" class="volver-btn">
@@ -418,7 +418,7 @@ function handleLoginSuccess(usuario) {
                                 `).join('') : '<p>No hay pedidos para hoy.</p>'}
                             </div>
                         `);
-            
+
                         // Eventos para volver al menú y manejar acciones de los pedidos
                         document.getElementById('volverButton').addEventListener('click', volverAlMenu);
                         document.querySelectorAll('.btn-aceptar').forEach(button => {
@@ -436,7 +436,7 @@ function handleLoginSuccess(usuario) {
                         console.error('Error:', error);
                     });
             });
-            
+
 
 
             document.getElementById('preferenciasButton').addEventListener('click', function () {
@@ -470,9 +470,9 @@ function handleLoginSuccess(usuario) {
                     <h2 class="gestorStock">Historial de Pedidos</h2>
                     <div id="pedidos-lista" class="productos-section productos-section-gestor"></div>
                 `);
-            
+
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
-            
+
                 fetch('/data/pedido.json')
                     .then(response => response.json())
                     .then(pedidos => {
@@ -500,14 +500,14 @@ function handleLoginSuccess(usuario) {
                                 </div>
                             </div>
                         `).join('');
-            
+
                         document.getElementById('pedidos-lista').innerHTML = pedidosHtml;
-            
+
                     })
                     .catch(error => {
                         console.error('Error:', error);
                     });
-            
+
             });
         }
 
@@ -993,10 +993,9 @@ clearFilterBtn.classList.add('btn-clear-filter'); // Añadir clase para estilos
 
 clearFilterBtn.addEventListener('click', () => {
     searchInput.value = '';
-    generarGaleriaProductos();
-    clearFilterBtn.style.display = 'none';
+    generarGaleriaProductos(); // Regenerar la galería sin filtros
+    clearFilterBtn.style.display = 'none'; // Ocultar el botón de borrar filtros
 });
-
 
 searchForm.appendChild(clearFilterBtn);
 
@@ -1006,29 +1005,30 @@ function buscarProductos(event) {
     event.preventDefault();
     const query = searchInput.value.toLowerCase();
 
+    // Filtrar los productos que coinciden con el término de búsqueda
     const resultados = productos.filter(producto =>
         producto.nombre.toLowerCase().includes(query) ||
         producto.descripcion.toLowerCase().includes(query)
     );
 
+    // Mostrar los resultados filtrados
     mostrarResultados(resultados);
     clearFilterBtn.style.display = 'grid'; // Mostrar el botón después de la búsqueda
 }
 
 function mostrarResultados(resultados) {
-    const productosSection = document.getElementById('productos');
-    productosSection.innerHTML = '';
+    productosSection.innerHTML = ''; // Limpiar la galería de productos
 
     // Mostrar el botón "Borrar Filtros" encima de los productos
     clearFilterBtn.style.display = 'flex';
     productosSection.appendChild(clearFilterBtn);
 
     resultados.forEach(producto => {
-        const productoDiv = document.createElement('div');
-        productoDiv.className = 'producto';
-        productoDiv.setAttribute('data-id', producto.id); // Asignar un identificador único
+        const productoElement = document.createElement('div');
+        productoElement.classList.add('producto-galeria');
+        productoElement.setAttribute('data-id', producto.id); // Asignar un identificador único
 
-        productoDiv.innerHTML = `
+        productoElement.innerHTML = `
             <div class="producto-galeria">
                 <img loading="lazy" src="${producto.imagen}" alt="Imagen del producto" class="producto-img">
                 <div class="producto-info">
@@ -1037,27 +1037,52 @@ function mostrarResultados(resultados) {
                     <p class="producto-precio">$${producto.precio}</p>
                 </div>
                 <div class="producto-controles">
-                <button class="btn-disminuir">
-                  <picture>
-                    <source srcset="/static/img/webp/menos.webp" type="image/webp">
-                    <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
-                  </picture>
-                </button>
-                <span class="producto-cantidad">${producto.cantidad}</span>
-                <button class="btn-aumentar">
-                  <picture>
-                    <source srcset="/static/img/webp/plus.webp" type="image/webp">
-                    <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
-                  </picture>
-                </button>
+                    <button class="btn-disminuir">
+                        <picture>
+                            <source srcset="/static/img/webp/menos.webp" type="image/webp">
+                            <img src="/static/img/menos.png" width="30" alt="menos" loading="lazy">
+                        </picture>
+                    </button>
+                    <span class="producto-cantidad">${producto.cantidad}</span>
+                    <button class="btn-aumentar">
+                        <picture>
+                            <source srcset="/static/img/webp/plus.webp" type="image/webp">
+                            <img src="/static/img/plus.png" width="30" alt="más" loading="lazy">
+                        </picture>
+                    </button>
                 </div>
-
             </div>
         `;
 
-        productosSection.appendChild(productoDiv);
+        // Lógica de disminuir cantidad
+        productoElement.querySelector('.btn-disminuir').addEventListener('click', () => {
+            if (producto.cantidad > 0) {
+                producto.cantidad--;
+                if (producto.cantidad === 0) {
+                    productosEnCarrito = productosEnCarrito.filter(item => item.id !== producto.id);
+                }
+                mostrarResultados(resultados); // Actualizar resultados con el filtro aplicado
+                actualizarCarrito();
+            }
+        });
+
+        // Lógica de aumentar cantidad
+        productoElement.querySelector('.btn-aumentar').addEventListener('click', () => {
+            if (producto.cantidad < producto.stock) {
+                producto.cantidad++;
+                const productoExistente = productosEnCarrito.find(item => item.id === producto.id);
+                if (!productoExistente) {
+                    productosEnCarrito.push(producto);
+                }
+                mostrarResultados(resultados); // Actualizar resultados con el filtro aplicado
+                actualizarCarrito();
+            }
+        });
+
+        productosSection.appendChild(productoElement);
     });
 }
+
 
 const modoOscuroToggle = document.getElementById('modoOscuroToggle');
 const body = document.body;
@@ -1146,18 +1171,18 @@ function toggleEstadoCompra() {
         // Agregar evento de submit al formulario
         formularioEnvio.addEventListener('submit', function (e) {
             e.preventDefault();
-        
+
             // Obtén los datos del formulario
             const direccionEnvio = document.getElementById('direccion-envio').value;
             const ciudadEnvio = document.getElementById('ciudad-envio').value;
             const metodoPago = document.getElementById('metodo-pago').value;
             const email = sesionUsuario ? sesionUsuario.email : document.getElementById('email').value;
-        
+
             console.log('Productos en carrito:', productosEnCarrito);
-        
+
             // Calcula el total del carrito
             let totalPrecioCarrito = productosEnCarrito.reduce((total, producto) => total + (producto.precio * producto.cantidad), 0);
-        
+
             // Prepara los datos para enviar
             const datos = {
                 direccion_envio: direccionEnvio,
@@ -1170,19 +1195,19 @@ function toggleEstadoCompra() {
             };
             // Inicializa EmailJS con tu User ID
             emailjs.init('h15rDXye92HYOJZnl'); // Reemplaza con tu User ID
-        
+
             // Función para enviar el correo
             emailjs.send('service_4jqr6gy', 'template_mt5s14w', datos)
                 .then((response) => {
                     console.log('Éxito:', response);
-                    document.getElementById('mensaje-exito').style.display = 'block';                    
+                    document.getElementById('mensaje-exito').style.display = 'block';
                     setTimeout(() => {
                         location.reload();
                     }, 3000);
                 }, (error) => {
                     console.error('Error al enviar correo:', error);
                 });
-        
+
             // Intentar enviar la información a /carrito en el servidor
             fetch('http://localhost:3000/carrito', {
                 method: 'POST',
@@ -1197,20 +1222,20 @@ function toggleEstadoCompra() {
                     'Content-Type': 'application/json'
                 }
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Error al intentar enviar la información al carrito: ' + response.statusText);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Intento de envío de información al carrito con éxito:', data);
-            })
-            .catch(error => {
-                console.error('Error al intentar enviar la información al carrito:', error);
-            });
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error al intentar enviar la información al carrito: ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Intento de envío de información al carrito con éxito:', data);
+                })
+                .catch(error => {
+                    console.error('Error al intentar enviar la información al carrito:', error);
+                });
         });
-        
+
 
 
     } else {
