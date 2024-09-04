@@ -1022,6 +1022,13 @@ body.modo-oscuro .btn-clear-filter {
     justify-content: center;
 }
 
+.btn-borrar{
+    display: block;
+    float: right;
+    cursor:pointer;
+    border: solid #cfcfcf96;
+    border-radius: 50%;
+}
 
 .agregar-producto {
     margin: auto;

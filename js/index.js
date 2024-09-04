@@ -231,6 +231,12 @@ function handleLoginSuccess(usuario) {
                                 <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button>
                                 <p class="producto-descripcion-gestor">${producto.descripcion}</p>
                                 <p class="producto-precio">Precio: $<span class="precio">${producto.precio}</span></p>
+                            <button class="btn-borrar">
+                                <picture>
+                                    <source srcset="/static/img/webp/basura.webp" type="image/webp">
+                                    <img src="/static/img/basura.png" width="40" alt="Borrar" loading="lazy">
+                                </picture>
+                            </button>
                             </div>
                         </div>
                     `).join('')}
