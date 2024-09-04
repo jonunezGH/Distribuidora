@@ -16,7 +16,7 @@ app.use(express.json());
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '1q2w@@',
+    password: 'Cacciabue451',
     database: 'Produccion_Distribuidora'
 });
 
@@ -188,3 +188,29 @@ app.put('/recuperar-contrasena', (req, res) => {
         }
     });
 });
+
+app.put('/editar-producto',(req,res)=>{
+    const {nombre,descripcion,precio,stock,id} = req.body;
+    const query_Actualizar_Producto = ('UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, stock = ? WHERE id = ?');
+    connection.query(query_Actualizar_Producto, [nombre,descripcion,precio,stock,id], (err,results)=>{
+        if(err){
+            console.error("Error al actualizar productos: ",err)
+            res.send(err)
+        }
+        console.log("Producto actualizado correctamente!");
+        res.send(results);
+    })
+})
+
+app.delete('/borrar-producto',(req,res)=>{
+    const {id} = req.body;
+    connection.query('DELETE FROM productos WHERE id = ?',[id],(err,results)=>{
+        if(err){
+            console.error("Error al eliminar producto:", err);
+            res.send(err);
+        }
+
+        console.log("Producto eliminado correctamente!");
+        res.send(results);
+    })
+})
