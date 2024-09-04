@@ -16,7 +16,7 @@ app.use(express.json());
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'Cacciabue451',
+    password: '1q2w@@',
     database: 'Produccion_Distribuidora'
 });
 
@@ -202,15 +202,14 @@ app.put('/editar-producto',(req,res)=>{
     })
 })
 
-app.delete('/borrar-producto',(req,res)=>{
-    const {id} = req.body;
-    connection.query('DELETE FROM productos WHERE id = ?',[id],(err,results)=>{
-        if(err){
+app.delete('/borrar-producto', (req, res) => {
+    const { id } = req.body;
+    connection.query('DELETE FROM productos WHERE id = ?', [id], (err, results) => {
+        if (err) {
             console.error("Error al eliminar producto:", err);
-            res.send(err);
+            return res.status(500).send("Error al eliminar producto");
         }
-
         console.log("Producto eliminado correctamente!");
-        res.send(results);
-    })
-})
+        res.status(200).send({ message: "Producto eliminado correctamente", results });
+    });
+});

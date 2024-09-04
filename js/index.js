@@ -231,7 +231,7 @@ function handleLoginSuccess(usuario) {
                                 <button class="btn-editar btn-clear-filter" data-id="${producto.id}">Editar</button>
                                 <p class="producto-descripcion-gestor">${producto.descripcion}</p>
                                 <p class="producto-precio">Precio: $<span class="precio">${producto.precio}</span></p>
-                            <button class="btn-borrar">
+                            <button class="btn-borrar" data-id="${producto.id}">
                                 <picture>
                                     <source srcset="/static/img/webp/basura.webp" type="image/webp">
                                     <img src="/static/img/basura.png" width="40" alt="Borrar" loading="lazy">
@@ -304,7 +304,37 @@ function handleLoginSuccess(usuario) {
                                 });
                         });
 
-
+                        document.querySelectorAll('.btn-borrar').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                const productoId = e.target.closest('.btn-borrar').dataset.id;
+                                const confirmacion = confirm('¿Desea borrar el producto?');
+                                if (confirmacion) {
+                                    fetch(`http://localhost:3000/borrar-producto`, {
+                                        method: 'DELETE',
+                                        headers: {
+                                            'Content-Type': 'application/json'
+                                        },
+                                        body: JSON.stringify({ id: productoId })
+                                    })
+                                    .then(response => {
+                                        if (!response.ok) {
+                                            throw new Error(`Error al borrar producto: ${response.statusText}`);
+                                        }
+                                        return response.json();
+                                    })
+                                    .then(data => {
+                                        console.log('Producto borrado con éxito:', data);
+                                        // Actualizar la galería de productos
+                                        actualizarGaleria();
+                                        window.location.reload();
+                                    })
+                                    .catch(error => {
+                                        console.error('Error al borrar producto:', error);
+                                    });
+                                }
+                            });
+                        });
+                        
 
 
                         // Agregar evento para el botón de editar
