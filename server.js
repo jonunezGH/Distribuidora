@@ -16,7 +16,7 @@ app.use(express.json());
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '1q2w@@',
+    password: 'Cacciabue451',
     database: 'Produccion_Distribuidora'
 });
 
@@ -52,6 +52,41 @@ app.get('/usuarios', (req, res) => {
         }
     });
 });
+
+app.get('/orden-producto',(req,res)=>{
+    connection.query('SELECT * FROM orden_producto',(err,results)=>{
+        if(err){
+            console.log("Error al obtener ordenes y productos: ",err);
+            res.send(err);
+        }else{
+            res.json(results);
+        }
+    })
+})
+
+app.get('/producto-id',(req,res)=>{
+    const {id} = req.body;
+    connection.query('SELECT * FROM productos WHERE id = ?', [id],(err,results)=>{
+        if(err){
+            console.error("Error al obtener producto: ",err);
+            res.send(err);
+        }else{
+            res.json(results);
+        }
+    })
+})
+
+app.get('/orden-id',(req,res)=>{
+    const {id} = req.body;
+    connection.query('SELECT * FROM orden WHERE id = ?', [id],(err,results)=>{
+        if(err){
+            console.error("Error al obtener orden: ",err);
+            res.send(err);
+        }else{
+            res.json(results);
+        }
+    })
+})
 
 app.post('/usuario-login', (req, res) => {
     let email = req.body.email;
@@ -160,7 +195,6 @@ app.post('/carrito', (req, res) => {
     });
 });
 
-
 app.put('/recuperar-contrasena', (req, res) => {
     const { email, nuevaContrasena } = req.body;
     connection.query('SELECT * FROM usuarios WHERE email = ?', [email], (err, results) => {
@@ -213,3 +247,4 @@ app.delete('/borrar-producto', (req, res) => {
         res.status(200).send({ message: "Producto eliminado correctamente", results });
     });
 });
+
