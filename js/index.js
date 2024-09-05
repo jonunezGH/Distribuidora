@@ -316,28 +316,27 @@ function handleLoginSuccess(usuario) {
                                         },
                                         body: JSON.stringify({ id: productoId })
                                     })
-                                    .then(response => {
-                                        if (!response.ok) {
-                                            throw new Error(`Error al borrar producto: ${response.statusText}`);
-                                        }
-                                        return response.json();
-                                    })
-                                    .then(data => {
-                                        console.log('Producto borrado con éxito:', data);
-                                        // Actualizar la galería de productos
-                                        actualizarGaleria();
-                                        window.location.reload();
-                                    })
-                                    .catch(error => {
-                                        console.error('Error al borrar producto:', error);
-                                    });
+                                        .then(response => {
+                                            if (!response.ok) {
+                                                throw new Error(`Error al borrar producto: ${response.statusText}`);
+                                            }
+                                            return response.json();
+                                        })
+                                        .then(data => {
+                                            console.log('Producto borrado con éxito:', data);
+                                            // Actualizar la galería de productos
+                                            actualizarGaleria();
+                                            window.location.reload();
+                                        })
+                                        .catch(error => {
+                                            console.error('Error al borrar producto:', error);
+                                        });
                                 }
                             });
                         });
-                        
 
 
-                        // Agregar evento para el botón de editar
+
                         let isEditing = false; // Controla si está en modo edición
 
                         document.querySelectorAll('.btn-editar').forEach(btn => {
@@ -346,48 +345,92 @@ function handleLoginSuccess(usuario) {
                                     isEditing = true; // Activa el modo edición
 
                                     const productoId = e.target.dataset.id;
+                                    console.log("Producto ID al hacer click:", productoId);
+
                                     const producto = data.find(p => p.id == productoId);
+                                    console.log("Producto encontrado:", producto);
+
+                                    if (!producto) {
+                                        console.error("Producto no encontrado en data");
+                                        isEditing = false;
+                                        return;
+                                    }
 
                                     // Crear interfaz gráfica para editar
                                     const editForm = document.createElement('div');
+                                    editForm.classList.add('editaProducto');
+                                    editForm.dataset.id = productoId;
                                     editForm.innerHTML = `
-                <div class="editaProducto">
-                    <h3>Editar Producto</h3>
-                    <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
-                    <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
-                    <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
-                    <label>Stock: <input type="number" id="editStock" value="${producto.stock}" step="1.00"></label>
-                    <div class="editarbtn">
-                        <button class="btn-clear-filter" id="saveChanges">Guardar Cambios</button>
-                        <button class="btn-clear-filter" id="cancelEdit">Cancelar</button>
-                    </div>
-                </div>
-            `;
+                                        <h3>Editar Producto</h3>
+                                        <label>Nombre: <input type="text" id="editNombre" value="${producto.nombre}"></label>
+                                        <label>Descripción: <textarea id="editDescripcion">${producto.descripcion}</textarea></label>
+                                        <label>Precio: <input type="number" id="editPrecio" value="${producto.precio}" step="0.01"></label>
+                                        <label>Stock: <input type="number" id="editStock" value="${producto.stock}" step="1.00"></label>
+                                        <div class="editarbtn">
+                                            <button class="btn-clear-filter saveChanges">Guardar Cambios</button>
+                                            <button class="btn-clear-filter cancelEdit">Cancelar</button>
+                                        </div>
+                                    `;
                                     e.target.closest('.producto').insertAdjacentElement('afterend', editForm);
 
-                                    // Guardar cambios
-                                    document.getElementById('saveChanges').addEventListener('click', () => {
-                                        // Actualizar datos del producto
-                                        producto.nombre = document.getElementById('editNombre').value;
-                                        producto.descripcion = document.getElementById('editDescripcion').value;
-                                        producto.precio = parseFloat(document.getElementById('editPrecio').value);
-                                        producto.stock = document.getElementById('editStock').value;
+                                    // Guardar productoId en una variable dentro de la función para garantizar su acceso
+                                    let currentProductId = productoId;
 
-                                        // Aquí va la lógica para guardar los cambios en la base de datos o array
+                                    // Delegación de eventos para los botones dentro del formulario
+                                    editForm.addEventListener('click', (event) => {
+                                        if (event.target.classList.contains('saveChanges')) {
+                                            console.log("Guardando cambios");
 
-                                        // Cierra el formulario de edición y desactiva el modo edición
-                                        editForm.remove();
-                                        isEditing = false;
-                                    });
+                                            // Utilizar la variable local en lugar del dataset
+                                            const producto = data.find(p => p.id == currentProductId);
+                                            console.log("Producto encontrado al guardar:", producto);
 
-                                    // Cancelar edición
-                                    document.getElementById('cancelEdit').addEventListener('click', () => {
-                                        editForm.remove(); // Eliminar el formulario de edición
-                                        isEditing = false; // Desactivar el modo edición
+                                            if (!producto) {
+                                                console.error("Producto no encontrado en data");
+                                                return;
+                                            }
+
+                                            // Obtener los valores del formulario
+                                            const updatedProducto = {
+                                                nombre: document.getElementById('editNombre').value,
+                                                descripcion: document.getElementById('editDescripcion').value,
+                                                precio: parseFloat(document.getElementById('editPrecio').value),
+                                                stock: parseInt(document.getElementById('editStock').value),
+                                                id: currentProductId
+                                            };
+
+                                            // Enviar la petición PUT al servidor
+                                            fetch('http://localhost:3000/editar-producto', {
+                                                method: 'PUT',
+                                                headers: {
+                                                    'Content-Type': 'application/json'
+                                                },
+                                                body: JSON.stringify(updatedProducto)
+                                            })
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    console.log("Respuesta del servidor:", data);
+                                                    // Aquí puedes actualizar la interfaz de usuario si es necesario
+                                                })
+                                                .catch(error => {
+                                                    console.error("Error al actualizar el producto:", error);
+                                                });
+
+                                            // Remover el formulario de edición
+                                            editForm.remove();
+                                            isEditing = false;
+                                        }
+
+                                        if (event.target.classList.contains('cancelEdit')) {
+                                            editForm.remove(); // Eliminar el formulario de edición
+                                            isEditing = false; // Desactivar el modo edición
+                                        }
                                     });
                                 }
                             });
                         });
+
+
 
                     })
                     .catch(error => {
