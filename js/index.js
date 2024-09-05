@@ -459,7 +459,7 @@ function handleLoginSuccess(usuario) {
                                     <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
                                 </picture>
                             </button>
-                            <h2 class="gestorStock">Gestión de Pedidos</h2>
+                            <h2 class="gestorStock" style="padding: 10px;">Gestión de Pedidos</h2>
                             <div class="productos-section productos-section-gestor">
                                 ${pedidosHoy.length > 0 ? pedidosHoy.map(pedido => `
                                     <div class="info-pedido-gestor">
@@ -494,7 +494,7 @@ function handleLoginSuccess(usuario) {
                                             </div>
                                         </div>
                                     </div>
-                                `).join('') : '<p>No hay pedidos para hoy.</p>'}
+                                `).join('') : '<p style="text-align: center; color: white; padding: 20px;">No hay pedidos para hoy.</p>'}
                             </div>
                         `);
 
