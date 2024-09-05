@@ -119,7 +119,7 @@ async function simulateBotResponse(userMessage) {
                 console.error('Error fetching bot response:', error);
                 appendBotMessage("Lo siento, ocurrió un error.");
             }
-        }, 2000); // Retraso de 2 segundos
+        },100); // 
     } catch (error) {
         console.error('Error in simulateBotResponse:', error);
     }
