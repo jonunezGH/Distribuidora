@@ -552,40 +552,69 @@ function handleLoginSuccess(usuario) {
 
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
 
-                fetch('/data/pedido.json')
+                fetch('http://localhost:3000/orden-producto')
+                .then(response => response.json())
+                .then(pedidos => {
+                    // Ordenar los pedidos por número de pedido de más nuevo a más viejo
+                    pedidos.sort((a, b) => b.orden_id - a.orden_id);
+        
+                    // Iterar sobre los pedidos ordenados
+                    pedidos.forEach(pedido => {
+                    let id = pedido.orden_id;
+                    fetch('http://localhost:3000/orden-id', {
+                        method: 'POST', // Cambié de GET a POST ya que estás enviando un cuerpo
+                        body: JSON.stringify({ id }),
+                        headers: {
+                         'Content-Type': 'application/json',
+                        }
+                    })
                     .then(response => response.json())
-                    .then(pedidos => {
-                        // Ordenar los pedidos por número de pedido de más nuevo a más viejo
-                        pedidos.sort((a, b) => b.numero - a.numero);
-                        const pedidosHtml = pedidos.map(pedido => `
-                            <div class="info-pedido-gestor">
-                                <div class="producto pedidos-producto-gestor">
-                                    <div class="producto-info-pedido">
-                                        <h3 class="producto-nombre-pedido">Pedido #${pedido.numero}</h3>
-                                        <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
-                                        <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
-                                        <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
-                                        <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
-                                        <div class="carrito-detalle-pedido">
-                                            <h4>Detalles del Carrito:</h4>
-                                            <ul>
-                                                ${pedido.carrito.map(producto => `
-                                                    <li class="carrito-item-pedido">${producto.producto} x ${producto.cantidad ? producto.cantidad : 1}: $${producto.precio}</li>
-                                                `).join('')}
-                                            </ul>
-                                            <p class="producto-precio-pedido">Total: $${pedido.total}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('');
-
-                        document.getElementById('pedidos-lista').innerHTML = pedidosHtml;
-
+                    .then(orden => {
+                        console.log(orden);
                     })
                     .catch(error => {
-                        console.error('Error:', error);
+                        console.error('Error fetching orden:', error);
                     });
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching pedidos:', error);
+            });
+
+
+                // fetch('/data/pedido.json')
+                //     .then(response => response.json())
+                //     .then(pedidos => {
+                //         // Ordenar los pedidos por número de pedido de más nuevo a más viejo
+                //         const pedidosHtml = pedidos.map(pedido => `
+                //             <div class="info-pedido-gestor">
+                //                 <div class="producto pedidos-producto-gestor">
+                //                     <div class="producto-info-pedido">
+                //                         <h3 class="producto-nombre-pedido">Pedido #${pedido.numero}</h3>
+                //                         <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
+                //                         <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
+                //                         <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
+                //                         <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
+                //                         <div class="carrito-detalle-pedido">
+                //                             <h4>Detalles del Carrito:</h4>
+                //                             <ul>
+                //                                 ${pedido.carrito.map(producto => `
+                //                                     <li class="carrito-item-pedido">${producto.producto} x ${producto.cantidad ? producto.cantidad : 1}: $${producto.precio}</li>
+                //                                 `).join('')}
+                //                             </ul>
+                //                             <p class="producto-precio-pedido">Total: $${pedido.total}</p>
+                //                         </div>
+                //                     </div>
+                //                 </div>
+                //             </div>
+                //         `).join('');
+
+                //         document.getElementById('pedidos-lista').innerHTML = pedidosHtml;
+
+                //     })
+                //     .catch(error => {
+                //         console.error('Error:', error);
+                //     });
 
             });
         }

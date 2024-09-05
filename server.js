@@ -64,7 +64,7 @@ app.get('/orden-producto',(req,res)=>{
     })
 })
 
-app.get('/producto-id',(req,res)=>{
+app.post('/producto-id',(req,res)=>{
     const {id} = req.body;
     connection.query('SELECT * FROM productos WHERE id = ?', [id],(err,results)=>{
         if(err){
@@ -76,7 +76,7 @@ app.get('/producto-id',(req,res)=>{
     })
 })
 
-app.get('/orden-id',(req,res)=>{
+app.post('/orden-id',(req,res)=>{
     const {id} = req.body;
     connection.query('SELECT * FROM orden WHERE id = ?', [id],(err,results)=>{
         if(err){
