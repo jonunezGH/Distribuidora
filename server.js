@@ -53,16 +53,60 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
-app.get('/orden-producto',(req,res)=>{
-    connection.query('SELECT * FROM orden_producto',(err,results)=>{
-        if(err){
-            console.log("Error al obtener ordenes y productos: ",err);
+app.get('/orden-producto', (req, res) => {
+    connection.query(`
+        SELECT 
+            o.id AS orden_id, 
+            o.fecha, 
+            o.total, 
+            o.direccion_envio, 
+            o.correo, 
+            o.metodo_pago, 
+            op.producto_id, 
+            op.cantidad, 
+            p.nombre AS producto_nombre, 
+            p.precio
+        FROM 
+            orden o
+        LEFT JOIN 
+            orden_producto op ON o.id = op.orden_id
+        LEFT JOIN 
+            productos p ON op.producto_id = p.id
+    `, (err, results) => {
+        if (err) {
+            console.error("Error al obtener ordenes y productos: ", err);
             res.send(err);
-        }else{
-            res.json(results);
+        } else {
+            // Agrupar los resultados en una estructura adecuada
+            const ordenes = results.reduce((acc, row) => {
+                let orden = acc.find(o => o.id === row.orden_id);
+                if (!orden) {
+                    orden = {
+                        id: row.orden_id,
+                        fecha: row.fecha,
+                        total: row.total,
+                        direccion_envio: row.direccion_envio,
+                        correo: row.correo,
+                        metodo_pago: row.metodo_pago,
+                        carrito: []
+                    };
+                    acc.push(orden);
+                }
+                if (row.producto_id) {
+                    orden.carrito.push({
+                        producto: row.producto_nombre,
+                        cantidad: row.cantidad,
+                        precio: row.precio
+                    });
+                }
+                return acc;
+            }, []);
+
+            res.json(ordenes);
         }
-    })
-})
+    });
+});
+
 
 app.post('/producto-id',(req,res)=>{
     const {id} = req.body;
@@ -76,17 +120,63 @@ app.post('/producto-id',(req,res)=>{
     })
 })
 
-app.post('/orden-id',(req,res)=>{
-    const {id} = req.body;
-    connection.query('SELECT * FROM orden WHERE id = ?', [id],(err,results)=>{
-        if(err){
-            console.error("Error al obtener orden: ",err);
+app.post('/orden-id', (req, res) => {
+    const { id } = req.body;
+    connection.query(`
+        SELECT 
+            o.id AS orden_id, 
+            o.fecha, 
+            o.total, 
+            o.direccion_envio, 
+            o.correo, 
+            o.metodo_pago, 
+            op.producto_id, 
+            op.cantidad, 
+            p.nombre AS producto_nombre, 
+            p.precio
+        FROM 
+            orden o
+        LEFT JOIN 
+            orden_producto op ON o.id = op.orden_id
+        LEFT JOIN 
+            productos p ON op.producto_id = p.id
+        WHERE 
+            o.id = ?
+    `, [id], (err, results) => {
+        if (err) {
+            console.error("Error al obtener detalles de la orden: ", err);
             res.send(err);
-        }else{
-            res.json(results);
+        } else {
+            // Agrupar los resultados en una estructura adecuada
+            const ordenes = results.reduce((acc, row) => {
+                let orden = acc.find(o => o.id === row.orden_id);
+                if (!orden) {
+                    orden = {
+                        id: row.orden_id,
+                        fecha: row.fecha,
+                        total: row.total,
+                        direccion_envio: row.direccion_envio,
+                        correo: row.correo,
+                        metodo_pago: row.metodo_pago,
+                        carrito: []
+                    };
+                    acc.push(orden);
+                }
+                if (row.producto_id) {
+                    orden.carrito.push({
+                        producto: row.producto_nombre,
+                        cantidad: row.cantidad,
+                        precio: row.precio
+                    });
+                }
+                return acc;
+            }, []);
+
+            res.json(ordenes);
         }
-    })
-})
+    });
+});
+
 
 app.post('/usuario-login', (req, res) => {
     let email = req.body.email;
