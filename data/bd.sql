@@ -63,7 +63,7 @@ VALUES
     ('Licor Baileys', 'Licor Baileys 700ml', 2700, 'Licores', 12, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBPlZBH5QqyRjCqLdb-IoJpUj923W7hjPXNQ&s', 0),
     ('Fernet Branca', 'Fernet Branca 750ml', 2700, 'Aperitivos', 12, 'https://beermarket.com.ar/wp-content/uploads/2020/11/750ml.png', 0);
 
-    CREATE TABLE orden (
+CREATE TABLE orden (
     id INT AUTO_INCREMENT PRIMARY KEY,
 	fecha DATE DEFAULT CURRENT_TIMESTAMP, 
     total DECIMAL(10, 2) NOT NULL,
