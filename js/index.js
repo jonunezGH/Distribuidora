@@ -439,82 +439,139 @@ function handleLoginSuccess(usuario) {
             });
 
             document.getElementById('pedidosButton').addEventListener('click', function () {
-                fetch('data/pedido.json')
+                mostrarSeccion(`
+                    <button id="volverButton" class="volver-btn">
+                        <picture>
+                            <source srcset="/static/img/webp/Salida.webp" type="image/webp">
+                            <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
+                        </picture>
+                    </button>
+                    <h2 class="gestorStock">Gestión de Pedidos</h2>
+                    <div id="pedidos-lista" class="productos-section productos-section-gestor"></div>
+                `);
+            
+                document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+            
+                fetch('http://localhost:3000/orden-producto')
                     .then(response => response.json())
-                    .then(data => {
+                    .then(pedidos => {
+                        console.log('Datos de pedidos recibidos:', pedidos);
+            
                         // Obtener la fecha actual
-                        const today = new Date().toISOString().split('T')[0];
-
-                        // Filtrar los pedidos que corresponden a la fecha de hoy
-                        const pedidosHoy = data.filter(pedido => {
-                            const fechaPedido = new Date(pedido.fecha).toISOString().split('T')[0];
-                            return fechaPedido === today;
+                        const fechaHoy = new Date().toLocaleDateString('es-AR');
+            
+                        // Filtrar los pedidos por la fecha actual
+                        const pedidosDelDia = pedidos.filter(orden => {
+                            const fechaPedido = new Date(orden.fecha).toLocaleDateString('es-AR');
+                            return fechaPedido === fechaHoy;
                         });
-
-                        // Mostrar solo los pedidos del día
-                        mostrarSeccion(`
-                            <button id="volverButton" class="volver-btn">
-                                <picture>
-                                    <source srcset="/static/img/webp/Salida.webp" type="image/webp">
-                                    <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
-                                </picture>
-                            </button>
-                            <h2 class="gestorStock" style="padding: 10px;">Gestión de Pedidos</h2>
-                            <div class="productos-section productos-section-gestor">
-                                ${pedidosHoy.length > 0 ? pedidosHoy.map(pedido => `
-                                    <div class="info-pedido-gestor">
-                                        <div class="producto pedidos-producto-gestor">
-                                            <div class="producto-info-pedido">
-                                                <h3 class="producto-nombre-pedido">Pedido #${pedido.numero}</h3>
-                                                <p class="producto-descripcion-gestor">Fecha: ${new Date(pedido.fecha).toLocaleDateString('es-AR')}</p>
-                                                <p class="producto-descripcion-gestor">Dirección de Envío: ${pedido.direccionEnvio}</p>
-                                                <p class="producto-descripcion-gestor">Correo: ${pedido.correo}</p>
-                                                <p class="producto-descripcion-gestor">Método de Pago: ${pedido.metodoDePago}</p>
-                                                <div class="carrito-detalle-pedido">
-                                                    <h4>Detalles del Carrito:</h4>
-                                                    ${pedido.carrito.map(item => `
-                                                        <p class="carrito-item-pedido">${item.producto}: $${item.precio} x ${item.cantidad}</p>
-                                                    `).join('')}
-                                                    <p class="producto-precio-pedido">Total: $${pedido.total}</p>
-                                                </div>
-                                            </div>
-                                            <div class="pedido-actions">
-                                                <button class=" btn-aceptar">
-                                                    <picture>
-                                                        <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
-                                                        <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
-                                                    </picture>
-                                                </button>
-                                                <button class=" btn-cancelar">
-                                                    <picture>
-                                                        <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
-                                                        <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
-                                                    </picture>
-                                                </button>
+            
+                        // Ordenar los pedidos por número de pedido de más nuevo a más viejo
+                        pedidosDelDia.sort((a, b) => b.id - a.id);
+            
+                        // Generar HTML para los pedidos del día
+                        const pedidosHtml = pedidosDelDia.map(orden => {
+                            // Crear HTML para cada producto en el carrito
+                            const carritoHtml = orden.carrito.map(producto => `
+                                <li class="carrito-item-pedido">${producto.producto || 'Producto no disponible'} x ${producto.cantidad || 0}: $${producto.precio || 0}</li>
+                            `).join('');
+            
+                            return `
+                                <div class="info-pedido-gestor">
+                                    <div class="producto pedidos-producto-gestor">
+                                        <div class="producto-info-pedido">
+                                            <h3 class="producto-nombre-pedido">Pedido #${orden.id}</h3>
+                                            <p class="producto-descripcion-gestor">Fecha: ${new Date(orden.fecha).toLocaleDateString('es-AR')}</p>
+                                            <p class="producto-descripcion-gestor">Dirección de Envío: ${orden.direccion_envio || 'Dirección no disponible'}</p>
+                                            <p class="producto-descripcion-gestor">Correo: ${orden.correo || 'Correo no disponible'}</p>
+                                            <p class="producto-descripcion-gestor">Método de Pago: ${orden.metodo_pago || 'Método no disponible'}</p>
+                                            <div class="carrito-detalle-pedido">
+                                                <h4>Detalles del Carrito:</h4>
+                                                <ul>
+                                                    ${carritoHtml || '<li>No hay productos en el carrito</li>'}
+                                                </ul>
+                                                <p class="producto-precio-pedido">Total: $${orden.total || 0}</p>
                                             </div>
                                         </div>
+                                        <div class="pedido-actions">
+                                            <button class="btn-aceptar" data-id="${orden.id}">
+                                                <picture>
+                                                    <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
+                                                    <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
+                                                </picture>
+                                            </button>
+                                            <button class="btn-cancelar" data-id="${orden.id}">
+                                                <picture>
+                                                    <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
+                                                    <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
+                                                </picture>
+                                            </button>
+                                        </div>
                                     </div>
-                                `).join('') : '<p style="text-align: center; color: white; padding: 20px;">No hay pedidos para hoy.</p>'}
-                            </div>
-                        `);
-
-                        // Eventos para volver al menú y manejar acciones de los pedidos
-                        document.getElementById('volverButton').addEventListener('click', volverAlMenu);
+                                </div>
+                            `;
+                        }).join('');
+            
+                        document.getElementById('pedidos-lista').innerHTML = pedidosHtml;
+            
+                        // Eventos para aceptar y cancelar pedidos
                         document.querySelectorAll('.btn-aceptar').forEach(button => {
                             button.addEventListener('click', function () {
-                                // Lógica para aceptar el pedido
+                                const pedidoId = this.getAttribute('data-id');
+                                fetch(`/api/pedidos/${pedidoId}/aceptar`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({ estado: 'aceptado' })
+                                })
+                                .then(response => response.json())
+                                .then(result => {
+                                    if (result.success) {
+                                        alert('Pedido aceptado correctamente.');
+                                        location.reload(); // Opcional: recargar la página para actualizar la lista de pedidos
+                                    } else {
+                                        alert('Error al aceptar el pedido.');
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
                             });
                         });
+            
                         document.querySelectorAll('.btn-cancelar').forEach(button => {
                             button.addEventListener('click', function () {
-                                // Lógica para cancelar el pedido
+                                const pedidoId = this.getAttribute('data-id');
+                                fetch(`/api/pedidos/${pedidoId}/cancelar`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({ estado: 'cancelado' })
+                                })
+                                .then(response => response.json())
+                                .then(result => {
+                                    if (result.success) {
+                                        alert('Pedido cancelado correctamente.');
+                                        location.reload(); // Opcional: recargar la página para actualizar la lista de pedidos
+                                    } else {
+                                        alert('Error al cancelar el pedido.');
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
                             });
                         });
+            
                     })
                     .catch(error => {
-                        console.error('Error:', error);
+                        console.error('Error fetching pedidos:', error);
                     });
             });
+            
+            
 
 
 
