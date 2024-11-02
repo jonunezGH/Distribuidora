@@ -446,7 +446,9 @@ function handleLoginSuccess(usuario) {
                             <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
                         </picture>
                     </button>
+                    <div style="padding:15px">
                     <h2 class="gestorStock">Gestión de Pedidos</h2>
+                    </div>
                     <div id="pedidos-lista" class="productos-section productos-section-gestor"></div>
                 `);
             
@@ -575,14 +577,16 @@ function handleLoginSuccess(usuario) {
                     <img src="/static/img/Salida.png" width="50" alt="Salir" loading="lazy">
                     </picture>
                     </button>
-                    <h2>Preferencias</h2>
-                    <label>Notificaciones: <input type="checkbox"></label>
-                    <label>Idioma: 
+                    <div style="padding:15px">
+                    <h2 style="color:#fff">Preferencias</h2>
+                    <label style="color:#fff">Notificaciones: <input type="checkbox"></label>
+                    <label style="color:#fff">Idioma: 
                         <select>
                             <option>Español</option>
                             <option>Inglés</option>
                         </select>
                     </label>
+                    </div>
                     
                 `);
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
