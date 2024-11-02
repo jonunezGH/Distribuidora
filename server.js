@@ -61,6 +61,7 @@ app.get('/orden-producto', (req, res) => {
             o.total, 
             o.direccion_envio, 
             o.correo, 
+            o.estado, 
             o.metodo_pago, 
             op.producto_id, 
             op.cantidad, 
@@ -87,6 +88,7 @@ app.get('/orden-producto', (req, res) => {
                         total: row.total,
                         direccion_envio: row.direccion_envio,
                         correo: row.correo,
+                        estado: row.estado,
                         metodo_pago: row.metodo_pago,
                         carrito: []
                     };

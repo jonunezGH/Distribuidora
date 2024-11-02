@@ -82,3 +82,4 @@ CREATE TABLE orden_producto (
 );
 
 
+ALTER TABLE orden ADD COLUMN estado VARCHAR(20) DEFAULT 'pendiente';

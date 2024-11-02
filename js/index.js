@@ -449,17 +449,17 @@ function handleLoginSuccess(usuario) {
                     <h2 class="gestorStock">Gestión de Pedidos</h2>
                     <div id="pedidos-lista" class="productos-section productos-section-gestor"></div>
                 `);
-
+            
                 document.getElementById('volverButton').addEventListener('click', volverAlMenu);
-
+            
                 function sendEmail(status, order) {
                     if (!order.correo) {
                         console.error('El correo del cliente está vacío');
                         return;
                     }
-
+            
                     const templateParams = {
-                        to_email: order.correo, // Correo del cliente
+                        to_email: order.correo,
                         order_id: order.id,
                         status: status,
                         order_date: new Date(order.fecha).toLocaleDateString('es-AR'),
@@ -470,111 +470,97 @@ function handleLoginSuccess(usuario) {
                             ${producto.producto || 'Producto no disponible'} x ${producto.cantidad || 0}: $${producto.precio || 0}
                         `).join(''),
                     };
-
-                    emailjs.init('h15rDXye92HYOJZnl'); // Reemplaza YOUR_USER_ID con tu user_id
-
+            
+                    emailjs.init('h15rDXye92HYOJZnl');
+            
                     emailjs.send('service_4jqr6gy', 'template_9bbo0f6', templateParams)
-                        .then(function (response) {
+                        .then(response => {
                             console.log('Correo enviado exitosamente:', response);
-                        }, function (error) {
-                            console.log('Error al enviar el correo:', error);
+                        })
+                        .catch(error => {
+                            console.error('Error al enviar el correo:', error);
                         });
                 }
-
-                // Obtener los pedidos y configurar la vista
+            
                 fetch('http://localhost:3000/orden-producto')
                     .then(response => response.json())
                     .then(pedidos => {
-                        console.log('Datos de pedidos recibidos:', pedidos);
-
-                        // Obtener la fecha actual
                         const fechaHoy = new Date().toLocaleDateString('es-AR');
-
-                        // Filtrar los pedidos por la fecha actual
-                        const pedidosDelDia = pedidos.filter(orden => {
-                            const fechaPedido = new Date(orden.fecha).toLocaleDateString('es-AR');
-                            return fechaPedido === fechaHoy;
-                        });
-
-                        // Ordenar los pedidos por número de pedido de más nuevo a más viejo
+                        const pedidosDelDia = pedidos.filter(orden => new Date(orden.fecha).toLocaleDateString('es-AR') === fechaHoy);
                         pedidosDelDia.sort((a, b) => b.id - a.id);
-
-                        // Generar HTML para los pedidos del día
+            
                         const pedidosHtml = pedidosDelDia.map(orden => {
-                            // Crear HTML para cada producto en el carrito
                             const carritoHtml = orden.carrito.map(producto => `
-                <li class="carrito-item-pedido">${producto.producto || 'Producto no disponible'} x ${producto.cantidad || 0}: $${producto.precio || 0}</li>
-            `).join('');
-
+                                <li class="carrito-item-pedido">${producto.producto || 'Producto no disponible'} x ${producto.cantidad || 0}: $${producto.precio || 0}</li>
+                            `).join('');
+            
                             return `
-                <div class="info-pedido-gestor">
-                    <div class="producto pedidos-producto-gestor">
-                        <div class="producto-info-pedido">
-                            <h3 class="producto-nombre-pedido">Pedido #${orden.id}</h3>
-                            <p class="producto-descripcion-gestor">Fecha: ${new Date(orden.fecha).toLocaleDateString('es-AR')}</p>
-                            <p class="producto-descripcion-gestor">Dirección de Envío: ${orden.direccion_envio || 'Dirección no disponible'}</p>
-                            <p class="producto-descripcion-gestor">Correo: ${orden.correo || 'Correo no disponible'}</p>
-                            <p class="producto-descripcion-gestor">Método de Pago: ${orden.metodo_pago || 'Método no disponible'}</p>
-                            <div class="carrito-detalle-pedido">
-                                <h4>Detalles del Carrito:</h4>
-                                <ul>
-                                    ${carritoHtml || '<li>No hay productos en el carrito</li>'}
-                                </ul>
-                                <p class="producto-precio-pedido">Total: $${orden.total || 0}</p>
-                            </div>
-                        </div>
-                        <div class="pedido-actions">
-                            <button class="btn-aceptar" data-id="${orden.id}" data-email="${orden.correo}">
-                                <picture>
-                                    <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
-                                    <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
-                                </picture>
-                            </button>
-                            <button class="btn-cancelar" data-id="${orden.id}" data-email="${orden.correo}">
-                                <picture>
-                                    <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
-                                    <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
-                                </picture>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
+                                <div class="info-pedido-gestor" id="pedido-${orden.id}">
+                                    <div class="producto pedidos-producto-gestor">
+                                        <div class="producto-info-pedido">
+                                            <h3 class="producto-nombre-pedido">Pedido #${orden.id}</h3>
+                                            <p class="producto-descripcion-gestor">Fecha: ${new Date(orden.fecha).toLocaleDateString('es-AR')}</p>
+                                            <p class="producto-descripcion-gestor">Dirección de Envío: ${orden.direccion_envio || 'Dirección no disponible'}</p>
+                                            <p class="producto-descripcion-gestor">Correo: ${orden.correo || 'Correo no disponible'}</p>
+                                            <p class="producto-descripcion-gestor">Método de Pago: ${orden.metodo_pago || 'Método no disponible'}</p>
+                                            <div class="carrito-detalle-pedido">
+                                                <h4>Detalles del Carrito:</h4>
+                                                <ul>
+                                                    ${carritoHtml || '<li>No hay productos en el carrito</li>'}
+                                                </ul>
+                                                <p class="producto-precio-pedido">Total: $${orden.total || 0}</p>
+                                            </div>
+                                        </div>
+                                        <div class="pedido-actions" id="pedido-actions-${orden.id}">
+                                            <button class="btn-aceptar" data-id="${orden.id}" data-email="${orden.correo}">
+                                                <picture>
+                                                    <source srcset="/static/img/webp/Aceptar.webp" type="image/webp">
+                                                    <img width="30" src="/static/img/Aceptar.png" alt="Aceptar" loading="lazy">
+                                                </picture>
+                                            </button>
+                                            <button class="btn-cancelar" data-id="${orden.id}" data-email="${orden.correo}">
+                                                <picture>
+                                                    <source srcset="/static/img/webp/Cancelar.webp" type="image/webp">
+                                                    <img width="30" src="/static/img/Cancelar.png" alt="Cancelar" loading="lazy">
+                                                </picture>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
                         }).join('');
-
+            
                         document.getElementById('pedidos-lista').innerHTML = pedidosHtml;
-
-                        // Eventos para aceptar y cancelar pedidos
+            
                         document.querySelectorAll('.btn-aceptar').forEach(button => {
                             button.addEventListener('click', function () {
                                 const orderId = this.getAttribute('data-id');
-                                const orderEmail = this.getAttribute('data-email');
                                 const order = pedidosDelDia.find(orden => orden.id == orderId);
                                 if (order) {
                                     sendEmail('Confirmado', order);
                                     alert('Pedido aceptado correctamente.');
+                                    document.getElementById(`pedido-actions-${orderId}`).style.display = 'none';
                                 }
                             });
                         });
-
+            
                         document.querySelectorAll('.btn-cancelar').forEach(button => {
                             button.addEventListener('click', function () {
                                 const orderId = this.getAttribute('data-id');
-                                const orderEmail = this.getAttribute('data-email');
                                 const order = pedidosDelDia.find(orden => orden.id == orderId);
                                 if (order) {
                                     sendEmail('Cancelado', order);
                                     alert('Pedido cancelado correctamente.');
+                                    document.getElementById(`pedido-actions-${orderId}`).style.display = 'none';
                                 }
                             });
                         });
-
                     })
                     .catch(error => {
                         console.error('Error fetching pedidos:', error);
                     });
-
             });
+            
 
 
 
