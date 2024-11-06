@@ -449,6 +449,7 @@ function handleLoginSuccess(usuario) {
                     <div style="padding:15px">
                     <h2 class="gestorStock">Gestión de Pedidos</h2>
                     </div>
+                    
                     <div id="pedidos-lista" class="productos-section productos-section-gestor"></div>
                 `);
             
